@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-11-29
+as_of: 2026-11-30
 head: c0707d6
 lifecycle: live
 production_url: none
