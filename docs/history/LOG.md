@@ -4,6 +4,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-02
+
+- stamped at `c0707d6`: no product commit since; re-stamped as_of. The audit's `north_star_check` warning (check dated 2026-11-24) is left for a session to re-date, because the steward never writes `holds`.
+
 ## 2026-11-26
 
 - reconciled at `c0707d6`: fixed the audit's `too_long` and `where_too_many` findings by rolling the two oldest bullets of "Where it is right now" below into this log; removed a duplicate `head:` line from the frontmatter. The canon sync `c0707d6` is automation and moves no product state.
