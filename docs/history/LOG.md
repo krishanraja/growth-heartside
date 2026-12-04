@@ -252,6 +252,10 @@ describes current behaviour; NOW.md and the state doc do.
 - rolled from NOW.md: **2026-10-17: the engine shipped** (`5c31853`, PR #1) with production, replay and recovery runs recorded in `docs/HANDOFF.md` and `docs/VERIFICATION-2026-10-17.json`.
 - rolled from NOW.md (Where it is right now): the 23 Oct local HTTP 429 on `/products.json` (fixed by PR #19, `e373717`); the last held live report of 19 Oct; Step 0 of `docs/GET-GOING.md` complete; PR #15 (`89e1ec9`) merged, so the engine reads heartside's `NOW.md` live.
 
+## 2026-12-04
+
+- stamped at `c0707d6`: no non-steward commit since 26 Nov. Dated the divergent-thinker flag claim (unverified, no reading since 18 Nov). The North Star check (2026-11-24, holds) stays for a session to re-date; the steward never writes holds.
+
 ## 2026-10-28
 
 - stamped at `80d7402`: canon sync `93c4c52` and repository administration `80d7402` are automation and move no head. Fixed the audit's `next_step` finding: the next action now starts with "- Next".
