@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-08
-head: c0707d6
+as_of: 2026-12-09
+head: a6bc82b
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -31,7 +31,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-04)
+## Where it is right now (as of 2026-12-09)
 
 <!-- north-star-state {"week_of": "2026-11-09", "week_target": 1417, "current": 0, "current_as_of": "2026-11-12", "current_source": "Shopify Admin API orders through growth.py attribution (read-only app), organic posts, trailing 28 days", "urgency": 5, "urgency_reason": "under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0 (measured 12 Nov by the engine's own attribution read; the store's one order in the window, $45, came direct), against $1,417 this week, on the way to $50,000 by 28 December 2026. Everything else pauses unless it moves the number.
 
@@ -42,7 +42,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 Live:
 
 - The revenue desk's Heartside adapter is in config/revenue-desk.json: post, session, add to cart, order and net sales, each read from a named engine function, bands as unbound assumptions with no figure, one action per alarm, offer terms from engine/offers.py, no spend authority, the store job still off. growth.py --self-test checks it (engine/revenue_desk.py). Add to cart has no reader in attribution.py or insights.py; it is read store wide from ledger.summary and is blind when no aggregate report covers the window. (2026-11-24)
-- The insight desk is wired into this engine, additive only. config/insight-desk.json is the adapter to the ai-harness insight-desk skill (still a candidate there, so read it from a local ai-harness checkout until it is admitted). factory/insight_sheet.py checks an insight-sheet/1 sheet with the standard library; factory/jokelab.py brief --insight puts a sheet's chosen insight and lead idea in front of the brief, and without the flag the brief is byte for byte what it was. factory/insight_bench.py runs the two offline checks over the floor's concept and joke declines and the live posts: 59 items, all fail the insight form, 48 fail specificity, none pass both, and the synthetic control passes both, so it reports calibrated. The self-test checks the adapter names only real commands. No sheet has been made yet; no model, divergent or humour call was made. (2026-11-24)
+- The insight desk is wired into this engine, additive only. config/insight-desk.json is the adapter to the ai-harness insight-desk skill (still a candidate there, so read it from a local ai-harness checkout until it is admitted). factory/insight_sheet.py checks an insight-sheet/1 sheet with the standard library; factory/jokelab.py brief --insight puts a sheet's chosen insight and lead idea in front of the brief, and without the flag the brief is byte for byte what it was. factory/insight_bench.py runs the two offline checks over the floor's concept and joke declines and the live posts: 59 items, all fail the insight form, 48 fail specificity, none pass both, and the synthetic control passes both, so it reports calibrated. The self-test checks the adapter names only real commands. No sheet has been made yet; no model, divergent or humour call was made. (2026-11-24; still open on 2026-12-09: the only commit since is a canon sync, and no sheet appears in the record)
 - Partial content verification. Native browser access restored on 18 November. Confirmed 60 baked-music publications (15 on each platform), F29 TikTok and three earlier F38 publications. Captured URLs and native cumulative readings in docs/social/2026-11-18-publishing.json. Full cover/source, caption-formatting, destination and audible soundtrack checks remain incomplete; no fully verified event is claimed. Commercial-song phone posts and three breed TikToks were not found in the inspected recent profiles. Ads Manager errors prevent eligibility and spend verification. No Drive or publishing mutations. (2026-11-18)
 - Krish said yes to all four asks (19 Nov). Applied: 19 Instagram memes in Buffer are now 8 s reels with the premium end card (reel-cNN.mp4 in release buffer-media-2026-11-18); 21 posts moved from 13:00 to 23:30 UTC; new bio set and read back live. Dashboard read and audit verified (5,319 views, 100% non-followers, 6 profile visits, 1 link tap). Pinning needs the app: the web menu has no pin. Comment batch: 4 posts passed the screen; Krish approved; all 4 posted and verified live (docs/social/2026-11-19-comments.json). Humour engine was unavailable for them. (2026-11-19)
 - 12 new Gary and Doug clips were generated on Kling 3.0 pro, each pinned to a start and an end still of the same dog; 10 pass frame by frame, the rug-flop passes from 2.5 s, and the tug-of-war failed twice (Gary drifts into a groomed schnauzer), so the couple film now ends on the chew theft. The register is docs/briefs/2026-11-18-influencer/new-shots-manifest.csv; 168.5 credits spent against Krish's 200 cap. (2026-11-18)
@@ -54,6 +54,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-08 The canon block in `AGENTS.md` moved to v2026.12.07.2 (`a6bc82b`, #156), rendered from ai-harness; it moves no product or engine state.
 - 2026-11-18 Replaced the prior access-only gap with fresh publication evidence. Kept historical windows separate from cumulative snapshots. F38 repost remains Krish-owned on 18 Nov at 23:00/23:05/23:10 London, 04 lines 30–32; use Experience from 0:00, music 100/original 0 through 21.7 seconds. The Markdown guide has superseded 04 links; use current Sheet 04.
 - 2026-11-19 Instagram conversion strategy (`docs/strategy/2026-11-19-ig-conversion.md`): the pasted audit was checked against the live store and the dashboard. Its catalog claim and free-preview hook were false; reach was real (5,319 views, 100% non-followers, 1 link tap). Krish said yes to memes-to-reels, the evening slot, the new bio and a first comment batch, all applied.
 - 2026-11-19 A scheduled workflow (`.github/workflows/humour.yml`) runs the joke lab's live screen on a candidates file with Control Center's bearer from the repository secret, so a session on any machine gets the humour engine's reads without the token on that machine. It writes no engine state and posts nothing.
