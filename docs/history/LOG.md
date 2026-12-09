@@ -4,6 +4,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-09
+
+- stamped at `a6bc82b`: the only product-side commit since the last head is the canon sync to v2026.12.07.2, which moves no engine state; added it to NOW.md and re-stamped `head` and `as_of`. The insight-desk line is re-dated as still open. The `north_star_check` warning (check dated 2026-11-24) is left for a session to re-date, because the steward never writes `holds`.
+
 ## 2026-12-02
 
 - stamped at `c0707d6`: no product commit since; re-stamped as_of. The audit's `north_star_check` warning (check dated 2026-11-24) is left for a session to re-date, because the steward never writes `holds`.
