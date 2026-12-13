@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-10
-head: a6bc82b
+as_of: 2026-12-13
+head: 1958e82
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
