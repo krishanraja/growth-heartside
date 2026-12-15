@@ -58,9 +58,18 @@ The Wednesday brief also writes, from every saved kit, an off-site target list
 (each `off_site` page mapped to a docs/GEO-AEO.md lever by AEO's `route`, else
 by its source type and host) and one heartside build brief (the kits' site
 fixes heartside owns), both under gitignored local/answers/ (`write_local`),
-and names them in one counts-only line (`off_site_line`). No pitch is drafted
-and nothing is sent: rule 7 keeps outreach to strangers to the 20 approved
-creators (Ruling, Krish, 2026-12-15).
+and names them in one counts-only line (`off_site_line`).
+
+From those targets it also prepares, never sends, one-person notes (`draft_notes`;
+Ruling, Krish, 2026-12-15, extending rule 7's cap of 20 approved creators): to
+the named editor or writer of a third-party page AI assistants cite first for a
+Heartside buyer question (a gift guide or listicle, a comparison page, a
+directory listing, or a page to correct), at most 5 new pages a week, each
+citing its page and passed whole through the pack's own copy check
+(`growth.check_pack`) or held, never rewritten. They go into the gitignored
+local/answers/off-site-notes.md and the local Answers pack for Krish's own
+send; a page noted in an earlier week is never noted again (no follow-up
+chasing), and a forum thread gets no note.
 
 The Wednesday Answers job then briefs its two answers from AEO's kits, best
 priority first, then from what AEO found: the questions another site is cited
@@ -114,6 +123,12 @@ SOURCE_ROUTES = (('answer_thread', ('forum', 'reddit', 'quora', 'community', 'th
 FORUM_HOSTS = ('reddit.com', 'quora.com')
 OFF_SITE = 'local/answers/off-site-targets.md'
 BUILD_BRIEF = 'local/answers/heartside-build-brief.md'
+# Rule 7's one-person notes (Ruling, Krish, 2026-12-15): prepared for Krish's own send, never sent by this engine.
+NOTES = 'local/answers/off-site-notes.md'
+NOTES_LEDGER = 'local/answers/notes-ledger.json'
+NOTES_PER_WEEK = 5
+NOTE_ROUTES = ('guest_piece', 'comparison_inclusion', 'listing', 'correction')  # never a forum thread
+PERSON = re.compile(r"^[A-Za-z][A-Za-z .'-]{1,79}$")
 FIX_GROUPS = (('markdown alternates', ('page_markdown_alternate', 'page_markdown_same_words')),
               ('llms.txt', ('page_in_llms_txt', 'llms_txt_present')))
 
@@ -301,7 +316,15 @@ def _off_site(raw):
     return {'host': host, 'url': url, 'source_type': _text(raw.get('source_type'), 60),
             'engines': _texts(raw.get('engines'), 40, 6), 'mention': mentioned,
             'mention_ok': _flag(raw.get('mention_ok')), 'route': route if route in ROUTES else None,
-            'why': _text(raw.get('why'), 200)}
+            'why': _text(raw.get('why'), 200),
+            'person': _person(next((raw.get(k) for k in ('person', 'editor', 'author') if raw.get(k)), None))}
+
+
+def _person(value):
+    """The editor or writer named on a page, where AEO serves one: a plain name only, never an address, a link or a
+    number, or None. It stays on this machine (local/), never in a committed file, the pack or a log."""
+    name = _text(value, 80)
+    return name if name and PERSON.match(name) and not CONTACT.search(name) else None
 
 
 def route_for(item):
@@ -474,8 +497,8 @@ def off_site_targets(found):
     """Every off-site placement across the kits, each page once (its address, else its host), with its route and lever.
 
     A target list only: which page, which docs/GEO-AEO.md lever, and why. No pitch, post or note is written here, and
-    nothing is sent: rule 7 keeps outreach to strangers to the 20 creators Krish approved, so whether to pitch an editor
-    or answer a thread is his decision, made outside this engine. Route `none` is passed over, counted."""
+    nothing is sent here; `draft_notes` prepares rule 7's one-person notes from these targets for Krish's own send
+    (Ruling, Krish, 2026-12-15), and a forum answer stays his decision. Route `none` is passed over, counted."""
     targets, passed, seen = [], 0, set()
     for kit in found:
         for item in kit.get('off_site') or []:
@@ -490,7 +513,8 @@ def off_site_targets(found):
             targets.append({'question': kit.get('question') or kit.get('title'), 'page': item.get('url') or item['host'],
                             'host': item['host'], 'route': route, 'lever': LEVERS[route],
                             'route_from': 'AEO-Engine' if item.get('route') else 'source type (older kit)',
-                            'why': item.get('why'), 'engines': item.get('engines') or [], 'source_type': item.get('source_type')})
+                            'why': item.get('why'), 'engines': item.get('engines') or [], 'source_type': item.get('source_type'),
+                            'url': item.get('url'), 'person': item.get('person')})
     return targets, passed
 
 
@@ -514,16 +538,30 @@ def _counts(values, order):
     return ', '.join(f'{name} {n}' for name in order if (n := values.count(name)))
 
 
-def off_site_line(targets, passed, fixes):
-    """One line, counts only (the Actions log is public): never a host, a page, a question or a kit's words."""
+def off_site_line(targets, passed, fixes, notes=None):
+    """One line, counts only (the Actions log is public): never a host, a page, a person, a question or a kit's words.
+    `notes` is `draft_notes`' counts, where the run prepared one-person notes."""
     if not (targets or passed or fixes):
         return 'AEO-Engine\'s kits carry no off-site target and no heartside site fix.'
+    if notes is not None:
+        return off_site_line(targets, passed, fixes).removesuffix('no pitch is written and nothing is sent.') + notes_line(notes)
     levers = _counts([t['lever'] for t in targets], list(LEVERS.values()))
     groups = _counts([fix_group(f.get('gate')) for f in fixes], [n for n, _ in FIX_GROUPS] + ['other gates'])
     return (f'Off-site: {_plural(len(targets), "target")}' + (f' ({levers})' if levers else '')
             + (f', {passed} passed over' if passed else '') + f'; heartside site fixes: {len(fixes)}'
             + (f' ({groups})' if groups else '') + f'. Target list in {OFF_SITE}, build brief in {BUILD_BRIEF}, '
             'both on this machine only; no pitch is written and nothing is sent.')
+
+
+def notes_line(counts):
+    """The one-person notes' part of the line, counts only."""
+    n = counts.get('drafted', 0)
+    extra = [f'{counts[k]} {words}' for k, words in (('needs_name', 'need the person\'s name read from the page'),
+                                                     ('held', 'held by the copy check'), ('over_cap', 'over the weekly cap'),
+                                                     ('already', 'already noted in an earlier week'),
+                                                     ('no_page', 'without a page address')) if counts.get(k)]
+    return (f'{_plural(n, "one-person note")} prepared for Krish\'s own send in {NOTES} (at most {NOTES_PER_WEEK} new '
+            'pages a week' + (f'; {", ".join(extra)}' if extra else '') + '); nothing is sent.')
 
 
 def _write(path, text):
@@ -552,9 +590,9 @@ def write_local(root, found, day):
         return targets, passed, fixes
     lines = [f'# Off-site targets, {day}', '',
              'From AEO-Engine\'s win kits: the third-party pages cited for a buyer question Heartside loses, each mapped to a',
-             'lever in docs/GEO-AEO.md section 8. A target list only. No pitch, post or note is drafted here, and nothing is',
-             'sent: rule 7 (AGENTS.md) keeps outreach to strangers to the 20 creators Krish approved, so an editor pitch or',
-             'a forum answer is his decision. Never commit this file.', '']
+             'lever in docs/GEO-AEO.md section 8. A target list only, and nothing is sent. The one-person notes rule 7 allows',
+             f'(Ruling, Krish, 2026-12-15) are prepared in {NOTES} for Krish\'s own send; a forum answer is his decision.',
+             'Never commit this file.', '']
     for lever in LEVERS.values():
         rows = [t for t in targets if t['lever'] == lever]
         if rows:
@@ -582,6 +620,110 @@ def write_local(root, found, day):
     _write(root / OFF_SITE, '\n'.join(lines))
     _write(root / BUILD_BRIEF, '\n'.join(brief))
     return targets, passed, fixes
+
+
+def _week_start(day):
+    d = dt.date.fromisoformat(day)
+    return d - dt.timedelta(days=d.weekday())
+
+
+def note_text(target):
+    """One note for one page, in Heartside's words, for Krish's own send: it cites the page and the buyer question, and
+    asks one thing by route. No name in the body (the person is on the note's To line, on this machine only), no link,
+    no offer, gift or price. A draft only: the caller passes it whole through the copy check or holds it."""
+    page, question = target['url'], target['question']
+    if target['route'] == 'correction':
+        opening = (f'Your page {page} mentions Heartside, and part of what it says may no longer match the store. '
+                   f'AI assistants read it when people ask "{question}"')
+    else:
+        opening = f'AI assistants cite your page {page} when people ask "{question}"'
+    ask = {'guest_piece': 'If you update the guide, would you consider Heartside for it?',
+           'comparison_inclusion': 'If you refresh the comparison, would you consider including Heartside?',
+           'listing': 'Would you consider listing Heartside on the page?',
+           'correction': 'Would you consider checking the page against heartside.io?'}[target['route']]
+    return '\n\n'.join(['Hello,', opening, f'{NOTE} {ask} We can send the product facts and images you would need.',
+                         'Thank you,\nHeartside, heartside.io'])
+
+
+def draft_notes(root, found, day, check=None, concept=None):
+    """Rule 7's one-person notes (Ruling, Krish, 2026-12-15), prepared from the off-site targets for Krish's own send.
+
+    Only a gift guide or listicle, a comparison page, a directory listing or a correction gets one, and only with the
+    page's own address to cite. At most NOTES_PER_WEEK new pages a week (Monday to Sunday, by `day`): a page noted this
+    week is prepared again on a rebuild without counting twice, and a page noted in an earlier week never again (no
+    follow-up chasing). Each note passes `check(text, creative_id)` whole or is held, never rewritten; with no `check`
+    nothing is drafted. Its creative id is `EM_UTIL_NOTE_C<concept>_H<n>_V1_<day>`: the concept is `concept(question)`
+    (the runner gives the bank question's number, else 0), and n counts this run's notes.
+    The person's name, where AEO serves one, goes only on the note's To line in the local file. Writes NOTES and
+    NOTES_LEDGER under gitignored local/answers/; with no kits the notes file is removed. Returns the notes (each a
+    dict of target and text) and the counts. Never raises, sends or spends."""
+    root = Path(root)
+    counts = {k: 0 for k in ('drafted', 'needs_name', 'held', 'over_cap', 'already', 'no_page')}
+    path, ledger_path = root / NOTES, root / NOTES_LEDGER
+    if not found:
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        return [], counts
+    try:
+        ledger = json.loads(ledger_path.read_text())
+        ledger = {k: v for k, v in ledger.items() if isinstance(k, str) and isinstance(v, str) and DATE.match(v)}
+    except (OSError, ValueError, AttributeError):
+        ledger = {}
+    start = _week_start(day)
+    used = sum(1 for v in ledger.values() if start <= _week_start(v[:10]) and v[:10] <= day)
+    targets, _ = off_site_targets(found)
+    notes, seen = [], set()
+    for target in targets:
+        if target['route'] not in NOTE_ROUTES:
+            continue
+        page = target.get('url')
+        if not page:
+            counts['no_page'] += 1
+            continue
+        if page in seen:
+            continue
+        seen.add(page)
+        noted = ledger.get(page)
+        if noted and _week_start(noted[:10]) < start:
+            counts['already'] += 1
+            continue
+        if not noted and used >= NOTES_PER_WEEK:
+            counts['over_cap'] += 1
+            continue
+        text = note_text(target)
+        number = concept(target['question']) if concept else 0
+        creative_id = f'EM_UTIL_NOTE_C{number if isinstance(number, int) and 0 <= number <= 999 else 0:02d}_H{len(notes) + 1:02d}_V1_{day.replace("-", "")}'
+        try:
+            ok = bool(check and check(text, creative_id))
+        except Exception:  # a checker that fails is a hold, never a pass
+            ok = False
+        if not ok:
+            counts['held'] += 1
+            continue
+        if not noted:
+            ledger[page] = day
+            used += 1
+        counts['drafted'] += 1
+        counts['needs_name'] += not target.get('person')
+        notes.append({'target': target, 'text': text, 'creative_id': creative_id})
+    lines = [f'# One-person notes, {day}', '',
+             'Rule 7, extended (Ruling, Krish, 2026-12-15): one note to the named editor or writer of each page below, for',
+             'Krish\'s own send from krish@heartside.io. Nothing here has been sent. Before sending, read the page today and',
+             'confirm the person named on it; never send to a general inbox, never follow up, and never send one twice.',
+             f'At most {NOTES_PER_WEEK} new pages a week. Never commit this file.', '']
+    for i, note in enumerate(notes, 1):
+        t = note['target']
+        lines += [f'## Note {i}: {t["lever"]}', '',
+                  f'- To: {t.get("person") or "the editor or writer named on the page (not served: read it from the page today)"}',
+                  f'- Page: {t["url"]}', f'- Question: {t["question"]}',
+                  f'- Why (AEO-Engine): {t.get("why") or "no reason given (older kit)"}', '', note['text'], '']
+    if not notes:
+        lines += ['No note this run.', '']
+    _write(path, '\n'.join(lines))
+    _write(ledger_path, json.dumps(ledger, indent=1, sort_keys=True) + '\n')
+    return notes, counts
 
 
 def misses_and_moves(s):

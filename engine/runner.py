@@ -173,9 +173,10 @@ def handle(question):
     return re.sub(r'[^a-z0-9]+', '-', question.lower()).strip('-')
 
 
-def _passes(growth, state, day, text, creative_id=None):
-    """Whether one draft passes the same check the finished pack must pass (growth.check_pack, the copy linter)."""
-    item = {'platform': 'store', 'text': text, **({'creative_id': creative_id} if creative_id else {})}
+def _passes(growth, state, day, text, creative_id=None, platform='store'):
+    """Whether one draft passes the same check the finished pack must pass (growth.check_pack, the copy linter).
+    `store` holds only its public lines to the copy rules; `email` holds every line."""
+    item = {'platform': platform, 'text': text, **({'creative_id': creative_id} if creative_id else {})}
     pack = evidence_pack(state, day, 'answers', 'Answers library: one line checked', [item])
     return not growth.check_pack(pack, state.get('price_points', []), state=state)
 
@@ -277,10 +278,25 @@ def answers_brief(root, growth, state, day, now=None):
     # Every saved kit's off-site placements (a target list, mapped to the GEO-AEO levers) and heartside's site fixes
     # (one build brief) go to gitignored local/answers/; the brief names them in one counts-only line.
     targets, passed, fixes = ai_answers.write_local(root, found, day)
+    # Rule 7's one-person notes (Ruling, Krish, 2026-12-15): at most 5 new pages a week, each checked whole as an email
+    # by the copy linter or held, into local/answers/ and this pack for Krish's own send. The person's name stays in the
+    # local notes file, never in the pack (whose run folder rides the checkpoint) or the result (printed in the log).
+    def concept(question):
+        row = next((q for q in rows if ai_answers.question_key(q['question']) == ai_answers.question_key(question)), None)
+        return int(row['id'][1:]) if row and re.fullmatch(r'q\d{2,3}', str(row.get('id'))) else 0
+    notes, note_counts = ai_answers.draft_notes(
+        root, found, day, lambda text, cid: _passes(growth, state, day, text, cid, platform='email'), concept)
+    for note in notes:
+        t = note['target']
+        items.append({'platform': 'email', 'creative_id': note['creative_id'], 'target_url': t['url'],
+                      'target_name': f'One-person note to the editor or writer of {t["host"]} ({t["lever"]})',
+                      'why': ('Rule 7 one-person note (Ruling, Krish, 2026-12-15), for Krish\'s own send; nothing is sent. '
+                              f'The person is on its To line in {ai_answers.NOTES}.'),
+                      'text': note['text']})
     if targets or passed or fixes:
         items.append({'platform': 'other', 'target_name': 'Off-site targets and heartside site fixes, from AEO-Engine\'s kits',
-                      'why': 'Read the two local files before drafting; an editor pitch or forum answer stays Krish\'s decision (rule 7).',
-                      'text': ai_answers.off_site_line(targets, passed, fixes)})
+                      'why': 'Read the local files before drafting; a forum answer stays Krish\'s decision, and every note is his to send (rule 7).',
+                      'text': ai_answers.off_site_line(targets, passed, fixes, note_counts)})
     held = None if used else ai_answers.kits_hold(root)
     headline = ('Answers library: the next two questions to draft, AEO-Engine\'s win kits first' if used
                 else 'Answers library: the next two questions to draft' + (f' (held: {held})' if held else ''))
@@ -288,7 +304,7 @@ def answers_brief(root, growth, state, day, now=None):
     return pack, {'questions': ids + [q['id'] for q in nxt], 'kits': used, 'kits_dropped': dropped_kits,
                   'kit_lines_dropped': dropped_lines, 'kits_off_site': off_site, 'published': 0,
                   'kits_hold': held, 'off_site_targets': len(targets), 'off_site_passed': passed,
-                  'site_fixes_heartside': len(fixes)}
+                  'site_fixes_heartside': len(fixes), 'off_site_notes': note_counts['drafted']}
 
 
 def run_job(root, growth, job, day):

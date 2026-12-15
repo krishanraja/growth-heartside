@@ -112,7 +112,7 @@ referral is the share card (PLAYBOOK, "The moat to test").
 | Cold, one to many, organic | Reels reaching non-followers, Pinterest, Google free listings, YouTube Shorts, search pages. The North Star lane | Krish posts |
 | Cold, one to many, paid | The benchmark to beat. The engine never runs it. The canon's two paid moves are Krish's yes per spend, proposed with evidence | Krish only |
 | Warm, one to one | Replies to comments on Heartside's own posts | Radar drafts, Krish replies |
-| Cold, one to one | Only the 20 approved gifted US creators: one note per named person, citing something they made, gift disclosed (FTC) | Creators job drafts, Krish sends |
+| Cold, one to one | The 20 approved gifted US creators: one note per named person, citing something they made, gift disclosed (FTC). And the named editor or writer of a page AI assistants cite first for a buyer question, at most 5 new pages a week, citing the page (Ruling, Krish, 2026-12-15; AGENTS.md rule 7) | Creators and Answers jobs draft, Krish sends |
 
 Followers' engagement is not new demand ("$100M Leads", failure modes):
 track non-follower reach and new sessions separately.
@@ -233,7 +233,8 @@ recorded so no session "fixes" it back:
 9. **Nothing in bulk.** The corpus's outreach and email sequences shrink to
    the 20 approved gifted US creators, one note per named person citing
    something they made, every gift disclosed (FTC), one gentle follow-up at
-   most. Email goes only to people who consented, through flows Krish turns on.
+   most; and the editor or writer of a page AI assistants cite first, at most 5
+   new pages a week, one note citing the page, no follow-up (AGENTS.md rule 7). Email goes only to people who consented, through flows Krish turns on.
 10. **No customer data.** Voice-of-customer records, case studies and proof
     cards hold counts and themes only. Nothing from an order, checkout or chat
     enters this repository. Permissions stay with Krish, outside it.
