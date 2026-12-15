@@ -106,6 +106,8 @@ SURROGATE = re.compile('[\ud800-\udfff]')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
 HOST = re.compile(r'^(?=.{4,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$')
 OWN_URL = re.compile(r'^https://(?:www\.)?heartside\.io(/[A-Za-z0-9/_-]*)?$')
+# A site fix's own address may name a file (/llms.txt, a page's .md alternate); still no query, fragment or `..`.
+FIX_URL = re.compile(r'^https://(?:www\.)?heartside\.io(/(?:[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/?)*)?$')
 PATH = re.compile(r'^/[a-z0-9][a-z0-9/_-]{0,199}$')
 DATE = re.compile(r'^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$')
 GAPS = ('no_page', 'not_retrieved', 'retrieved_not_cited', 'cited_not_first')
@@ -365,7 +367,7 @@ def _kit(raw):
     for fix in raw.get('site_fixes') if isinstance(raw.get('site_fixes'), list) else []:
         if not isinstance(fix, dict):
             continue
-        own = fix.get('url') if isinstance(fix.get('url'), str) and OWN_URL.match(fix['url']) else None
+        own = fix.get('url') if isinstance(fix.get('url'), str) and FIX_URL.match(fix['url']) else None
         cleaned = {'gate': _text(fix.get('gate'), 60), 'host': _host(fix.get('host'), fix.get('url')), 'url': own,
                    'fix': _text(fix.get('fix')), 'owner_repo': _text(fix.get('owner_repo'), 120)}
         if cleaned['fix']:
