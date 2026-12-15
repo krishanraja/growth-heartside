@@ -1,4 +1,0 @@
-Status: The Wednesday Answers brief now reads every saved AEO kit's off-site placements (with route, url and why where Control Center serves them, else host and source type) into a local target list mapped to the GEO-AEO levers, and bundles the kits' heartside site fixes (Markdown alternates, llms.txt) into one local build brief, both under gitignored local/answers/ and named in the pack by one counts-only line; no pitch is drafted and nothing is sent (rule 7).
-Changed: Ruling (Krish, 2026-12-15) asked for off-site citation routes prepared up to the send and Markdown and llms.txt fixes; this engine prepares the target list and the heartside build brief only.
-Next: On the next Wednesday run with saved kits, read local/answers/heartside-build-brief.md into a heartside build session and put the off-site target list in front of Krish for his decision on each lever.
-North Star check (2026-12-15): holds.
