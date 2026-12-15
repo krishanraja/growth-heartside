@@ -786,6 +786,20 @@ class AnswersBriefTest(unittest.TestCase):
         self.assertEqual(sorted(i['target_url'] for i in pack['items'] if i['platform'] == 'email'),
                          ['https://page5.example/gifts', 'https://page6.example/gifts'])
 
+    def test_the_notes_ledger_rides_the_checkpoint_so_a_fresh_scheduled_run_never_notes_last_weeks_pages(self):
+        self.assertTrue(state_store.permitted(ai_answers.NOTES_LEDGER))
+        self.keep([self.note_kit('What can I get my vet from the dog?', 3)])
+        _, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
+        self.assertEqual(result['off_site_notes'], 3)
+        archive = state_store.export(self.root, 'local/checkpoint/state.tgz')['path']
+        fresh = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, fresh, True)
+        state_store.restore(fresh, self.root / archive)  # as the next Actions run does: local/answers/ is not carried, the ledger is
+        shutil.copytree(self.root / 'local/control-center', fresh / 'local/control-center')  # the next week's kits
+        shutil.copytree(self.root / 'knowledge', fresh / 'knowledge')
+        pack, result = runner.answers_brief(fresh, self.growth, self.state, '2026-11-25')
+        self.assertEqual(result['off_site_notes'], 0)
+        self.assertIn('3 already noted in an earlier week', pack['items'][-1]['text'])
+
     def test_a_note_the_copy_check_refuses_is_held_whole_never_rewritten_and_never_counted(self):
         self.keep([self.note_kit('Is a dog mug a must-have gift from the dog?', 1)])
         pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)

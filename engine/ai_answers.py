@@ -125,7 +125,9 @@ OFF_SITE = 'local/answers/off-site-targets.md'
 BUILD_BRIEF = 'local/answers/heartside-build-brief.md'
 # Rule 7's one-person notes (Ruling, Krish, 2026-12-15): prepared for Krish's own send, never sent by this engine.
 NOTES = 'local/answers/off-site-notes.md'
-NOTES_LEDGER = 'local/answers/notes-ledger.json'
+# Under local/state/ so the recovery checkpoint carries it from run to run (engine/state_store.py DIRECTORIES):
+# without it each scheduled run would start empty and note last week's pages again. Pages and dates only, never a name.
+NOTES_LEDGER = 'local/state/answers-notes-ledger.json'
 NOTES_PER_WEEK = 5
 NOTE_ROUTES = ('guest_piece', 'comparison_inclusion', 'listing', 'correction')  # never a forum thread
 PERSON = re.compile(r"^[A-Za-z][A-Za-z .'-]{1,79}$")
@@ -654,9 +656,10 @@ def draft_notes(root, found, day, check=None, concept=None):
     follow-up chasing). Each note passes `check(text, creative_id)` whole or is held, never rewritten; with no `check`
     nothing is drafted. Its creative id is `EM_UTIL_NOTE_C<concept>_H<n>_V1_<day>`: the concept is `concept(question)`
     (the runner gives the bank question's number, else 0), and n counts this run's notes.
-    The person's name, where AEO serves one, goes only on the note's To line in the local file. Writes NOTES and
-    NOTES_LEDGER under gitignored local/answers/; with no kits the notes file is removed. Returns the notes (each a
-    dict of target and text) and the counts. Never raises, sends or spends."""
+    The person's name, where AEO serves one, goes only on the note's To line in the local file. Writes NOTES under
+    gitignored local/answers/ and NOTES_LEDGER under local/state/ (checkpointed, so it holds across runs); with no
+    kits the notes file is removed. Returns the notes (each a dict of target and text) and the counts. Never raises,
+    sends or spends."""
     root = Path(root)
     counts = {k: 0 for k in ('drafted', 'needs_name', 'held', 'over_cap', 'already', 'no_page')}
     path, ledger_path = root / NOTES, root / NOTES_LEDGER
