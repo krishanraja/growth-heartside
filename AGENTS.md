@@ -299,6 +299,16 @@ address of Krish's in anything.
    written for one specific public post, with no link, no selling, no
    template reused, and it goes out only inside a batch Krish approved
    (Ruling, Krish, 2026-11-16).
+   **AI-answer pages** (Ruling, Krish, 2026-12-15: "do all the rest",
+   approving the open AI-answers decisions). Beyond the 20 creators, the
+   engine may prepare, never send, one-person notes to the named editor or
+   writer of a third-party page AI assistants cite first for a Heartside
+   buyer question: a gift guide or listicle, a comparison page, a directory
+   for a listing, or a factual correction. At most 5 new pages a week, each
+   note written for that one person and citing the page, passed through the
+   copy check, kept in the local Answers pack and `local/answers/` for
+   Krish's own send. No forum thread, no follow-up, no page noted twice
+   (`engine/ai_answers.py`, `draft_notes`).
 8. **Only real numbers.** A number in a pack is one you read on a page today,
    with where you read it. Missing means "not shown", never a guess.
 9. **Stay in this repository.** Never change heartside, the store, Control

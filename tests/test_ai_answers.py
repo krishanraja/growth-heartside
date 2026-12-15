@@ -362,9 +362,9 @@ class KitsTest(unittest.TestCase):
         [k] = ai_answers.kits({'kits': [raw]})
         self.assertEqual(k['off_site'], [
             {'host': 'compare.example', 'url': None, 'source_type': 'blog', 'engines': ['perplexity'], 'mention': False,
-             'mention_ok': None, 'route': None, 'why': None},
+             'mention_ok': None, 'route': None, 'why': None, 'person': None},
             {'host': 'forum.example', 'url': 'https://www.forum.example/t/1', 'source_type': None, 'engines': [], 'mention': None,
-             'mention_ok': None, 'route': None, 'why': None}])
+             'mention_ok': None, 'route': None, 'why': None, 'person': None}])
         self.assertEqual([ai_answers.route_for(o) for o in k['off_site']], ['guest_piece', 'none'])
         self.assertEqual(ai_answers.kits({'kits': [k]}), [k], 'reading a cleaned kit again gives it back')
         self.assertEqual(ai_answers.kits({'kits': [kit('What can I get my groomer from the dog?', 1, off_site=None)]})[0]['off_site'], [])
@@ -577,7 +577,7 @@ class AnswersBriefTest(unittest.TestCase):
         pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
         self.assertEqual([i['target_name'] for i in pack['items']], ['Answers library: q03', 'Answers library: q04'])
         self.assertEqual(result, {'questions': ['q03', 'q04'], 'kits': 0, 'kits_dropped': 0, 'kit_lines_dropped': 0, 'kits_off_site': 0, 'published': 0, 'kits_hold': None,
-                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 0})
+                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 0, 'off_site_notes': 0})
         self.assertFalse((self.root / ai_answers.OFF_SITE).exists())
         self.assertEqual(pack['headline'], 'Answers library: the next two questions to draft')
         self.assertEqual(self.check(pack, [], state=self.state), [])
@@ -626,7 +626,7 @@ class AnswersBriefTest(unittest.TestCase):
         # Two kits briefed; the must-have kit dropped (its title and question both fail); the off-site kit passed over;
         # three lines dropped from the mom kit (the H2, the em dash rule and the link fix), plus the dropped kit's title.
         self.assertEqual(result, {'questions': ['q05'], 'kits': 2, 'kits_dropped': 1, 'kit_lines_dropped': 4, 'kits_off_site': 1, 'published': 0, 'kits_hold': None,
-                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 2})
+                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 2, 'off_site_notes': 0})
         public = json.dumps(result)
         for word in ('vet', 'mom', 'groomer', 'rival', 'must'):
             self.assertNotIn(word, public)
@@ -695,7 +695,13 @@ class AnswersBriefTest(unittest.TestCase):
         self.assertEqual(note['text'], 'Off-site: 8 targets (comparison inclusion 1, listing 1, gift-guide editor pitch 2, correction 2, '
                                        'disclosed forum answer 2), 2 passed over; heartside site fixes: 4 (markdown alternates 2, llms.txt 2). '
                                        'Target list in local/answers/off-site-targets.md, build brief in local/answers/heartside-build-brief.md, '
-                                       'both on this machine only; no pitch is written and nothing is sent.')
+                                       'both on this machine only; 2 one-person notes prepared for Krish\'s own send in '
+                                       'local/answers/off-site-notes.md (at most 5 new pages a week; 2 need the person\'s name read from the '
+                                       'page, 4 without a page address); nothing is sent.')
+        # Only the two targets with a page address to cite get a note (the forum thread never does), each an email draft.
+        self.assertEqual([(i['platform'], i['target_url']) for i in pack['items'][-3:-1]],
+                         [('email', 'https://compare.example/best-dog-gifts'), ('email', 'https://mag.example/guide')])
+        self.assertEqual(result['off_site_notes'], 2)
         public = json.dumps(result) + note['text']
         for word in ('vet', 'groomer', 'compare.example', 'reddit', 'Markdown alternate', 'mugs'):
             self.assertNotIn(word, public)
@@ -716,7 +722,85 @@ class AnswersBriefTest(unittest.TestCase):
         (self.root / ai_answers.CACHE).unlink()
         _, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
         self.assertEqual(result['off_site_targets'], 0)
-        self.assertFalse((self.root / ai_answers.OFF_SITE).exists() or (self.root / ai_answers.BUILD_BRIEF).exists())
+        self.assertFalse((self.root / ai_answers.OFF_SITE).exists() or (self.root / ai_answers.BUILD_BRIEF).exists()
+                         or (self.root / ai_answers.NOTES).exists())
+
+    def note_kit(self, question, n, person=None, route='guest_piece', start=0, **kw):
+        return kit(question, n, off_site=[{'host': f'page{i}.example', 'url': f'https://page{i}.example/gifts', 'route': route,
+                                           'source_type': 'gift guide', 'why': 'Cited first.', **({'editor': person} if person else {})}
+                                          for i in range(start, start + n)], **kw)
+
+    def test_one_person_notes_go_to_the_named_editor_citing_the_page_for_krishs_own_send(self):
+        # Ruling (Krish, 2026-12-15): rule 7 extended to one-person notes to the named editor or writer of a cited page.
+        vet = 'What can I get my vet from the dog?'
+        self.keep([kit(vet, 4, off_site=[
+            {'host': 'guide.example', 'url': 'https://guide.example/dog-gifts', 'route': 'guest_piece', 'editor': 'Jordan Example', 'why': 'Cited first.'},
+            {'host': 'versus.example', 'url': 'https://versus.example/mugs', 'route': 'comparison_inclusion', 'author': 'Riley Sample'},
+            {'host': 'dir.example', 'url': 'https://dir.example/shops', 'route': 'listing', 'person': 'someone@dir.example'},
+            {'host': 'old.example', 'url': 'https://old.example/review', 'route': 'correction', 'mention': True, 'mention_ok': False},
+            {'host': 'www.reddit.com', 'url': 'https://www.reddit.com/r/dogs/y', 'route': 'answer_thread', 'editor': 'Thread Owner'}])])
+        pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
+        self.assertEqual(self.check(pack, [], state=self.state), [], 'every note passes the pack\'s own copy check')
+        emails = [i for i in pack['items'] if i['platform'] == 'email']
+        self.assertEqual([i['target_url'] for i in emails], ['https://guide.example/dog-gifts', 'https://versus.example/mugs',
+                                                              'https://dir.example/shops', 'https://old.example/review'])
+        self.assertEqual([i['creative_id'] for i in emails], [f'EM_UTIL_NOTE_C00_H0{n}_V1_20261118' for n in range(1, 5)],
+                         'a question the bank lacks is concept 0; each note its own hook')
+        self.assertEqual(result['off_site_notes'], 4)
+        guide = next(i for i in emails if 'guide.example' in i['target_url'])
+        self.assertIn('AI assistants cite your page https://guide.example/dog-gifts when people ask "What can I get my vet from the dog?"', guide['text'])
+        self.assertIn('If you update the guide, would you consider Heartside for it?', guide['text'])
+        correction = next(i for i in emails if 'old.example' in i['target_url'])
+        self.assertIn('may no longer match the store', correction['text'])
+        for item in emails:
+            self.assertTrue(item['text'].endswith('Thank you,\nHeartside, heartside.io'))
+            for word in ('!', '\u2014', 'Krish', 'free', '$'):
+                self.assertNotIn(word, item['text'], 'no offer, price or first person in Krish\'s name')
+        # The person's name stays in the local notes file only: never the pack or the result.
+        public = json.dumps(pack) + json.dumps(result)
+        for name in ('Jordan', 'Riley', 'someone@', 'Thread Owner'):
+            self.assertNotIn(name, public)
+        notes = (self.root / ai_answers.NOTES).read_text()
+        self.assertIn('- To: Jordan Example', notes)
+        self.assertIn('- To: Riley Sample', notes)
+        self.assertNotIn('someone@', notes, 'an address is never a name')
+        self.assertEqual(notes.count('the editor or writer named on the page (not served'), 2)
+        self.assertNotIn('reddit', notes, 'a forum thread gets no note')
+        self.assertIn('Nothing here has been sent.', notes)
+
+    def test_at_most_five_new_pages_a_week_and_a_page_is_never_noted_again_in_a_later_week(self):
+        self.keep([self.note_kit('What can I get my vet from the dog?', 7)])
+        pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)  # a Wednesday
+        self.assertEqual(result['off_site_notes'], 5)
+        self.assertIn('2 over the weekly cap', pack['items'][-1]['text'])
+        self.assertEqual(self.check(pack, [], state=self.state), [])
+        # A rebuild later the same week prepares the same five again, counting none twice; the two stay over the cap.
+        _, result = runner.answers_brief(self.root, self.growth, self.state, '2026-11-22')
+        self.assertEqual(result['off_site_notes'], 5)
+        ledger = json.loads((self.root / ai_answers.NOTES_LEDGER).read_text())
+        self.assertEqual(len(ledger), 5)
+        # The next week: the five already noted are never noted again (no follow-up chasing); the other two now fit.
+        pack, result = runner.answers_brief(self.root, self.growth, self.state, '2026-11-25')
+        self.assertEqual(result['off_site_notes'], 2)
+        self.assertIn('5 already noted in an earlier week', pack['items'][-1]['text'])
+        self.assertEqual(sorted(i['target_url'] for i in pack['items'] if i['platform'] == 'email'),
+                         ['https://page5.example/gifts', 'https://page6.example/gifts'])
+
+    def test_a_note_the_copy_check_refuses_is_held_whole_never_rewritten_and_never_counted(self):
+        self.keep([self.note_kit('Is a dog mug a must-have gift from the dog?', 1)])
+        pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
+        self.assertEqual(result['off_site_notes'], 0)
+        self.assertIn('1 held by the copy check', pack['items'][-1]['text'])
+        self.assertNotIn('must-have', json.dumps(pack))
+        self.assertFalse(json.loads((self.root / ai_answers.NOTES_LEDGER).read_text()), 'a held note uses none of the week')
+        self.assertEqual(self.check(pack, [], state=self.state), [])
+
+    def test_without_a_checker_nothing_is_drafted(self):
+        found = ai_answers.kits({'kits': [self.note_kit('What can I get my vet from the dog?', 2)]})
+        notes, counts = ai_answers.draft_notes(self.root, found, self.DAY)
+        self.assertEqual((notes, counts['drafted'], counts['held']), ([], 0, 2))
+        notes, counts = ai_answers.draft_notes(self.root, found, self.DAY, check=lambda text, cid: 1 / 0)
+        self.assertEqual((notes, counts['held']), ([], 2), 'a checker that fails holds, never passes')
 
     def test_a_job_without_the_token_holds_visibly_and_a_read_clears_it(self):
         from engine import protocol

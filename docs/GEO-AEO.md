@@ -160,7 +160,7 @@ Each is free. Each needs Krish's logins, so Cowork does the clicks:
 ## 8. Off-site: what makes an engine trust the answer
 
 - **Creators** (`docs/CREATORS.md`): disclosed gifted posts give real photos and real words about real dogs, which engines read as third-party evidence.
-- **Gift guides:** pitch "gifts from the dog" to editors of "gifts for dog lovers" roundups. Each pitch is a draft for Krish to send.
+- **Gift guides:** pitch "gifts from the dog" to editors of "gifts for dog lovers" roundups. Each pitch is a draft for Krish to send. The Answers job prepares one-person notes for the pages AI assistants cite first (gift guides, comparison pages, listings and corrections), at most 5 new pages a week (AGENTS.md rule 7; Ruling, Krish, 2026-12-15).
 - **Reddit and forums:** answer genuinely in threads like r/dogs gift questions, as Heartside, disclosed, only where the question fits. Never astroturf; never post as a customer.
 - **YouTube and Pinterest:** each answer gets a Short or pin whose description is the short answer and a link.
 
