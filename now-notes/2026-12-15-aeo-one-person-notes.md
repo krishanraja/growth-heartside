@@ -1,4 +1,0 @@
-Status: The Wednesday Answers brief now prepares rule 7's one-person notes from the off-site targets: one note per cited gift guide, comparison page, listing or page to correct that has its own address, at most 5 new pages a week, each citing its page, checked whole by the copy check as an email draft or held, into local/answers/off-site-notes.md and the local Answers pack for Krish's own send; nothing is sent, no forum thread gets one, and no page is noted twice.
-Changed: Ruling (Krish, 2026-12-15) extended rule 7 beyond the 20 approved creators to these notes; AGENTS.md rule 7, jobs/answers.md, knowledge/COPY-DOCTRINE.md and docs/GEO-AEO.md say so, and engine/ai_answers.py draft_notes builds them with synthetic-kit tests.
-Next: On the next Wednesday run with saved kits, read local/answers/off-site-notes.md, confirm each page's named editor or writer today, and put the checked notes in front of Krish for his own send.
-North Star check (2026-12-15): holds.
