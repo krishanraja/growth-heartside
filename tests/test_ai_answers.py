@@ -350,8 +350,24 @@ class KitsTest(unittest.TestCase):
         self.assertIsNone(k['gap_class'])
         self.assertEqual(k['target'], {'kind': 'update_page', 'url': None, 'host': 'heartside.io', 'suggested_path': None})
         self.assertEqual([b['host'] for b in k['beat']], ['rival.example', 'gifts.example', 'three.example'])
-        self.assertEqual(k['site_fixes'], [{'gate': 'faq_schema', 'host': 'heartside.io', 'fix': 'Add FAQPage markup.', 'owner_repo': 'krishanraja/heartside'}])
+        self.assertEqual(k['site_fixes'], [{'gate': 'faq_schema', 'host': 'heartside.io', 'url': 'https://heartside.io/x', 'fix': 'Add FAQPage markup.', 'owner_repo': 'krishanraja/heartside'}])
         self.assertEqual(k['capsule'], {'rules': ['Answer in the first sentence.'], 'must_cover': []})
+
+    def test_an_off_site_item_is_cleaned_and_falls_back_to_host_and_source_type(self):
+        raw = kit('What can I get my vet from the dog?', 1, off_site=[
+            {'host': 'WWW.Compare.Example', 'source_type': 'blog', 'engines': ['perplexity', 7], 'url': 'https://compare.example/a b',
+             'route': 'a new route', 'why': 'x' * 201, 'mention': '', 'mention_ok': 'yes'},
+            {'url': 'https://www.forum.example/t/1', 'engines': 'grok'},
+            {'host': None}, 3])
+        [k] = ai_answers.kits({'kits': [raw]})
+        self.assertEqual(k['off_site'], [
+            {'host': 'compare.example', 'url': None, 'source_type': 'blog', 'engines': ['perplexity'], 'mention': False,
+             'mention_ok': None, 'route': None, 'why': None},
+            {'host': 'forum.example', 'url': 'https://www.forum.example/t/1', 'source_type': None, 'engines': [], 'mention': None,
+             'mention_ok': None, 'route': None, 'why': None}])
+        self.assertEqual([ai_answers.route_for(o) for o in k['off_site']], ['guest_piece', 'none'])
+        self.assertEqual(ai_answers.kits({'kits': [k]}), [k], 'reading a cleaned kit again gives it back')
+        self.assertEqual(ai_answers.kits({'kits': [kit('What can I get my groomer from the dog?', 1, off_site=None)]})[0]['off_site'], [])
 
     def test_misses_and_moves_puts_kits_first(self):
         s = {**on_file(3), 'kits': [kit('What can I get my vet from the dog?', 2), kit('What can I get my groomer from the dog?', 1)],
@@ -560,7 +576,9 @@ class AnswersBriefTest(unittest.TestCase):
     def test_without_kits_the_brief_is_the_banks_next_two_questions_as_before(self):
         pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
         self.assertEqual([i['target_name'] for i in pack['items']], ['Answers library: q03', 'Answers library: q04'])
-        self.assertEqual(result, {'questions': ['q03', 'q04'], 'kits': 0, 'kits_dropped': 0, 'kit_lines_dropped': 0, 'kits_off_site': 0, 'published': 0, 'kits_hold': None})
+        self.assertEqual(result, {'questions': ['q03', 'q04'], 'kits': 0, 'kits_dropped': 0, 'kit_lines_dropped': 0, 'kits_off_site': 0, 'published': 0, 'kits_hold': None,
+                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 0})
+        self.assertFalse((self.root / ai_answers.OFF_SITE).exists())
         self.assertEqual(pack['headline'], 'Answers library: the next two questions to draft')
         self.assertEqual(self.check(pack, [], state=self.state), [])
 
@@ -583,7 +601,9 @@ class AnswersBriefTest(unittest.TestCase):
         pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
         self.assertEqual(self.check(pack, [], state=self.state), [], 'the brief passes the pack\'s own check')
         self.assertEqual(pack['headline'], 'Answers library: the next two questions to draft, AEO-Engine\'s win kits first')
-        vet, mom_item = pack['items']
+        vet, mom_item, local_note = pack['items']
+        self.assertEqual(local_note['platform'], 'other')
+        self.assertEqual(local_note['text'].split(';')[1].strip().split('.')[0], 'heartside site fixes: 2 (other gates 2)')
         # The highest priority first (AEO-Engine's own order), after the off-site and dropped kits ranked above it. Its title fails the linter (an exclamation mark), so its question is the title; nothing is rewritten.
         self.assertEqual(vet['text'].splitlines()[0], 'Title: What can I get my vet from the dog?')
         self.assertEqual(vet['creative_id'], 'WEB_UTIL_ARTICLE_C29_H01_V1_20261118', 'a question the bank lacks takes the next number')
@@ -605,10 +625,13 @@ class AnswersBriefTest(unittest.TestCase):
         self.assertIn('utm_content=WEB_UTIL_ARTICLE_C05_H01_V1_20261118', text)
         # Two kits briefed; the must-have kit dropped (its title and question both fail); the off-site kit passed over;
         # three lines dropped from the mom kit (the H2, the em dash rule and the link fix), plus the dropped kit's title.
-        self.assertEqual(result, {'questions': ['q05'], 'kits': 2, 'kits_dropped': 1, 'kit_lines_dropped': 4, 'kits_off_site': 1, 'published': 0, 'kits_hold': None})
+        self.assertEqual(result, {'questions': ['q05'], 'kits': 2, 'kits_dropped': 1, 'kit_lines_dropped': 4, 'kits_off_site': 1, 'published': 0, 'kits_hold': None,
+                                  'off_site_targets': 0, 'off_site_passed': 0, 'site_fixes_heartside': 2})
         public = json.dumps(result)
         for word in ('vet', 'mom', 'groomer', 'rival', 'must'):
             self.assertNotIn(word, public)
+        for word in ('vet', 'mom', 'groomer', 'rival', 'FAQPage'):
+            self.assertNotIn(word, local_note['text'], 'the counts-only line carries no kit words')
 
     def test_a_new_page_is_always_in_the_answers_blog_whatever_path_aeo_suggests(self):
         # AEO-Engine's own shape: suggestedPath is always /answers/<slug> (62-kits.ts), which the Shopify store cannot serve.
@@ -638,6 +661,62 @@ class AnswersBriefTest(unittest.TestCase):
         self.assertEqual(self.check(written, [], state=self.state), [])
         self.assertEqual([i['creative_id'] for i in written['items']], ['WEB_UTIL_ARTICLE_C29_H01_V1_20261118', 'WEB_UTIL_ARTICLE_C30_H01_V1_20261118'])
         self.assertTrue((self.root / 'local/packs/2026-11-18-answers.md').exists())
+
+    def test_off_site_placements_map_to_the_levers_in_a_local_target_list_counts_only_in_the_brief(self):
+        vet = 'What can I get my vet from the dog?'
+        self.keep([
+            kit(vet, 3, off_site=[
+                {'host': 'compare.example', 'source_type': 'blog', 'engines': ['perplexity'], 'url': 'https://compare.example/best-dog-gifts',
+                 'route': 'comparison_inclusion', 'why': 'Cited first on three engines; lists five rivals and no gift from the dog.'},
+                {'host': 'shop.example', 'source_type': 'marketplace', 'engines': ['chatgpt'], 'route': 'listing', 'why': 'A listing page engines read.'},
+                {'host': 'mag.example', 'source_type': 'editorial', 'engines': ['claude'], 'route': 'guest_piece', 'url': 'https://mag.example/guide'},
+                {'host': 'wrong.example', 'source_type': 'blog', 'engines': ['grok'], 'mention': 'Heartside prints words on mugs', 'mention_ok': False, 'route': 'correction'},
+                {'host': 'www.reddit.com', 'source_type': 'forum', 'engines': ['perplexity'], 'route': 'answer_thread', 'url': 'https://www.reddit.com/r/dogs/x'},
+                {'host': 'none.example', 'source_type': 'blog', 'engines': [], 'route': 'none'},
+                {'host': 'compare.example', 'url': 'https://compare.example/best-dog-gifts', 'route': 'comparison_inclusion'},
+                'x', {'host': 'not a host'}],
+                site_fixes=[{'gate': 'page_markdown_alternate', 'host': 'heartside.io', 'url': 'https://heartside.io/blogs/answers/vet', 'fix': 'Serve a Markdown alternate.', 'owner_repo': 'krishanraja/heartside'},
+                            {'gate': 'page_markdown_same_words', 'host': 'heartside.io', 'fix': 'Keep the Markdown words the same as the page.', 'owner_repo': None},
+                            {'gate': 'page_in_llms_txt', 'host': 'heartside.io', 'fix': 'List the page in llms.txt.', 'owner_repo': 'heartside'},
+                            {'gate': 'llms_txt_present', 'host': 'heartside.io', 'fix': 'Publish llms.txt.', 'owner_repo': 'krishanraja/heartside'},
+                            {'gate': 'robots', 'host': 'heartside.io', 'fix': 'Open to GPTBot.', 'owner_repo': 'krishanraja/control-center'}]),
+            # An older kit: no url, route or why, so its source type (else its host) picks the lever.
+            kit('What can I get my groomer from the dog?', 2, target={'kind': 'off_site_only', 'url': None, 'host': 'reddit.com', 'suggested_path': None},
+                off_site=[{'host': 'quora.com', 'source_type': None, 'engines': ['chatgpt']},
+                          {'host': 'roundup.example', 'source_type': 'gift guide', 'engines': ['gemini']},
+                          {'host': 'odd.example', 'source_type': 'video', 'engines': []},
+                          {'host': 'listed.example', 'source_type': 'blog', 'mention': True, 'mention_ok': False}],
+                site_fixes=[{'gate': 'page_in_llms_txt', 'host': 'heartside.io', 'fix': 'List the page in llms.txt.', 'owner_repo': 'heartside'}])])
+        pack, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
+        self.assertEqual(self.check(pack, [], state=self.state), [], 'the brief, with its counts-only line, passes the pack\'s own check')
+        self.assertEqual((result['off_site_targets'], result['off_site_passed'], result['site_fixes_heartside']), (8, 2, 4))
+        note = pack['items'][-1]
+        self.assertEqual(note['platform'], 'other')
+        self.assertEqual(note['text'], 'Off-site: 8 targets (comparison inclusion 1, listing 1, gift-guide editor pitch 2, correction 2, '
+                                       'disclosed forum answer 2), 2 passed over; heartside site fixes: 4 (markdown alternates 2, llms.txt 2). '
+                                       'Target list in local/answers/off-site-targets.md, build brief in local/answers/heartside-build-brief.md, '
+                                       'both on this machine only; no pitch is written and nothing is sent.')
+        public = json.dumps(result) + note['text']
+        for word in ('vet', 'groomer', 'compare.example', 'reddit', 'Markdown alternate', 'mugs'):
+            self.assertNotIn(word, public)
+        targets = (self.root / ai_answers.OFF_SITE).read_text()
+        self.assertIn('https://compare.example/best-dog-gifts: Cited first on three engines', targets)
+        self.assertEqual(targets.count('compare.example/best-dog-gifts'), 1, 'each page once')
+        self.assertIn('## gift-guide editor pitch (2)', targets)
+        self.assertIn('roundup.example: no reason given (older kit); route from source type (older kit)', targets)
+        self.assertIn('quora.com: no reason given', targets)
+        self.assertNotIn('Heartside prints words', targets, 'a mention is read as a flag, never kept as words')
+        self.assertNotIn('odd.example', targets)
+        brief = (self.root / ai_answers.BUILD_BRIEF).read_text()
+        self.assertIn('## markdown alternates (2)', brief)
+        self.assertIn('page_markdown_alternate on https://heartside.io/blogs/answers/vet: Serve a Markdown alternate.', brief)
+        self.assertEqual(brief.count('List the page in llms.txt.'), 1, 'a fix two kits share is briefed once')
+        self.assertNotIn('GPTBot', brief, 'a fix another repository owns is not heartside\'s')
+        # The kits go: both local files go with them, so a stale list is never read as this week's.
+        (self.root / ai_answers.CACHE).unlink()
+        _, result = runner.answers_brief(self.root, self.growth, self.state, self.DAY)
+        self.assertEqual(result['off_site_targets'], 0)
+        self.assertFalse((self.root / ai_answers.OFF_SITE).exists() or (self.root / ai_answers.BUILD_BRIEF).exists())
 
     def test_a_job_without_the_token_holds_visibly_and_a_read_clears_it(self):
         from engine import protocol

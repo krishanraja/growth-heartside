@@ -242,7 +242,8 @@ def answers_brief(root, growth, state, day, now=None):
     numbers = [int(q['id'][1:]) for q in rows if re.fullmatch(r'q\d{2,3}', str(q.get('id')))]
     fresh = max(numbers, default=0) + 1
     items, ids, covered, dropped_lines, dropped_kits, off_site = [], [], set(), 0, 0, 0
-    for kit in ai_answers.saved_kits(root, now):
+    found = ai_answers.saved_kits(root, now)
+    for kit in found:
         if len(items) == 2:
             break
         if kit['target']['kind'] == 'off_site_only':
@@ -273,13 +274,21 @@ def answers_brief(root, growth, state, day, now=None):
                'why': 'Next ' + q['status'] + ' question in tier ' + str(q['tier']) + ' (docs/GEO-AEO.md section 4).',
                'text': 'Title: ' + q['question'] + '\nBrief: draft to docs/GEO-AEO.md section 4, leading to ' + q['leads_to'] + '.\n' + demand(q['seed'])}
               for q in nxt]
+    # Every saved kit's off-site placements (a target list, mapped to the GEO-AEO levers) and heartside's site fixes
+    # (one build brief) go to gitignored local/answers/; the brief names them in one counts-only line.
+    targets, passed, fixes = ai_answers.write_local(root, found, day)
+    if targets or passed or fixes:
+        items.append({'platform': 'other', 'target_name': 'Off-site targets and heartside site fixes, from AEO-Engine\'s kits',
+                      'why': 'Read the two local files before drafting; an editor pitch or forum answer stays Krish\'s decision (rule 7).',
+                      'text': ai_answers.off_site_line(targets, passed, fixes)})
     held = None if used else ai_answers.kits_hold(root)
     headline = ('Answers library: the next two questions to draft, AEO-Engine\'s win kits first' if used
                 else 'Answers library: the next two questions to draft' + (f' (held: {held})' if held else ''))
     pack = evidence_pack(state, day, 'answers', headline, items)
     return pack, {'questions': ids + [q['id'] for q in nxt], 'kits': used, 'kits_dropped': dropped_kits,
                   'kit_lines_dropped': dropped_lines, 'kits_off_site': off_site, 'published': 0,
-                  'kits_hold': held}
+                  'kits_hold': held, 'off_site_targets': len(targets), 'off_site_passed': passed,
+                  'site_fixes_heartside': len(fixes)}
 
 
 def run_job(root, growth, job, day):

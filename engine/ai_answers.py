@@ -54,6 +54,14 @@ Center serves one). Everything is read loosely: a missing or malformed field
 means no kits, never an error. This repository and its Actions logs are public,
 so the report's lines carry counts only, never a question or a kit's words.
 
+The Wednesday brief also writes, from every saved kit, an off-site target list
+(each `off_site` page mapped to a docs/GEO-AEO.md lever by AEO's `route`, else
+by its source type and host) and one heartside build brief (the kits' site
+fixes heartside owns), both under gitignored local/answers/ (`write_local`),
+and names them in one counts-only line (`off_site_line`). No pitch is drafted
+and nothing is sent: rule 7 keeps outreach to strangers to the 20 approved
+creators (Ruling, Krish, 2026-12-15).
+
 The Wednesday Answers job then briefs its two answers from AEO's kits, best
 priority first, then from what AEO found: the questions another site is cited
 first on, and AEO's moves (`misses_and_moves`). Never fatal: a failed read or
@@ -94,6 +102,20 @@ DATE = re.compile(r'^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z
 GAPS = ('no_page', 'not_retrieved', 'retrieved_not_cited', 'cited_not_first')
 TARGETS = ('new_page', 'update_page', 'off_site_only')
 HEARTSIDE_REPOS = ('heartside', 'krishanraja/heartside')
+# A kit's off-site route (AEO-Engine, where Control Center serves it) and the docs/GEO-AEO.md lever it maps to.
+ROUTES = ('comparison_inclusion', 'listing', 'guest_piece', 'correction', 'answer_thread', 'none')
+LEVERS = {'comparison_inclusion': 'comparison inclusion', 'listing': 'listing', 'guest_piece': 'gift-guide editor pitch',
+          'correction': 'correction', 'answer_thread': 'disclosed forum answer'}
+# An older kit carries no route: its source type (else its host) picks one, first match wins, deterministically.
+SOURCE_ROUTES = (('answer_thread', ('forum', 'reddit', 'quora', 'community', 'thread', 'discussion', 'q&a', 'qa')),
+                 ('listing', ('directory', 'listing', 'marketplace', 'merchant', 'shopping', 'retailer', 'store')),
+                 ('comparison_inclusion', ('comparison', 'review', 'versus', 'best')),
+                 ('guest_piece', ('gift', 'guide', 'roundup', 'listicle', 'editorial', 'blog', 'news', 'media', 'magazine', 'article')))
+FORUM_HOSTS = ('reddit.com', 'quora.com')
+OFF_SITE = 'local/answers/off-site-targets.md'
+BUILD_BRIEF = 'local/answers/heartside-build-brief.md'
+FIX_GROUPS = (('markdown alternates', ('page_markdown_alternate', 'page_markdown_same_words')),
+              ('llms.txt', ('page_in_llms_txt', 'llms_txt_present')))
 
 
 def valid(text):
@@ -249,6 +271,54 @@ def _number(value):
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) else None
 
 
+def _url(value):
+    """A plain http(s) address of at most 500 characters with a real host, or None."""
+    if not isinstance(value, str) or len(value) > 500 or any(c.isspace() for c in value):
+        return None
+    try:
+        parts = urllib.parse.urlsplit(value)
+    except ValueError:
+        return None
+    return value if parts.scheme in ('http', 'https') and _host(parts.hostname) else None
+
+
+def _flag(value):
+    return value if isinstance(value, bool) else None
+
+
+def _off_site(raw):
+    """One off-site placement (`{host, source_type, engines, mention?, mention_ok?}`, and where served `url`, `route`
+    and `why`), cleaned, or None. An older kit without url, route or why reads as host and source type alone."""
+    if not isinstance(raw, dict):
+        return None
+    url = _url(raw.get('url'))
+    host = _host(raw.get('host'), url)
+    if not host:
+        return None
+    mention = raw.get('mention')
+    mentioned = mention if isinstance(mention, bool) else (bool(mention.strip()) if isinstance(mention, str) else None)
+    route = raw.get('route')
+    return {'host': host, 'url': url, 'source_type': _text(raw.get('source_type'), 60),
+            'engines': _texts(raw.get('engines'), 40, 6), 'mention': mentioned,
+            'mention_ok': _flag(raw.get('mention_ok')), 'route': route if route in ROUTES else None,
+            'why': _text(raw.get('why'), 200)}
+
+
+def route_for(item):
+    """The route for one cleaned off-site item: AEO's own where given, else from its mention, source type and host."""
+    if item.get('route'):
+        return item['route']
+    if item.get('mention') and item.get('mention_ok') is False:
+        return 'correction'  # the page names Heartside wrongly
+    kind = (item.get('source_type') or '').lower()
+    for route, words in SOURCE_ROUTES:
+        if any(word in kind for word in words):
+            return route
+    if any(item['host'] == h or item['host'].endswith('.' + h) for h in FORUM_HOSTS):
+        return 'answer_thread'
+    return 'none'
+
+
 def _kit(raw):
     """One kit, cleaned to the fields this engine briefs from, or None. Reading a cleaned kit again gives it back."""
     if not isinstance(raw, dict):
@@ -270,7 +340,8 @@ def _kit(raw):
     for fix in raw.get('site_fixes') if isinstance(raw.get('site_fixes'), list) else []:
         if not isinstance(fix, dict):
             continue
-        cleaned = {'gate': _text(fix.get('gate'), 60), 'host': _host(fix.get('host'), fix.get('url')),
+        own = fix.get('url') if isinstance(fix.get('url'), str) and OWN_URL.match(fix['url']) else None
+        cleaned = {'gate': _text(fix.get('gate'), 60), 'host': _host(fix.get('host'), fix.get('url')), 'url': own,
                    'fix': _text(fix.get('fix')), 'owner_repo': _text(fix.get('owner_repo'), 120)}
         if cleaned['fix']:
             fixes.append(cleaned)
@@ -282,7 +353,8 @@ def _kit(raw):
             'target': {'kind': kind if kind in TARGETS else None, 'url': url,
                        'host': _host(target.get('host'), url), 'suggested_path': path},
             'capsule': {'rules': _texts(capsule.get('rules')), 'must_cover': _texts(capsule.get('must_cover'), 200)},
-            'h2s': _texts(raw.get('h2s'), 120, 6), 'beat': beat[:3], 'site_fixes': fixes[:5]}
+            'h2s': _texts(raw.get('h2s'), 120, 6), 'beat': beat[:3], 'site_fixes': fixes[:5],
+            'off_site': [o for o in (_off_site(x) for x in (raw.get('off_site') if isinstance(raw.get('off_site'), list) else [])) if o][:8]}
 
 
 def kits(s):
@@ -393,6 +465,123 @@ def kits_line(found):
     if not n:
         return 'AEO-Engine has no win kit for Heartside yet.'
     return f'AEO-Engine has {n} win kit{"" if n == 1 else "s"} for Heartside; the Wednesday Answers brief takes the best two.'
+
+
+# ---------------------------------------------------------------------------
+# Off-site targets and heartside's site fixes: local files for the Wednesday brief, counts in the log.
+# ---------------------------------------------------------------------------
+def off_site_targets(found):
+    """Every off-site placement across the kits, each page once (its address, else its host), with its route and lever.
+
+    A target list only: which page, which docs/GEO-AEO.md lever, and why. No pitch, post or note is written here, and
+    nothing is sent: rule 7 keeps outreach to strangers to the 20 creators Krish approved, so whether to pitch an editor
+    or answer a thread is his decision, made outside this engine. Route `none` is passed over, counted."""
+    targets, passed, seen = [], 0, set()
+    for kit in found:
+        for item in kit.get('off_site') or []:
+            route = route_for(item)
+            key = (item.get('url') or item['host'], route)
+            if key in seen:
+                continue
+            seen.add(key)
+            if route not in LEVERS:
+                passed += 1
+                continue
+            targets.append({'question': kit.get('question') or kit.get('title'), 'page': item.get('url') or item['host'],
+                            'host': item['host'], 'route': route, 'lever': LEVERS[route],
+                            'route_from': 'AEO-Engine' if item.get('route') else 'source type (older kit)',
+                            'why': item.get('why'), 'engines': item.get('engines') or [], 'source_type': item.get('source_type')})
+    return targets, passed
+
+
+def heartside_fixes(found):
+    """Every site fix across the kits that is heartside's to make (`for_heartside`), each once, in kit order."""
+    fixes, seen = [], set()
+    for kit in found:
+        for fix in kit.get('site_fixes') or []:
+            key = (fix.get('gate'), fix.get('url') or fix.get('host'), fix.get('fix'))
+            if for_heartside(fix) and key not in seen:
+                seen.add(key)
+                fixes.append({**fix, 'question': kit.get('question') or kit.get('title')})
+    return fixes
+
+
+def fix_group(gate):
+    return next((name for name, gates in FIX_GROUPS if gate in gates), 'other gates')
+
+
+def _counts(values, order):
+    return ', '.join(f'{name} {n}' for name in order if (n := values.count(name)))
+
+
+def off_site_line(targets, passed, fixes):
+    """One line, counts only (the Actions log is public): never a host, a page, a question or a kit's words."""
+    if not (targets or passed or fixes):
+        return 'AEO-Engine\'s kits carry no off-site target and no heartside site fix.'
+    levers = _counts([t['lever'] for t in targets], list(LEVERS.values()))
+    groups = _counts([fix_group(f.get('gate')) for f in fixes], [n for n, _ in FIX_GROUPS] + ['other gates'])
+    return (f'Off-site: {_plural(len(targets), "target")}' + (f' ({levers})' if levers else '')
+            + (f', {passed} passed over' if passed else '') + f'; heartside site fixes: {len(fixes)}'
+            + (f' ({groups})' if groups else '') + f'. Target list in {OFF_SITE}, build brief in {BUILD_BRIEF}, '
+            'both on this machine only; no pitch is written and nothing is sent.')
+
+
+def _write(path, text):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(text)
+        temporary.replace(path)
+        return True
+    except OSError:
+        return False
+
+
+def write_local(root, found, day):
+    """Write the off-site target list and heartside's build brief under gitignored local/answers/, from the saved kits.
+    With no kits both are removed, so a stale list is never read as this week's. Returns the counts. Never raises."""
+    targets, passed = off_site_targets(found)
+    fixes = heartside_fixes(found)
+    root = Path(root)
+    if not found:
+        for name in (OFF_SITE, BUILD_BRIEF):
+            try:
+                (root / name).unlink()
+            except OSError:
+                pass
+        return targets, passed, fixes
+    lines = [f'# Off-site targets, {day}', '',
+             'From AEO-Engine\'s win kits: the third-party pages cited for a buyer question Heartside loses, each mapped to a',
+             'lever in docs/GEO-AEO.md section 8. A target list only. No pitch, post or note is drafted here, and nothing is',
+             'sent: rule 7 (AGENTS.md) keeps outreach to strangers to the 20 creators Krish approved, so an editor pitch or',
+             'a forum answer is his decision. Never commit this file.', '']
+    for lever in LEVERS.values():
+        rows = [t for t in targets if t['lever'] == lever]
+        if rows:
+            lines += [f'## {lever} ({len(rows)})', '']
+            for t in rows:
+                lines.append(f'- {t["page"]}: {t["why"] or "no reason given (older kit)"}; route from {t["route_from"]}'
+                             + (f'; source {t["source_type"]}' if t['source_type'] else '')
+                             + (f'; engines {", ".join(t["engines"])}' if t['engines'] else '')
+                             + f'; question: {t["question"]}')
+            lines.append('')
+    if passed:
+        lines += [f'{passed} placement{"" if passed == 1 else "s"} with no lever (route none) passed over.', '']
+    brief = [f'# Heartside build brief, {day}', '',
+             'Site fixes from AEO-Engine\'s win kits that are heartside\'s to make (rule 9: this engine never edits heartside;',
+             'a heartside build session makes them). Never commit this file.', '']
+    for group in [n for n, _ in FIX_GROUPS] + ['other gates']:
+        rows = [f for f in fixes if fix_group(f.get('gate')) == group]
+        if rows:
+            brief += [f'## {group} ({len(rows)})', '']
+            brief += [f'- {f.get("gate") or "a site gate"} on {f.get("url") or f.get("host") or "heartside.io"}: {f["fix"]}'
+                      f' (question: {f["question"]})' for f in rows]
+            brief.append('')
+    if not fixes:
+        brief += ['No site fix for heartside in this week\'s kits.', '']
+    _write(root / OFF_SITE, '\n'.join(lines))
+    _write(root / BUILD_BRIEF, '\n'.join(brief))
+    return targets, passed, fixes
 
 
 def misses_and_moves(s):
