@@ -4,6 +4,14 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-17
+
+- reconciled at `5c95547`: no non-steward commit since 15 Dec. Fixed the audit (`too_long`, `where_too_many`) by rolling four November bullets out of "Where it is right now" into this log.
+- rolled from NOW.md: Partial content verification. Native browser access restored on 18 November. Confirmed 60 baked-music publications (15 on each platform), F29 TikTok and three earlier F38 publications. Captured URLs and native cumulative readings in docs/social/2026-11-18-publishing.json. Full cover/source, caption-formatting, destination and audible soundtrack checks remain incomplete; no fully verified event is claimed. Commercial-song phone posts and three breed TikToks were not found in the inspected recent profiles. Ads Manager errors prevent eligibility and spend verification. No Drive or publishing mutations. (2026-11-18)
+- rolled from NOW.md: Krish said yes to all four asks (19 Nov). Applied: 19 Instagram memes in Buffer are now 8 s reels with the premium end card (reel-cNN.mp4 in release buffer-media-2026-11-18); 21 posts moved from 13:00 to 23:30 UTC; new bio set and read back live. Dashboard read and audit verified (5,319 views, 100% non-followers, 6 profile visits, 1 link tap). Pinning needs the app: the web menu has no pin. Comment batch: 4 posts passed the screen; Krish approved; all 4 posted and verified live (docs/social/2026-11-19-comments.json). Humour engine was unavailable for them. (2026-11-19)
+- rolled from NOW.md: 12 new Gary and Doug clips were generated on Kling 3.0 pro, each pinned to a start and an end still of the same dog; 10 pass frame by frame, the rug-flop passes from 2.5 s, and the tug-of-war failed twice (Gary drifts into a groomed schnauzer), so the couple film now ends on the chew theft. The register is docs/briefs/2026-11-18-influencer/new-shots-manifest.csv; 168.5 credits spent against Krish's 200 cap. (2026-11-18)
+- rolled from NOW.md: The engine can consult divergent-thinker through Control Center when Control Center serves `features.divergent` (control-center PR 963, merged 18 Nov; whether the flag is on is unverified: no reading in the record since 18 Nov, re-checked 2026-12-04). At U4 or U5 with nothing proposed, the live daily report asks it once a day for three recovery plays, holds any that fail this engine's copy, claims and consent checks (strangers' photos and AI art pitched into communities are walls, from the 18 Nov live run), and proposes the best one as a plan behind `strategy` with a `divergent-thinker spark <rank>, run <runId>` evidence item; the others stay in the activity. The joke lab's screen rejects `rejected_gravity` and `rejected_archive` candidates through its zero-call `score`, and `events import` records what went live. Until the flag is on, nothing is called and each place says so in one line (`engine/divergent.py`, `docs/ENGINE.md`, "Consulting divergent-thinker"). Any session can also consult it at will with `python3 growth.py divergent <op>` (`map`, `provoke`, `challenge`, `diverge`, `score`, `record`): it prints Control Center's JSON, exits 1 when `score` flags an idea and 2 when not served, held, capped or unreachable, and never writes to his list. (2026-11-18)
+
 ## 2026-12-13
 
 - stamped at `1958e82`: the only commits since the last head are canon block syncs (v2026.12.10.9, v2026.12.11.3) that move no engine state; re-stamped `head` and `as_of`. The `north_star_check` warning (check dated 2026-11-24, 19 days) is left for a session to re-date, because the steward never writes `holds`.
@@ -11,6 +19,10 @@ describes current behaviour; NOW.md and the state doc do.
 ## 2026-12-09
 
 - stamped at `a6bc82b`: the only product-side commit since the last head is the canon sync to v2026.12.07.2, which moves no engine state; added it to NOW.md and re-stamped `head` and `as_of`. The insight-desk line is re-dated as still open. The `north_star_check` warning (check dated 2026-11-24) is left for a session to re-date, because the steward never writes `holds`.
+
+## 2026-12-04
+
+- stamped at `c0707d6`: no non-steward commit since 26 Nov. Dated the divergent-thinker flag claim (unverified, no reading since 18 Nov). The North Star check (2026-11-24, holds) stays for a session to re-date; the steward never writes holds.
 
 ## 2026-12-02
 
@@ -59,6 +71,12 @@ describes current behaviour; NOW.md and the state doc do.
 
 ## 2026-11-18
 
+- Replaced the prior access-only gap with fresh publication evidence. Kept historical windows separate from cumulative snapshots. F38 repost remains Krish-owned on 18 Nov at 23:00/23:05/23:10 London, 04 lines 30–32; use Experience from 0:00, music 100/original 0 through 21.7 seconds. The Markdown guide has superseded 04 links; use current Sheet 04.
+- Krish ruled every clip is pinned at both ends and tested before a batch (floor pin-both-ends), and the humour engine now runs live from his PC.
+- Krish ruled the influencer-parody format the house series; the storyboards follow F38's recipe (one stereotype, about 13 active real-dog shots).
+- The only format that broke out is F38's (a real dog under a deadpan routine parody, with a song); a reset (freeze generation, ship the approved backlog, fix attribution) is proposed to Krish.
+- The review board moved to https://claude.ai/artifact/6kGmidNyYAnRwiSdzAtcr4, and posts that need a recognisable in-app song go on his phone posts page.
+- engine-made recovery plays at U5 for Krish to approve in one press; it moves no sale by itself.
 - reconciled at `72a1236`: fixed the audit's `too_long` finding by rolling older bullets below into this log. The two Publishing closeout notes were not removed: the fold had rejected their North Star lines, which are now corrected, so the next fold can take them; their content is summarized in NOW.md.
 - rolled from NOW.md (Where it is right now): HyperFrames and Claude Ads evaluated (docs/audits/2026-11-15-hyperframes-and-claude-ads.md). HyperFrames is integrated narrowly as factory/hf.py and the note template, pinned and without telemetry, and its test render passed every factory gate with the product's pixels intact; Claude Ads is not installed, and its scoring method is re-implemented as engine/ad_audit.py (growth.py ads audit, ads_audit.json in the Sunday report), which caught 6 of 6 seeded boost breaches and, from this repository's own record, flags the 11 to 13 Nov Facebook burst as having no boost on record. (2026-11-15)
 - rolled from NOW.md (Where it is right now): AGENTS.md and docs/CHANNEL-TASKS.md say where each kind of Codex work runs (Ruling, Krish, 2026-11-15): film and still builds are content production, cards built by his PC's lane and never shown in Codex Desktop; the Publishing, Engagement and Audience desks are driven only from a Claude session on his own computer, visible in his Codex Desktop app. (2026-11-15)
@@ -259,18 +277,6 @@ describes current behaviour; NOW.md and the state doc do.
 - rolled from NOW.md: **2026-10-18: the North Star was set** (`bf8b536`, `c51ed5b`), and the Control Center brief replaced the earlier Control Centre handoff (`9790ed7`).
 - rolled from NOW.md: **2026-10-17: the engine shipped** (`5c31853`, PR #1) with production, replay and recovery runs recorded in `docs/HANDOFF.md` and `docs/VERIFICATION-2026-10-17.json`.
 - rolled from NOW.md (Where it is right now): the 23 Oct local HTTP 429 on `/products.json` (fixed by PR #19, `e373717`); the last held live report of 19 Oct; Step 0 of `docs/GET-GOING.md` complete; PR #15 (`89e1ec9`) merged, so the engine reads heartside's `NOW.md` live.
-
-## 2026-12-17
-
-- reconciled at `5c95547`: no non-steward commit since 15 Dec. Fixed the audit (`too_long`, `where_too_many`) by rolling four November bullets out of "Where it is right now" into this log.
-- rolled from NOW.md: Partial content verification. Native browser access restored on 18 November. Confirmed 60 baked-music publications (15 on each platform), F29 TikTok and three earlier F38 publications. Captured URLs and native cumulative readings in docs/social/2026-11-18-publishing.json. Full cover/source, caption-formatting, destination and audible soundtrack checks remain incomplete; no fully verified event is claimed. Commercial-song phone posts and three breed TikToks were not found in the inspected recent profiles. Ads Manager errors prevent eligibility and spend verification. No Drive or publishing mutations. (2026-11-18)
-- rolled from NOW.md: Krish said yes to all four asks (19 Nov). Applied: 19 Instagram memes in Buffer are now 8 s reels with the premium end card (reel-cNN.mp4 in release buffer-media-2026-11-18); 21 posts moved from 13:00 to 23:30 UTC; new bio set and read back live. Dashboard read and audit verified (5,319 views, 100% non-followers, 6 profile visits, 1 link tap). Pinning needs the app: the web menu has no pin. Comment batch: 4 posts passed the screen; Krish approved; all 4 posted and verified live (docs/social/2026-11-19-comments.json). Humour engine was unavailable for them. (2026-11-19)
-- rolled from NOW.md: 12 new Gary and Doug clips were generated on Kling 3.0 pro, each pinned to a start and an end still of the same dog; 10 pass frame by frame, the rug-flop passes from 2.5 s, and the tug-of-war failed twice (Gary drifts into a groomed schnauzer), so the couple film now ends on the chew theft. The register is docs/briefs/2026-11-18-influencer/new-shots-manifest.csv; 168.5 credits spent against Krish's 200 cap. (2026-11-18)
-- rolled from NOW.md: The engine can consult divergent-thinker through Control Center when Control Center serves `features.divergent` (control-center PR 963, merged 18 Nov; whether the flag is on is unverified: no reading in the record since 18 Nov, re-checked 2026-12-04). At U4 or U5 with nothing proposed, the live daily report asks it once a day for three recovery plays, holds any that fail this engine's copy, claims and consent checks (strangers' photos and AI art pitched into communities are walls, from the 18 Nov live run), and proposes the best one as a plan behind `strategy` with a `divergent-thinker spark <rank>, run <runId>` evidence item; the others stay in the activity. The joke lab's screen rejects `rejected_gravity` and `rejected_archive` candidates through its zero-call `score`, and `events import` records what went live. Until the flag is on, nothing is called and each place says so in one line (`engine/divergent.py`, `docs/ENGINE.md`, "Consulting divergent-thinker"). Any session can also consult it at will with `python3 growth.py divergent <op>` (`map`, `provoke`, `challenge`, `diverge`, `score`, `record`): it prints Control Center's JSON, exits 1 when `score` flags an idea and 2 when not served, held, capped or unreachable, and never writes to his list. (2026-11-18)
-
-## 2026-12-04
-
-- stamped at `c0707d6`: no non-steward commit since 26 Nov. Dated the divergent-thinker flag claim (unverified, no reading since 18 Nov). The North Star check (2026-11-24, holds) stays for a session to re-date; the steward never writes holds.
 
 ## 2026-10-28
 
