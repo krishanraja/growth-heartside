@@ -147,5 +147,27 @@ class NoCopyTests(unittest.TestCase):
         self.assertNotIn('--publish', workflow)
 
 
+
+class StoreReadTests(unittest.TestCase):
+    """A store that stops answering fails the hourly sync instead of passing green (2026-12-16 to 2026-12-19)."""
+
+    def test_an_unanswered_store_is_a_problem(self):
+        self.assertTrue(growth.sync_problems({'store': None}))
+        self.assertTrue(growth.sync_problems({'store': []}))
+        self.assertEqual(growth.sync_problems({'store': [{'title': 'mug'}]}), [])
+
+    def test_the_hourly_sync_is_strict(self):
+        workflow = (ROOT / '.github/workflows/sync.yml').read_text()
+        self.assertIn('growth.py sync --quiet --strict', workflow)
+
+    def test_the_control_center_hold_names_an_unanswered_store(self):
+        from engine import protocol
+        state = {'store': None, 'offers': [{'id': 'mug', 'name': 'mug', 'kind': 'gift', 'price_cents': 4500}]}
+        detail = protocol.product_holds(state)[0]['detail']
+        self.assertIn('did not answer', detail)
+        state['store'] = []
+        self.assertIn('0 of 1', protocol.product_holds(state)[0]['detail'])
+
+
 if __name__ == '__main__':
     unittest.main()

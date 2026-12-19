@@ -303,7 +303,10 @@ def product_holds(state):
     gifts = offers.catalog(state)
     ready = sum(1 for gift in gifts if gift['ready'])
     if not gifts or ready < len(gifts):
-        detail = (f'heartside PR 13 ({PR13}): {ready} of {len(gifts)} canonical gifts are live at the approved price. Audience material continues.'
+        detail = (f'heartside PR 13 ({PR13}): the live store did not answer at the last sync, so none of the {len(gifts)} canonical gifts '
+                  'could be checked as on sale (a storefront password or a blocked read). Audience material continues.'
+                  if gifts and state.get('store') is None else
+                  f'heartside PR 13 ({PR13}): {ready} of {len(gifts)} canonical gifts are live at the approved price. Audience material continues.'
                   if gifts else f'heartside PR 13 ({PR13}): the canonical gift range was not read from Heartside\'s canon at this commit.')
         return [{'reason': 'Purchase claims held until the public catalog matches the canonical gifts', 'detail': detail}]
     if not state.get('homepage_v3'):

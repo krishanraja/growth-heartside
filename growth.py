@@ -854,6 +854,17 @@ def sync(quiet=False):
     return state
 
 
+def sync_problems(state):
+    """What makes a reading unfit to call a success: the store's catalog was not read, or listed nothing."""
+    store = state.get('store')
+    if store is None:
+        return ['the live store did not answer, so no gift can be checked as on sale '
+                '(a storefront password or a blocked read; check the store opens without a password)']
+    if not store:
+        return ['the live store listed no products']
+    return []
+
+
 def now_section(live):
     """Heartside's NOW.md as read live, or why its status is unknown."""
     if live['status'] == 'fresh':
@@ -1948,6 +1959,7 @@ def main():
     ap.add_argument('--self-test', action='store_true')
     sub = ap.add_subparsers(dest='cmd')
     sy = sub.add_parser('sync'); sy.add_argument('--quiet', action='store_true')
+    sy.add_argument('--strict', action='store_true', help='exit 3 when the live store did not answer or listed no products')
     sub.add_parser('now')
     cn = sub.add_parser('canon'); cn.add_argument('--full', action='store_true')
     sub.add_parser('store')
@@ -1972,9 +1984,18 @@ def main():
     if a.cmd == 'sync':
         st = sync(quiet=a.quiet)
         print(f'heartside_sha: {st["sha"]}')
+        # The reading's notes were printed only without --quiet, so a store that stopped
+        # answering left every scheduled run green and silent (2026-12-16 to 2026-12-19).
+        flag = '::warning::' if os.environ.get('GITHUB_ACTIONS') == 'true' else 'note: '
+        for note in st.get('notes') or []:
+            print(f'{flag}{note}')
         if not st['rules_ok']:
             print('STOP: Heartside\'s rules changed. No pack can pass until growth.py is updated (AGENTS.md, rule 2).')
             sys.exit(2)
+        if a.strict and (problems := sync_problems(st)):
+            for problem in problems:
+                print(f'STOP: {problem}')
+            sys.exit(3)
         return
     if a.cmd == 'now':
         live = heartside_now()
