@@ -4,8 +4,9 @@
 # reads heartside's NOW.md live (Ruling, Krish, 2026-10-22). It never
 # touches heartside.
 #
-# If Heartside's rules changed, or the read failed, the run fails, so
-# GitHub's failed-run email reaches the repository owner.
+# If Heartside's rules changed, or the read failed (the live store not
+# answering included: --strict), the run fails, so GitHub's failed-run email
+# reaches the repository owner.
 name: sync with heartside
 on:
   schedule:
@@ -29,7 +30,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 growth.py sync --quiet || {
-            echo "Heartside's rules changed, or the sync failed. Run python3 growth.py sync and read its STOP section."
+          python3 growth.py sync --quiet --strict || {
+            echo "::error::Heartside's rules changed, the live store did not answer, or the sync failed. Run python3 growth.py sync and read its STOP lines."
             exit 1
           }
