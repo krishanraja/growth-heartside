@@ -57,15 +57,9 @@ Waiting or not measured:
 - 2026-12-15 Ruling (Krish, 2026-12-15) extended rule 7 beyond the 20 approved creators to these notes; AGENTS.md rule 7, jobs/answers.md, knowledge/COPY-DOCTRINE.md and docs/GEO-AEO.md say so, and engine/ai_answers.py draft_notes builds them with synthetic-kit tests.
 - 2026-12-15 Ruling (Krish, 2026-12-15) asked for off-site citation routes prepared up to the send and Markdown and llms.txt fixes; this engine prepares the target list and the heartside build brief only.
 - 2026-12-08 The canon block in `AGENTS.md` moved to v2026.12.07.2 (`a6bc82b`, #156), rendered from ai-harness; it moves no product or engine state.
-- 2026-11-18 Replaced the prior access-only gap with fresh publication evidence. Kept historical windows separate from cumulative snapshots. F38 repost remains Krish-owned on 18 Nov at 23:00/23:05/23:10 London, 04 lines 30–32; use Experience from 0:00, music 100/original 0 through 21.7 seconds. The Markdown guide has superseded 04 links; use current Sheet 04.
 - 2026-11-19 Instagram conversion strategy (`docs/strategy/2026-11-19-ig-conversion.md`): the pasted audit was checked against the live store and the dashboard. Its catalog claim and free-preview hook were false; reach was real (5,319 views, 100% non-followers, 1 link tap). Krish said yes to memes-to-reels, the evening slot, the new bio and a first comment batch, all applied.
 - 2026-11-19 A scheduled workflow (`.github/workflows/humour.yml`) runs the joke lab's live screen on a candidates file with Control Center's bearer from the repository secret, so a session on any machine gets the humour engine's reads without the token on that machine. It writes no engine state and posts nothing.
 - 2026-11-19 The canon block in `AGENTS.md` moved to v2026.11.18.7, which adds the divergent-thinker consult rule.
-- 2026-11-18 Krish ruled every clip is pinned at both ends and tested before a batch (floor pin-both-ends), and the humour engine now runs live from his PC.
-- 2026-11-18 Krish ruled the influencer-parody format the house series; the storyboards follow F38's recipe (one stereotype, about 13 active real-dog shots).
-- 2026-11-18 The only format that broke out is F38's (a real dog under a deadpan routine parody, with a song); a reset (freeze generation, ship the approved backlog, fix attribution) is proposed to Krish.
-- 2026-11-18 The review board moved to https://claude.ai/artifact/6kGmidNyYAnRwiSdzAtcr4, and posts that need a recognisable in-app song go on his phone posts page.
-- 2026-11-18 engine-made recovery plays at U5 for Krish to approve in one press; it moves no sale by itself.
 
 ## What is next and what is waiting on Krish
 

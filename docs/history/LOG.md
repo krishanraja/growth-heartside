@@ -71,6 +71,12 @@ describes current behaviour; NOW.md and the state doc do.
 
 ## 2026-11-18
 
+- Replaced the prior access-only gap with fresh publication evidence. Kept historical windows separate from cumulative snapshots. F38 repost remains Krish-owned on 18 Nov at 23:00/23:05/23:10 London, 04 lines 30–32; use Experience from 0:00, music 100/original 0 through 21.7 seconds. The Markdown guide has superseded 04 links; use current Sheet 04.
+- Krish ruled every clip is pinned at both ends and tested before a batch (floor pin-both-ends), and the humour engine now runs live from his PC.
+- Krish ruled the influencer-parody format the house series; the storyboards follow F38's recipe (one stereotype, about 13 active real-dog shots).
+- The only format that broke out is F38's (a real dog under a deadpan routine parody, with a song); a reset (freeze generation, ship the approved backlog, fix attribution) is proposed to Krish.
+- The review board moved to https://claude.ai/artifact/6kGmidNyYAnRwiSdzAtcr4, and posts that need a recognisable in-app song go on his phone posts page.
+- engine-made recovery plays at U5 for Krish to approve in one press; it moves no sale by itself.
 - reconciled at `72a1236`: fixed the audit's `too_long` finding by rolling older bullets below into this log. The two Publishing closeout notes were not removed: the fold had rejected their North Star lines, which are now corrected, so the next fold can take them; their content is summarized in NOW.md.
 - rolled from NOW.md (Where it is right now): HyperFrames and Claude Ads evaluated (docs/audits/2026-11-15-hyperframes-and-claude-ads.md). HyperFrames is integrated narrowly as factory/hf.py and the note template, pinned and without telemetry, and its test render passed every factory gate with the product's pixels intact; Claude Ads is not installed, and its scoring method is re-implemented as engine/ad_audit.py (growth.py ads audit, ads_audit.json in the Sunday report), which caught 6 of 6 seeded boost breaches and, from this repository's own record, flags the 11 to 13 Nov Facebook burst as having no boost on record. (2026-11-15)
 - rolled from NOW.md (Where it is right now): AGENTS.md and docs/CHANNEL-TASKS.md say where each kind of Codex work runs (Ruling, Krish, 2026-11-15): film and still builds are content production, cards built by his PC's lane and never shown in Codex Desktop; the Publishing, Engagement and Audience desks are driven only from a Claude session on his own computer, visible in his Codex Desktop app. (2026-11-15)
