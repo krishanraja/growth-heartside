@@ -4,6 +4,13 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-20
+
+- reconciled at `add9baf`: no non-steward commit since 19 Dec. Fixed the audit (`recent_too_old`) by rolling three 19 Nov bullets out of "What changed recently" into this log.
+- rolled from NOW.md: Instagram conversion strategy (`docs/strategy/2026-11-19-ig-conversion.md`): the pasted audit was checked against the live store and the dashboard. Its catalog claim and free-preview hook were false; reach was real (5,319 views, 100% non-followers, 1 link tap). Krish said yes to memes-to-reels, the evening slot, the new bio and a first comment batch, all applied. (2026-11-19)
+- rolled from NOW.md: A scheduled workflow (`.github/workflows/humour.yml`) runs the joke lab's live screen on a candidates file with Control Center's bearer from the repository secret, so a session on any machine gets the humour engine's reads without the token on that machine. It writes no engine state and posts nothing. (2026-11-19)
+- rolled from NOW.md: The canon block in `AGENTS.md` moved to v2026.11.18.7, which adds the divergent-thinker consult rule. (2026-11-19)
+
 ## 2026-12-17
 
 - reconciled at `5c95547`: no non-steward commit since 15 Dec. Fixed the audit (`too_long`, `where_too_many`) by rolling four November bullets out of "Where it is right now" into this log.
