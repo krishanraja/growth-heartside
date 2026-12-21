@@ -5,8 +5,8 @@ is behind its password, so nothing here can earn until Krish reopens it. Propose
 before then. [NOW.md](NOW.md) holds today's reading and the one step that reopens the work.
 
 The organic acquisition engine for [Heartside](https://heartside.io), gifts from
-your dog. It exists to reach one number: **$50,000 of Heartside net sales from organic posts in the trailing
-four weeks, by 28 December 2026, with $0 of paid ads behind them** ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)).
+your dog. It exists to move one number: **Heartside net sales from organic posts over the trailing four weeks,
+with $0 of paid ads behind them**. The target and the deadline are in [docs/NORTH_STAR.md](docs/NORTH_STAR.md).
 Every daily report to Control Center carries it as `organic_net_sales_usd`. The day the pause ends, the first
 job is the first order from an organic post, and work that does not bring one waits.
 

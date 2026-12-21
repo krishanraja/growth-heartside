@@ -2,7 +2,7 @@
 
 **Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, propose no post, campaign or spend, and say the pause first in every report. The scheduled runs carry on: they read, draft and report, and publish nothing.
 
-This engine exists to sell $50,000 of Heartside gifts from organic posts in a trailing four weeks by 28 December 2026, with no paid ads behind them ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)). [NOW.md](NOW.md) holds the reading, the gap and the next step. When the pause ends, take the work that brings the next organic order first and close it with proof.
+This engine exists to sell Heartside gifts from organic posts, with no paid ads behind them. Its number is net sales attributed to organic posts over the trailing four weeks; the target and the deadline are in [docs/NORTH_STAR.md](docs/NORTH_STAR.md). [NOW.md](NOW.md) holds the reading, the gap and the next step. When the pause ends, take the work that brings the next organic order first and close it with proof.
 
 <!-- north-star:start -->
 ## North Star: read it first, every session
