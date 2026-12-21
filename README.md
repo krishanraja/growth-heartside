@@ -1,19 +1,25 @@
 # growth-heartside
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** The store
+is behind its password, so nothing here can earn until Krish reopens it. Propose no post, campaign or spend
+before then. [NOW.md](NOW.md) holds today's reading and the one step that reopens the work.
+
 The organic acquisition engine for [Heartside](https://heartside.io), gifts from
-your dog. Goal: **$10,000 of Shopify net sales in a calendar month**, with low
+your dog. It exists to move one number: **Heartside net sales from organic posts over the trailing four weeks,
+with $0 of paid ads behind them**. The target and the deadline are in [docs/NORTH_STAR.md](docs/NORTH_STAR.md).
+Every daily report to Control Center carries it as `organic_net_sales_usd`. The day the pause ends, the first
+job is the first order from an organic post, and work that does not bring one waits.
+
+The operating goal beside it: **$10,000 of Shopify net sales in a calendar month**, with low
 paid acquisition cost. This is an operating target, not a revenue guarantee or
-an unconfirmed Christmas delivery promise. The engine's North Star, and the
-number it chases, is in [docs/NORTH_STAR.md](docs/NORTH_STAR.md): net sales
-attributed to organic posts over the trailing four weeks, which every daily
-report to Control Center carries as `organic_net_sales_usd`.
+an unconfirmed Christmas delivery promise.
 
 The engine syncs real product truth, produces native marketing media, packages
 reviewable drafts, keeps creative/evidence history and makes conservative
 experiment recommendations. It never publishes social posts, sends outreach,
 places gifts, confirms printing, changes the store or schedules paid AI requests.
 
-**Start with [NOW.md](NOW.md)** for where the engine is today, then [the 17 Oct completion handoff](docs/HANDOFF.md) for what was delivered and how it was verified.
+**Start with [NOW.md](NOW.md)** for where the engine is today, then [A1, the one plan](docs/plans/A1.md), for what to build, in order. [The 17 Oct completion handoff](docs/HANDOFF.md) is the record of what was first delivered and how it was verified.
 
 - [Runbook and current capability limits](docs/ENGINE.md)
 - [Acquisition strategy and 30-day experiment](STRATEGY.md)
@@ -58,7 +64,8 @@ jobs are idempotent; failures remain retryable, and a failed job keeps the
 engine's own reason in the run summary and in the next Control Center report's
 holds. Checkpoints restore verified
 state between machines and runs. The separate hourly product sync reads
-heartside and fails when its rules change; it commits nothing. Heartside's
+heartside and fails when its rules change or the store does not answer, as it does while the store is
+locked; it commits nothing. Heartside's
 status is read live from its own `NOW.md` (`python3 growth.py now`), never
 copied here.
 

@@ -1,13 +1,15 @@
 # Get going
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** While the pause stands, "Get going" starts nothing that posts, sells or spends. [NOW.md](../NOW.md) names the step that ends it.
+
 **Start with `docs/plans/A1.md` (13 November 2026).** It is the one plan for this engine: it consolidates every open step below, the
 Order Loop exhibit, LOOP.md, the review board's waiting items, the Codex queue, Sprint 120 and the briefs, in order. Work it top to
 bottom; the steps below stay as history and as the detail A1 points to.
 
 When Krish opens this repository and says "Get going", this is the work. AGENTS.md says how to use it; this file says what to do. Written 2026-10-19 by Control Center, from this engine's first live reports.
 
-> **Production session next (9 Nov):** a session that makes creative starts from
-> `docs/briefs/2026-11-09-next-session-hero-and-meme-batch.md`, not from the build below.
+> **Production is on hold with the site.** The 9 Nov batch brief (`docs/briefs/2026-11-09-next-session-hero-and-meme-batch.md`)
+> is a record now. When Krish reopens the site, a creative session starts from section 4 and H1 of A1.
 
 ## What "Get going" does
 
@@ -47,9 +49,9 @@ Rules that do not move:
 
 Finish with the checks below passing and one pull request whose description says, in plain words, what tomorrow's live report will say that today's did not.
 
-### This engine
+### This engine on 19 October (history; `NOW.md` has the latest report)
 
-Today's live report (2026-10-19) was `held`:
+The live report of 2026-10-19 was `held`:
 - `net_sales_usd` (target 10,000 a London month) read 0 and `stale`: imported Shopify reports stop at 2026-10-16.
 - `organic_orders` is missing: store totals do not say which post caused an order.
 - Hold: conversion editions wait for the V3 homepage to be public (heartside PR 13).
