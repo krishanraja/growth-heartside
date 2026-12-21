@@ -2,14 +2,14 @@
 
 Kind `answers`. `docs/GEO-AEO.md` sections 4 and 6. Time for Krish: about 10 minutes to approve two answers. You draft; you never publish, change the store, or edit the heartside repository.
 
-AEO-Engine is the one AI-answers specialist (Ruling, Krish, 2026-11-12). It asks the AI assistants and says where Heartside is not cited first; this job never asks an assistant itself and only writes the answers. Heartside's daily Control Center run asks AEO to track the bank's questions and reads the standing back (`engine/ai_answers.py`).
+answers-engine (AEO-Engine until its rename, and AEO below) is the one AI-answers specialist (Ruling, Krish, 2026-11-12). It asks the AI assistants and says where Heartside is not cited first; this job never asks an assistant itself and only writes the answers. Heartside's daily Control Center run asks AEO to track the bank's questions and reads the standing back (`engine/ai_answers.py`).
 
 1. `python3 growth.py sync`. Use the `heartside_sha` it prints. If the canon changed a price, product or promise, set every published answer that mentions it to `refresh` in `knowledge/aeo-question-bank.json`, and draft its update first.
 2. Take two questions, AEO's first (`engine/ai_answers.py`):
    - **AEO's win kits first**, once Control Center serves them (`features.ai_answers_detail`, protocol 1.26.0; Ruling, Krish, 2026-11-13: AEO's win kits reach him through each venture's own growth engine).
      - `python3 growth.py cc kits` reads them and keeps them under the gitignored `local/control-center/` (it needs `CONTROL_CENTER_ENGINE_TOKEN`). The daily Control Center run keeps them the same way, on the machine it runs on.
      - **Only a session sees kits today.** The scheduled Wednesday run on GitHub Actions (`engine.yml`) has no kits: the daily Control Center run keeps them on its own short-lived runner, and they never ride the checkpoint, which is public. That run briefs from bank order until Krish decides whether `engine.yml` may carry the engine token for this one read (an open item). So on a Wednesday, run `python3 growth.py cc kits` first, in this session.
-     - `python3 growth.py run --job answers --force` then briefs the top two kits by priority (the highest number first, as AEO-Engine ranks them), before bank order. Each brief carries the kit's title, its H2s, its capsule rules, the pages to beat (hosts only), its site fixes for a heartside build session, and the tracked link.
+     - `python3 growth.py run --job answers --force` then briefs the top two kits by priority (the highest number first, as answers-engine ranks them), before bank order. Each brief carries the kit's title, its H2s, its capsule rules, the pages to beat (hosts only), its site fixes for a heartside build session, and the tracked link.
      - A new page's `target_url` is always in the Answers blog (step 5): AEO suggests `/answers/<slug>`, which the store cannot serve, so the brief uses `https://heartside.io/blogs/answers/<handle>` with this job's own handle.
      - A kit line the copy check refuses is dropped with a count, never rewritten. A kit for another site only (`off_site_only`) is not an Answers page and is passed over.
      - A kit is a brief, never copy: draft in Heartside's own words, and leave each site fix to a heartside build session.

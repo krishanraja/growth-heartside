@@ -1,5 +1,9 @@
 # The Heartside growth engine
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, propose no post, campaign or spend, and say the pause first in every report. The scheduled runs carry on: they read, draft and report, and publish nothing.
+
+This engine exists to sell $50,000 of Heartside gifts from organic posts in a trailing four weeks by 28 December 2026, with no paid ads behind them ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)). [NOW.md](NOW.md) holds the reading, the gap and the next step. When the pause ends, take the work that brings the next organic order first and close it with proof.
+
 <!-- north-star:start -->
 ## North Star: read it first, every session
 
@@ -100,9 +104,9 @@ Exit 0 is a pass, 1 is flagged (fix the line or say why not on the board), 2 is 
 
 **Revenue desk** (Ruling, Krish, 2026-11-24: build the revenue desk as recommended; thresholds from this engine's own history binding only after his yes). Beside the insight desk, the revenue desk finds where the money is stuck between a post and net sales and whether this week's rung can be reached; it reads, computes and proposes, never posts, sends or spends. The method is the ai-harness `revenue-desk` skill, read live with Control Center `get_skill`; until it is admitted, read a local ai-harness checkout's `skills/revenue-desk`, and with neither, say the desk is unavailable and change nothing. Heartside's part is `config/revenue-desk.json`: the five steps (post, session, add to cart, order, net sales), each read from a named function in `engine/insights.py`, `engine/ledger.py` or `engine/attribution.py`; a step that is unreadable, missing or older than 7 days is blind, never zero, and a blind step keeps the venture off "on track". Its warning and breach bands carry no figure and are assumptions until calibrated from this engine's own history and approved by Krish; each alarm (blind, warning, breach) has one required action. Offer terms are `engine/offers.py`'s checks, re-run before a go-live's `payload_sha256`; `docs/PAID-BOOSTS.md` is unchanged, `spend_authority` is none and the store job stays off the schedule. Sheets live in `local/revenue-desk/`; asks reach his list only behind `strategy`, at most one a week, and his yes on a test card is plan approval only. `python3 growth.py --self-test` fails while the adapter names a function, file or command this engine lacks (`engine/revenue_desk.py`).
 
-**divergent-thinker for recovery plays and the screen** (dormant until Control Center serves `features.divergent`). At U4 or U5 with nothing proposed, the daily report asks divergent-thinker once for three recovery plays, holds any that fail this engine's copy, claims and consent checks, and proposes the best one as a plan behind `strategy`; the joke lab's screen and `events import` use its zero-call `score` and `record`. It never posts, sends or spends: `docs/ENGINE.md`, "Consulting divergent-thinker".
+**divergence-engine for recovery plays and the screen** (dormant until Control Center serves `features.divergent`). At U4 or U5 with nothing proposed, the daily report asks divergence-engine (still printed as `divergent-thinker` in this engine's own lines) once for three recovery plays, holds any that fail this engine's copy, claims and consent checks, and proposes the best one as a plan behind `strategy`; the joke lab's screen and `events import` use its zero-call `score` and `record`. It never posts, sends or spends: `docs/ENGINE.md`, "Consulting divergent-thinker".
 
-**Consult divergent-thinker at will.** Any session here may ask it directly, not only at those triggers: `python3 growth.py divergent <op> --problem "..."` (`map`, `provoke`, `challenge`, `diverge`, `score`, `record`; `--lane <name>` files it under `growth-heartside:<name>`). Reach for it when:
+**Consult divergence-engine at will.** Any session here may ask it directly, not only at those triggers: `python3 growth.py divergent <op> --problem "..."` (`map`, `provoke`, `challenge`, `diverge`, `score`, `record`; `--lane <name>` files it under `growth-heartside:<name>`). Reach for it when:
 - a concept or brief keeps returning the same family of jokes or plays: `map` (1 call) to see the obvious, then `provoke` (2 calls, about $0.15);
 - before committing a campaign angle: `challenge --idea "..."` (3 calls);
 - a joke or caption feels like a retread: `score --ideas-file` (free), exit 1 means something was flagged;
@@ -395,7 +399,7 @@ built; anything else he approves he still does by hand (rule 1).
 | Every day 06:30 | Radar (off the schedule since 14 Nov; runs only when named) | `radar` | `jobs/radar.md` |
 | Every day 09:00 | The day's pack (off the schedule since 14 Nov; runs only when named) | `daily` | `jobs/daily-pack.md` |
 | Tuesday 07:00 | Creators (off the schedule since 14 Nov; runs only when named) | `partners` | `jobs/creators.md` |
-| Wednesday 07:30 | The Answers library (two drafts for Krish from AEO-Engine's reading of Heartside, `docs/GEO-AEO.md`; AEO-Engine asks the assistants, never this engine) | `answers` | `jobs/answers.md` |
+| Wednesday 07:30 | The Answers library (two drafts for Krish from answers-engine's reading of Heartside, `docs/GEO-AEO.md`; answers-engine asks the assistants, never this engine) | `answers` | `jobs/answers.md` |
 | Saturday 07:00 | The store and search (off the schedule since 14 Nov; runs only when named) | `conversion` | `jobs/store.md` |
 | Sunday 07:00 | The weekly report | `report` | `jobs/report.md` |
 

@@ -371,7 +371,7 @@ client uses HTTPS only, follows no redirect and times out after 20 seconds. It
 never prints, logs or stores the token; failures are codes. With no secret the
 step fails with "CONTROL_CENTER_ENGINE_TOKEN is not set" and makes no request.
 `python3 growth.py cc kits` reads Heartside's AI-answer standing on its own
-(`GET answers`) and keeps AEO-Engine's win kits (1.26.0,
+(`GET answers`) and keeps answers-engine's (formerly AEO-Engine's) win kits (1.26.0,
 `features.ai_answers_detail`) under the gitignored `local/control-center/`,
 outside the checkpoint, for the Wednesday Answers brief. It is read only, prints
 counts, and no workflow runs it yet, so the hosted runner briefs from kits only
@@ -386,7 +386,7 @@ stand-in; the CLI's default `--mode synthetic` never touches Krish's numbers or 
 
 ### Consulting divergent-thinker (dormant until Control Center serves it)
 
-divergent-thinker is the fleet's divergent thinking engine. Control Center serves it to this engine on one route,
+divergent-thinker, now named divergence-engine, is the fleet's divergent thinking engine; the engine's own lines still print the old name. Control Center serves it to this engine on one route,
 `POST /api/growth/engines/heartside/divergent`, on the same bearer as the report (control-center PR 963). Every use
 below first reads `GET capabilities` and does nothing until `features.divergent` is `true`: no call, no error, one
 quiet line ("divergent-thinker is not served"). So this ships before Control Center merges the route, and it switches
