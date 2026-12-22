@@ -1,4 +1,4 @@
-# Watches krishanraja/heartside every hour. It reads heartside and the live
+# Reads krishanraja/heartside on manual dispatch while the site is paused. It reads heartside and the live
 # store as they are now and commits nothing: heartside's own repository is
 # the only reference for its status and plan, and any job that needs them
 # reads heartside's NOW.md live (Ruling, Krish, 2026-10-22). It never
@@ -9,8 +9,7 @@
 # reaches the repository owner.
 name: sync with heartside
 on:
-  schedule:
-    - cron: '17 * * * *'
+  # Scheduled trigger paused; restore cron '17 * * * *' only when the store reopens.
   workflow_dispatch:
 permissions:
   contents: read
