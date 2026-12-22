@@ -30,7 +30,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 growth.py sync --quiet --strict || {
-            echo "::error::Heartside's rules changed, the live store did not answer, or the sync failed. Run python3 growth.py sync and read its STOP lines."
-            exit 1
-          }
+          status=0
+          python3 growth.py sync --quiet --strict > sync.log || status=$?
+          cat sync.log
+          [ "$status" -eq 0 ] && exit 0
+          # One cause, by its own exit code, so a locked store never reads like a rule change or an outage.
+          stop=$(grep -m1 '^STOP: ' sync.log || true)
+          case "$status" in
+            2) echo "::error::Heartside's rules changed. ${stop}" ;;
+            3) echo "::error::The store could not be read. ${stop}" ;;
+            *) echo "::error::The sync itself failed (exit ${status}). Run python3 growth.py sync and read its output." ;;
+          esac
+          exit 1

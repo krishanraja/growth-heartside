@@ -6,11 +6,14 @@ request of ours, at the commit whose checks passed, merges itself.
 import json
 import pathlib
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RULE = ROOT / '.github' / 'scripts' / 'auto-merge-pick.jq'
+WAITING = ROOT / '.github' / 'scripts' / 'auto-merge-waiting.jq'
 WORKFLOW = ROOT / '.github' / 'workflows' / 'auto-merge.yml'
 SHA = 'a' * 40
 OWNER = 'krishanraja'
@@ -22,6 +25,20 @@ def pick(prs):
     out = subprocess.run(['jq', '-r', '--arg', 'sha', SHA, '--arg', 'owner', OWNER, '-f', str(RULE)],
                          input=json.dumps(prs), capture_output=True, text=True, check=True)
     return out.stdout.strip()
+
+
+def waiting(*runs):
+    out = subprocess.run(['jq', '-r', '--arg', 'required', 'check', '-f', str(WAITING)],
+                         input=json.dumps({'workflow_runs': list(runs)}), capture_output=True, text=True, check=True)
+    return out.stdout.strip()
+
+
+def run_of(name, conclusion='success', status='completed', event='pull_request', number=1):
+    return {'name': name, 'workflow_id': len(name), 'event': event, 'run_number': number,
+            'status': status, 'conclusion': conclusion if status == 'completed' else None}
+
+
+CONTEXT = 'Repository operating context'
 
 
 def but(**changes):
@@ -48,9 +65,31 @@ class AutoMergeGuard(unittest.TestCase):
         self.assertEqual(pick([but(headRefOid='b' * 40)]), '')
         self.assertEqual(pick([]), '')
 
+    def test_every_check_on_the_commit_must_be_green(self):
+        self.assertEqual(waiting(run_of('check'), run_of('check', event='push'), run_of(CONTEXT)), '')
+        self.assertEqual(waiting(run_of('check'), run_of(CONTEXT, 'failure')), CONTEXT + ' (failure)')
+        self.assertEqual(waiting(run_of('check'), run_of(CONTEXT, status='in_progress')), CONTEXT + ' (in_progress)')
+        self.assertEqual(waiting(run_of('check'), run_of('check', 'failure', event='push')), 'check (failure)')
+        self.assertEqual(waiting(run_of('check'), run_of(CONTEXT, 'cancelled')), CONTEXT + ' (cancelled)')
+        self.assertEqual(waiting(run_of('check'), run_of('Closeout fold', 'skipped')), '')
+
+    def test_the_required_check_must_have_run(self):
+        self.assertEqual(waiting(run_of(CONTEXT)), 'check (not passed)')
+        self.assertEqual(waiting(run_of(CONTEXT), run_of('check', 'skipped')), 'check (not passed)')
+        self.assertEqual(waiting(), 'check (not passed)')
+
+    def test_a_newer_green_run_replaces_an_older_red_one(self):
+        self.assertEqual(waiting(run_of('check', 'failure'), run_of('check', number=2)), '')
+        self.assertEqual(waiting(run_of('check'), run_of('check', 'failure', number=2)),
+                         'check (failure), check (not passed)')
+
     def test_workflow_waits_on_this_repositorys_own_checks(self):
         wf = WORKFLOW.read_text(encoding='utf-8')
-        self.assertIn('workflows: ["check"]', wf)
+        # Either may finish last, and the last one merges, so both start it. The names are the workflows' own.
+        self.assertIn('workflows: ["check", "%s"]' % CONTEXT, wf)
+        for name, file in (('check', 'check.yml'), (CONTEXT, 'harness-repository-context.yml')):
+            self.assertRegex((WORKFLOW.parent / file).read_text(encoding='utf-8'), r'(?m)^name: %s$' % name)
+        self.assertIn('-f .github/scripts/auto-merge-waiting.jq', wf)
         self.assertRegex(wf, r'CHECKS: check\n')
         self.assertIn('workflow_run.head_repository.full_name == github.repository', wf)
         self.assertIn("workflow_run.event == 'pull_request'", wf)
@@ -78,7 +117,27 @@ class AutoMergeGuard(unittest.TestCase):
             return text[text.rindex('      - name: Fold closeout notes into NOW.md'):].rstrip()
 
         self.assertIn('harness-closeout.mjs --fold', steps(generated))
-        self.assertEqual(steps(fold), steps(generated))
+        # One line differs: the generated job writes the hook's hash, this one reads it from there, so a
+        # hook update delivered by the publisher can never leave a second, stale hash behind (#175).
+        written = re.compile(r'echo "[0-9a-f]{64}  \.claude/hooks/harness-closeout\.mjs" \|')
+        read = ("grep -m1 -oE '[0-9a-f]{64}  \\.claude/hooks/harness-closeout\\.mjs' "
+                '.github/workflows/harness-repository-context.yml |')
+        self.assertEqual(len(written.findall(steps(generated))), 1)
+        self.assertNotRegex(fold, r'[0-9a-f]{64}')
+        self.assertEqual(steps(fold), written.sub(lambda _: read, steps(generated)))
+
+    def test_the_fold_reads_the_hash_the_hook_really_has(self):
+        # Runs the fold's own check line on this checkout, and on a hook with one byte changed.
+        fold = (WORKFLOW.parent / 'closeout-fold.yml').read_text(encoding='utf-8')
+        line = re.search(r'grep -m1 .*?sha256sum --check --status', fold).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            for part in ('.claude/hooks', '.github/workflows'):
+                shutil.copytree(ROOT / part, pathlib.Path(tmp) / part)
+            check = lambda: subprocess.run(['bash', '-o', 'pipefail', '-c', line], cwd=tmp).returncode  # noqa: E731
+            self.assertEqual(check(), 0)
+            with open(pathlib.Path(tmp) / '.claude/hooks/harness-closeout.mjs', 'a', encoding='utf-8') as f:
+                f.write('\n')
+            self.assertNotEqual(check(), 0)
 
 
 if __name__ == '__main__':

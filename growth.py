@@ -818,9 +818,11 @@ def sync(quiet=False):
         notes.append(f'heartside\'s status is unknown: {live["reason"]}')
     try:
         products = store_products()
+        store_error = None
     except (urllib.error.URLError, ValueError, KeyError) as e:
         products = None
-        notes.append(f'the live store did not answer ({getattr(e, "code", e)})')
+        store_error = str(getattr(e, 'code', e))
+        notes.append(f'the live store did not answer ({store_error})')
     try:
         homepage_v3 = v3_homepage(http(STORE + '/', accept_json=False))
     except (urllib.error.URLError, ValueError):
@@ -838,7 +840,7 @@ def sync(quiet=False):
         'previous_sha': prev.get('sha'), 'canon_from_readme': found, 'handover': handover, 'canon': canon,
         'rules': prints, 'rules_ok': rules_ok, 'changed_since_last_sync': changed,
         'canon_added': added, 'canon_removed': removed,
-        'store': products, 'price_points': sorted(set(canon_prices(texts)) | {x for p in (products or []) for x in p['prices']}),
+        'store': products, 'store_error': store_error, 'price_points': sorted(set(canon_prices(texts)) | {x for p in (products or []) for x in p['prices']}),
         'offers': offers.canonical_offers({p: texts.get(p) for p in paths}), 'homepage_v3': homepage_v3,
         'heartside_status': live['status'],
         'notes': notes,
@@ -857,9 +859,13 @@ def sync(quiet=False):
 def sync_problems(state):
     """What makes a reading unfit to call a success: the store's catalog was not read, or listed nothing."""
     store = state.get('store')
+    if store is None and state.get('store_error') == '401':
+        # Shopify's own answer behind the storefront password. A deliberate pause looks like this; an outage does not.
+        return ['the store is locked: the live store did not answer because its storefront password is on (401), '
+                'so no gift can be checked as on sale']
     if store is None:
-        return ['the live store did not answer, so no gift can be checked as on sale '
-                '(a storefront password or a blocked read; check the store opens without a password)']
+        return [f'the live store did not answer ({state.get("store_error") or "no reason given"}), so no gift can be '
+                'checked as on sale; check that the store opens for a visitor']
     if not store:
         return ['the live store listed no products']
     return []

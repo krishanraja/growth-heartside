@@ -156,6 +156,15 @@ class StoreReadTests(unittest.TestCase):
         self.assertTrue(growth.sync_problems({'store': []}))
         self.assertEqual(growth.sync_problems({'store': [{'title': 'mug'}]}), [])
 
+    def test_a_locked_store_and_an_outage_read_differently(self):
+        # Both stay a failure. A locked store is somebody's choice; anything else is a fault to chase (2026-12-21).
+        locked = growth.sync_problems({'store': None, 'store_error': '401'})[0]
+        self.assertIn('the store is locked', locked)
+        for error in ('503', 'timed out', None):
+            down = growth.sync_problems({'store': None, 'store_error': error})[0]
+            self.assertNotIn('locked', down)
+            self.assertIn('did not answer', down)
+
     def test_the_hourly_sync_is_strict(self):
         workflow = (ROOT / '.github/workflows/sync.yml').read_text()
         self.assertIn('growth.py sync --quiet --strict', workflow)
