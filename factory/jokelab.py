@@ -347,6 +347,8 @@ def triad(result, words):
     if not (mech & PREMISE or modes & {'absurdism', 'parody', 'satire'}):
         ok = False; notes.append(f'no stupid premise in the mechanisms it found ({", ".join(sorted(mech)) or "none"})')
     target = (i.get('target_and_subject') or {}).get('target')
+    if target and target != 'unknown':  # a field of its own: the engine drops one a reply puts among the labels (22 Dec 2026)
+        labels['target'] = [target]
     if not (mech & PAYOFF or target in CRUEL_TARGETS):
         ok = False; notes.append('no payoff with an edge: nothing reverses, and nothing is the target')
     ev = {e['evidence_id']: e for e in result.get('evidence', [])}
