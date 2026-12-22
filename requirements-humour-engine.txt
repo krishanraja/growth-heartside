@@ -1,1 +1,1 @@
-humour-engine @ git+https://github.com/krishanraja/humour-engine@fa215d00b5b85634fd6b85aba086548047dee2e3
+humour-engine @ git+https://github.com/krishanraja/humour-engine@ec752c318faaf4ae252e7b86d5b516346b8c03b1
