@@ -1,13 +1,15 @@
 # Get going
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** While the pause stands, "Get going" starts nothing that posts, sells or spends. [NOW.md](../NOW.md) names the step that ends it.
+
 **Start with `docs/plans/A1.md` (13 November 2026).** It is the one plan for this engine: it consolidates every open step below, the
 Order Loop exhibit, LOOP.md, the review board's waiting items, the Codex queue, Sprint 120 and the briefs, in order. Work it top to
 bottom; the steps below stay as history and as the detail A1 points to.
 
 When Krish opens this repository and says "Get going", this is the work. AGENTS.md says how to use it; this file says what to do. Written 2026-10-19 by Control Center, from this engine's first live reports.
 
-> **Production session next (9 Nov):** a session that makes creative starts from
-> `docs/briefs/2026-11-09-next-session-hero-and-meme-batch.md`, not from the build below.
+> **Production is on hold with the site.** The 9 Nov batch brief (`docs/briefs/2026-11-09-next-session-hero-and-meme-batch.md`)
+> is a record now. When Krish reopens the site, a creative session starts from section 4 and H1 of A1.
 
 ## What "Get going" does
 
@@ -20,7 +22,7 @@ Never ask Krish to paste a prompt or repeat a brief: everything needed is in thi
 
 ## The brief
 
-Read AGENTS.md first and follow it (it records Krish's rulings of 2026-10-19), then docs/NORTH_STAR.md, docs/CONTROL-CENTER-BRIEF.md and docs/control-center/ENGINE-PROTOCOL.md (a copy of Control Center's protocol 1.22.0 at krishanraja/control-center@36df34bc; this engine speaks up to 1.20.0, reads 1.22.0's AI-answer standing, and sends `withdrawn` (1.10.0) when capabilities serve it). Before you start, say which part of the North Star this work moves.
+Read AGENTS.md first and follow it (it records Krish's rulings of 2026-10-19), then docs/NORTH_STAR.md, docs/CONTROL-CENTER-BRIEF.md and docs/control-center/ENGINE-PROTOCOL.md (a copy of Control Center's protocol, 1.61.0 since 2026-12-22; `bundle.json` beside it names the version; this engine speaks up to 1.20.0, reads 1.22.0's AI-answer standing, and sends `withdrawn` (1.10.0) when capabilities serve it). Before you start, say which part of the North Star this work moves.
 
 Where things stand (2026-10-19): this engine runs the Control Center loop live. Every day at 05:10 UTC Control Center writes this engine a directive and wakes `.github/workflows/control-center.yml` (`python3 growth.py cc start`, `cc run`, `cc finish`) with a `cc-growth-directive` repository_dispatch. The first live run on 2026-10-19 succeeded: it journaled its attempt, read the directive, sent a report, read it back by digest and read Krish's decisions. Control Center then spoke protocol 1.1.0 (read `stage`, `amended`, `exact_payload`, `amount_usd` and `amended_sha256` from decisions). It speaks 1.20.0 now, and accepts any 1.x back: the report goes at `1.20.0` when it carries the engine's state (Step 7), at `1.16.0` when the run spent credits, and at `1.0.0` otherwise (`engine/protocol.py`).
 
@@ -47,9 +49,9 @@ Rules that do not move:
 
 Finish with the checks below passing and one pull request whose description says, in plain words, what tomorrow's live report will say that today's did not.
 
-### This engine
+### This engine on 19 October (history; `NOW.md` has the latest report)
 
-Today's live report (2026-10-19) was `held`:
+The live report of 2026-10-19 was `held`:
 - `net_sales_usd` (target 10,000 a London month) read 0 and `stale`: imported Shopify reports stop at 2026-10-16.
 - `organic_orders` is missing: store totals do not say which post caused an order.
 - Hold: conversion editions wait for the V3 homepage to be public (heartside PR 13).
