@@ -214,6 +214,7 @@ class JokeLabTest(unittest.TestCase):
         ok, notes, labels = jokelab.triad(res, cand(2)['words'])
         self.assertTrue(ok, notes)
         self.assertIn('reversal', labels['mechanism'])
+        self.assertEqual(labels['target'], ['behaviour'], 'shown and compared by the check; the engine gives it in its own field')
 
     # On call: any line, any time, the same reader and the same core (AGENTS.md, "Ask the humour engine").
     def test_check_passes_flags_and_never_passes_silently(self):
