@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-21
+as_of: 2026-12-22
 head: add9baf
 lifecycle: live
 production_url: none
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-21)
+## Where it is right now (as of 2026-12-22)
 
 <!-- north-star-state {"week_of": "2026-12-21", "week_target": 35966, "current": 0, "current_as_of": "2026-12-21", "current_source": "Shopify Admin API orders, read only: the whole store had 0 orders in the trailing 28 days, so organic is 0", "urgency": 5, "urgency_reason": "0% of the week's target, and the store is paused"} --> **North Star number: U5, stalled while the site is paused.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0 (21 December; the whole store took no order in the window), against $35,966 this week, on the way to $50,000 by 28 December 2026. Short by $35,966 with a week left. The first organic order is still to come, and none can come while the store is locked.
 
@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
 - The Heartside storefront has been behind its password since 2026-12-16, and the site is paused by Krish's word of 2026-12-20. Shopify itself reports the password setting on and the plan active (read only, 21 Dec); every page lands on /password and the product reads answer HTTP 401, so all four gifts read "public catalog could not be checked". Until 19 Dec the runs stayed green and nobody was told. Since #172 `growth.py sync` prints its notes, `--strict` exits 3 when the store does not answer, `sync.yml` uses it, and the Control Center purchase hold names the cause. (2026-12-21)
 - The one-person notes ledger moved from local/answers/ to local/state/answers-notes-ledger.json, which the recovery checkpoint carries, so a scheduled Wednesday run in Actions no longer starts with an empty ledger and notes last week's pages again; a test restores a checkpoint into a fresh tree and proves it. (2026-12-15)
 - The Wednesday Answers brief now prepares rule 7's one-person notes from the off-site targets: one note per cited gift guide, comparison page, listing or page to correct that has its own address, at most 5 new pages a week, each citing its page, checked whole by the copy check as an email draft or held, into local/answers/off-site-notes.md and the local Answers pack for Krish's own send; nothing is sent, no forum thread gets one, and no page is noted twice. (2026-12-15)
@@ -57,6 +58,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-22 A merge now waits for every check on the commit, not only `check`. The closeout fold reads the hook's hash from the one file the publisher updates. The store sync still fails while the shop is locked, and its message now names the cause: rules changed, store locked, or store not answering. The Control Center protocol copy is 1.60.0 (was 1.38.0), the humour engine pin is its current main, and the note renderer's two known dependency faults are fixed. #175 stays open: its publisher holds it until Krish lifts the pause.
 - 2026-12-21 The documents say the pause first, then the outcome and the number. `docs/plans/A1.md` is named as the one plan, with its passed dates shown as missed.
 - 2026-12-15 Ruling (Krish, 2026-12-15) extended rule 7 beyond the 20 approved creators to these notes; AGENTS.md rule 7, jobs/answers.md, knowledge/COPY-DOCTRINE.md and docs/GEO-AEO.md say so, and engine/ai_answers.py draft_notes builds them with synthetic-kit tests.
 - 2026-12-15 Ruling (Krish, 2026-12-15) asked for off-site citation routes prepared up to the send and Markdown and llms.txt fixes; this engine prepares the target list and the heartside build brief only.
@@ -64,12 +66,12 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): Krish decides when the pause ends and, that day, turns off password protection in Shopify admin under Online Store > Preferences. Proof: heartside's storefront guard reports all clear and the next `sync.yml` run is green. No organic order can land before that.
+- Next (2026-12-22): Krish decides when the pause ends and, that day, turns off password protection in Shopify admin under Online Store > Preferences. Proof: heartside's storefront guard reports all clear and the next `sync.yml` run is green. No organic order can land before that.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Still to rewrite:** `PLAYBOOK.md` and `STRATEGY.md` carry a 29 Oct banner saying heartside's canon wins; their Biscuit-era passages are still there and are A1's housekeeping item (section 7). Until that pull request lands, follow heartside's canon and copy nothing from them.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-21): recalibration proposed. The site is paused and organic sales are $0 of $35,966, so $50,000 by 28 December cannot be reached; Krish marks the number paused or sets a new date the day the site reopens.
+- North Star check (2026-12-22): recalibration proposed. The site is paused and organic sales are $0 of $35,966, so $50,000 by 28 December cannot be reached; Krish marks the number paused or sets a new date the day the site reopens.
 
 ## Read next
 
