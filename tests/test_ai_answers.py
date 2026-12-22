@@ -8,6 +8,8 @@ from contextlib import redirect_stdout
 import json
 import shutil
 import socket
+import subprocess
+import sys
 import tempfile
 import unittest
 import urllib.error
@@ -352,6 +354,22 @@ class KitsTest(unittest.TestCase):
         self.assertEqual([b['host'] for b in k['beat']], ['rival.example', 'gifts.example', 'three.example'])
         self.assertEqual(k['site_fixes'], [{'gate': 'faq_schema', 'host': 'heartside.io', 'url': 'https://heartside.io/x', 'fix': 'Add FAQPage markup.', 'owner_repo': 'krishanraja/heartside'}])
         self.assertEqual(k['capsule'], {'rules': ['Answer in the first sentence.'], 'must_cover': []})
+
+    def test_a_site_fix_keeps_a_file_address_on_heartside_only(self):
+        fixes = [{'gate': 'llms_txt_present', 'url': 'https://heartside.io/llms.txt', 'fix': 'Serve llms.txt.'},
+                 {'gate': 'page_markdown_alternate', 'url': 'https://heartside.io/blogs/answers/vet.md', 'fix': 'Add the .md alternate.'},
+                 {'gate': 'page_in_llms_txt', 'url': 'https://heartside.io/../llms.txt', 'fix': 'A dotted climb.'},
+                 {'gate': 'page_in_llms_txt', 'url': 'https://heartside.io/llms.txt?x=1', 'fix': 'A query.'},
+                 {'gate': 'page_in_llms_txt', 'url': 'https://rival.example/llms.txt', 'fix': 'Another site.'}]
+        [k] = ai_answers.kits({'kits': [kit('What can I get my vet from the dog?', 1, site_fixes=fixes)]})
+        self.assertEqual([f['url'] for f in k['site_fixes']],
+                         ['https://heartside.io/llms.txt', 'https://heartside.io/blogs/answers/vet.md', None, None, None])
+
+    def test_a_long_refused_site_fix_address_is_refused_at_once(self):
+        # In its own process with a limit: a pattern that retries every split of a long name would never return.
+        code = ("from engine import ai_answers as a; u = 'https://heartside.io/' + 'a' * 300; "
+                "assert a.FIX_URL.match(u) and not a.FIX_URL.match(u + '?x')")
+        subprocess.run([sys.executable, '-c', code], cwd=Path(__file__).resolve().parents[1], check=True, timeout=30)
 
     def test_an_off_site_item_is_cleaned_and_falls_back_to_host_and_source_type(self):
         raw = kit('What can I get my vet from the dog?', 1, off_site=[
