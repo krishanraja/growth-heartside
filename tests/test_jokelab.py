@@ -6,6 +6,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'factory'))
 import jokelab  # noqa: E402
 
 
+def no_engine(case):
+    """Skip on a machine without the humour engine; fail where the check promised to install it."""
+    if os.environ.get('REQUIRE_HUMOUR_ENGINE') == '1':
+        case.fail('humour-engine is not installed, and REQUIRE_HUMOUR_ENGINE says it must be')
+    case.skipTest('humour-engine not installed (pip install -r requirements-humour-engine.txt)')
+
+
 SCENES = [
     ('The couch cushion', 'The left cushion is now three cushions.', 'He was asleep at the time, allegedly.'),
     ('The Thanksgiving roll', 'One dinner roll is unaccounted for.', 'He has asked for a lawyer and a second roll.'),
@@ -150,14 +157,24 @@ class JokeLabTest(unittest.TestCase):
         try:
             from humour_engine.contracts.analysis import AnalysisRequest
         except ImportError:
-            self.skipTest('humour-engine not installed')
+            no_engine(self)
         AnalysisRequest.model_validate(req)
+
+    def test_the_pull_request_check_installs_the_pinned_engine(self):
+        # The two tests around this one skipped in every check run, so a bad pin could merge itself on green.
+        root = os.path.join(os.path.dirname(__file__), '..')
+        with open(os.path.join(root, '.github', 'workflows', 'check.yml'), encoding='utf-8') as f:
+            check = f.read()
+        self.assertIn('pip install -r requirements-humour-engine.txt', check)
+        self.assertIn('REQUIRE_HUMOUR_ENGINE: 1', check)
+        with open(os.path.join(root, 'requirements-humour-engine.txt'), encoding='utf-8') as f:
+            self.assertRegex(f.read().strip(), r'^humour-engine @ git\+https://github\.com/krishanraja/humour-engine@[0-9a-f]{40}$')
 
     def test_live_path_runs_the_real_humour_engine_through_control_center(self):
         try:
             import humour_engine  # noqa: F401
         except ImportError:
-            self.skipTest('humour-engine not installed (pip install -r requirements-humour.txt)')
+            no_engine(self)
         seen = {}
 
         def transport(url, body):
