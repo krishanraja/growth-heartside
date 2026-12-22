@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Only the merge gate changed: the pause holds, and nothing here reaches the store. The pinned humour engine moved to ec752c3 in the same change: the old pin had begun installing old code, which failed the required check on every pull request. (2026-12-22)
 - Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
 - Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
 - Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
