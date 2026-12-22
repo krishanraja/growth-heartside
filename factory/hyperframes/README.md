@@ -14,7 +14,7 @@ with a browser's layout and easing (a gift line arriving word by word, kinetic t
 
 | File | What it is |
 |---|---|
-| `package.json`, `package-lock.json` | HyperFrames `0.8.225` (31 Oct 2026) and GSAP `3.15.0`, pinned exactly. HyperFrames ships about 2.6 releases a day, so the pin moves only by hand, to a release at least two weeks old, with the test below re-run |
+| `package.json`, `package-lock.json` | HyperFrames `0.8.225` (31 Oct 2026) and GSAP `3.15.0`, pinned exactly. HyperFrames ships about 2.6 releases a day, so the pin moves only by hand, to a release at least two weeks old, with the test below re-run. `overrides` lifts its `undici` from 7.25.0 to 7.30.5, the fixed release of the same major version (22 Dec: 273 of 273 frames of the note template byte for byte the same); drop it when HyperFrames pins a fixed one |
 | `note/index.html` | The note template: the dog's gift line on a paper note, three words from frame one and the rest rising one by one, a paw, then the real store render held 3.5 s with a slow push-in |
 | `example-note.json` | The capability-test spec of 15 Nov. Not a proposed post |
 | `../hf.py` | The driver: resolves the words and the render, renders, encodes, checks |
