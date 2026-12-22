@@ -107,7 +107,9 @@ HEX64 = re.compile(r'^[0-9a-f]{64}$')
 HOST = re.compile(r'^(?=.{4,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$')
 OWN_URL = re.compile(r'^https://(?:www\.)?heartside\.io(/[A-Za-z0-9/_-]*)?$')
 # A site fix's own address may name a file (/llms.txt, a page's .md alternate); still no query, fragment or `..`.
-FIX_URL = re.compile(r'^https://(?:www\.)?heartside\.io(/(?:[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/?)*)?$')
+# Each `/` is required between names, so a long refused address is refused at once instead of being retried every way.
+_NAME = r'[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*'
+FIX_URL = re.compile(rf'^https://(?:www\.)?heartside\.io(?:/(?:{_NAME}/)*(?:{_NAME})?)?$')
 PATH = re.compile(r'^/[a-z0-9][a-z0-9/_-]{0,199}$')
 DATE = re.compile(r'^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$')
 GAPS = ('no_page', 'not_retrieved', 'retrieved_not_cited', 'cited_not_first')
