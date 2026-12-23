@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-22
-head: 6d4a4de
+as_of: 2026-12-23
+head: 2466fa4
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-22)
+## Where it is right now (as of 2026-12-23)
 
 <!-- north-star-state {"week_of": "2026-12-21", "week_target": 35966, "current": 0, "current_as_of": "2026-12-21", "current_source": "Shopify Admin API orders, read only: the whole store had 0 orders in the trailing 28 days, so organic is 0", "urgency": 5, "urgency_reason": "0% of the week's target, and the store is paused"} --> **North Star number: U5, stalled while the site is paused.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0 (21 December; the whole store took no order in the window), against $35,966 this week, on the way to $50,000 by 28 December 2026. Short by $35,966 with a week left. The first organic order is still to come, and none can come while the store is locked.
 
