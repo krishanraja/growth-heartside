@@ -6,7 +6,8 @@ Krish asked on 4 Nov 2026 to "get everything into one uniform folder with unifor
 
 ## One folder
 
-The folder is the one that already exists: Drive `Heartside/05_Social-Library/Posts/<post id>/` (`docs/DRIVE-MAP.md`).
+The folder is the one that already exists: Drive `Heartside/03b_Social-Schedule/Posts/<post id>/`, called
+`05_Social-Library` until 9 November (`docs/DRIVE-MAP.md`).
 - Every release file of a post, organic or paid, lives in its post's folder.
 - No second library and no new Drive folder: that keeps the Drive map's "no sprawl" rule, and Codex has exactly one place to look.
 
@@ -39,7 +40,8 @@ A source enters the library only as part of a finished, approved master.
 
 ## One manifest
 
-`library/manifest.json` in this repository records the current locked files. It holds no customer data and no media. Codex updates it when it audits, cuts or posts. The engine reads it to plan.
+`library/manifest.json` in this repository records the locked files of F01 to F24 as read on 5 November. Later posts are on the
+Drive map. It holds no customer data and no media. Codex updates it when it audits, cuts or posts. The engine reads it to plan.
 
 Each entry has these fields:
 
@@ -61,4 +63,5 @@ Each entry has these fields:
 
 - Codex runs `python3 factory/audit.py <folder> --json <out>` on every master before the asset moves to a new status, then copies `bytes`, `sha256` and the verdict into the manifest.
 - A hash in the manifest that differs from the file means the file wins and the entry is stale. Fix the entry before using the file.
-- The 4 November release includes 12 reels, 12 covers, 15 carousel slides and the F13 photo. Former versions and held candidates live in `library/history/2026-11-superseded.json`.
+- The 4 November release had 12 reels, 12 covers, 15 carousel slides and the F13 photo; the eight Thanksgiving memes
+  (F17 to F24) made it 48 files on 5 November. Former versions and held candidates live in `library/history/2026-11-superseded.json`.

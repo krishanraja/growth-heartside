@@ -89,9 +89,8 @@ recorded here so no session "fixes" it back:
    Krish's decision (`docs/HANDOFF.md`, rule 2). The playbook's "Becoming the
    category leader" sets the evidence the report brings him.
 2. **A gift from the dog, not a collar.** The documents' one hero SKU is
-   Heartside's one idea, a gift from the dog, with the Morning Mug as the
-   hero object (`docs/V3-GIFTS-FROM-YOUR-DOG.md`, sections 3 and 8). The four
-   gifts are never split into separate campaigns.
+   Heartside's one idea, a gift from the dog, with the mug as the
+   hero object. The gifts are never split into separate campaigns.
 3. **No making or packing footage.** Printful prints and ships every order.
    Proof comes from the chat on a phone, the real print files and the human
    check. The documents' "Pack an Order With Me" and engraving shows are out.
@@ -108,7 +107,7 @@ recorded here so no session "fixes" it back:
    Heartside's plan gifts 20 US creators, disclosed, with every gift and
    message approved by Krish.
 7. **No memorial lane, no sad dogs.** Out of version one
-   (`docs/V3-GIFTS-FROM-YOUR-DOG.md`, section 9), and Biscuit never mentions
+   (`docs/V3-GIFTS-FROM-YOUR-DOG.md`, section 9), and Buddy, the host, never mentions
    death, illness or age (section 4.6).
 8. **Agents draft and Krish acts.** The documents' Publisher agent schedules
    posts. Here nothing is scheduled, posted or sent by an agent. Every

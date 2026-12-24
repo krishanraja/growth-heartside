@@ -5,8 +5,8 @@ Cowork can use the connected tools in that session. A GitHub Actions runner does
 not inherit those connectors, private social logins or Vercel environment values.
 Never copy a credential out of Control Centre to bridge the two.
 
-The working unattended path makes no paid provider calls: it reuses provenance
-checked product photos and a fictional AI scene, applies native motion/layouts,
+The working unattended path makes no paid provider calls: it reuses the live
+store's own gallery pictures, applies native motion/layouts,
 synthesizes an original quiet score and runs pinned Kokoro neural narration locally. Fresh concepts, alternate licensed voices and motion
 can be authored with connected tools, then imported once and reused. Do not call
 this a live paid multi-provider orchestrator.
@@ -23,7 +23,7 @@ this a live paid multi-provider orchestrator.
 
 The native authoring image generator produced a Biscuit entryway scene, removed on
 29 October 2026 because Biscuit is retired. Its companion JSON recorded source identity, disclosure and the unknown monetary
-charge. It is a draft brand asset requiring human review. No prepaid-credit or
+charge. No prepaid-credit or
 paid AI API request was submitted to Higgsfield, ElevenLabs or HeyGen.
 
 ## Reserve before a charged external request

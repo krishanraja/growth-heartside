@@ -15,6 +15,12 @@ Doctrine" in Heartside's terms: the person a dog loves feels loved back, in
 words only this household could have written; say it the way each viewer is
 ready to hear it, and measure whether they act.
 
+**The range and the host.** The store sold the Illustrated Mug, the
+Personality Blanket, the Portrait, the Christmas card and the Artist's touch
+add-on when it was last read (19 November; `docs/strategy/2026-11-19-ig-conversion.md`).
+The ornament is on hold. The host of the chat is Buddy. Read both again with
+`python3 growth.py store` before writing.
+
 ## 1. Before drafting: who sees it and what they already know
 
 Schwartz's awareness levels ("Breakthrough Advertising") decide the lead
@@ -23,12 +29,12 @@ writing a word. Use the most direct lead the viewer can accept.
 
 | Surface | Usual awareness | Lead types that fit | Heartside examples (PLAYBOOK hooks and formats) |
 |---|---|---|---|
-| Cold Reels, TikTok, Shorts (non-followers scrolling) | Unaware, or problem-aware gift seekers | Story, Proclamation; Problem-Solution for gift seekers | "This year, the dog's buying." (Proclamation). "If your dog waits at the door for you, this is for you." (Story). "The gift for someone who says they need nothing." (Problem-Solution) |
+| Cold Reels, TikTok, Shorts (non-followers scrolling) | Unaware, or problem-aware gift seekers | Story, Proclamation; Problem-Solution for gift seekers | "This year, the dog's buying." (Proclamation). "The gift for someone who says they need nothing." (Problem-Solution) |
 | Pinterest and Google search | Problem- or solution-aware (searching for a gift) | Problem-Solution, Promise | Gift guides by person; "a gift from the dog" pins that answer the search phrase |
 | Creator posts (borrowed reach) | Unaware, with the creator's trust | Story | A partner opens a gift from their dog, disclosed |
 | Comment replies (radar) | Whatever the comment shows | Answer the question asked (Collier: enter the conversation already happening) | Shipping, "what if I don't know what to write", a dog's name |
-| Store pages and the chat entry | Solution- or product-aware | Promise, then proof, then the offer | "Tell Biscuit about your dog." The chat on a phone, the human check |
-| Stories to followers, email to subscribers, returning buyers | Product- or most aware | Offer | The gift range, the ornament with another gift, free US shipping, an order-by date only once Krish confirms it |
+| Store pages and the chat entry | Solution- or product-aware | Promise, then proof, then the offer | The chat with Buddy on a phone, the human check |
+| Stories to followers, email to subscribers, returning buyers | Product- or most aware | Offer | The gift range, free US shipping, an order-by date only once Krish confirms it |
 
 Never show an Offer lead to cold viewers who do not yet know what a gift
 from the dog is ("Great Leads", failure modes).
@@ -50,8 +56,8 @@ Internal working line, not copy:
 
 > For someone whose dog is family, Heartside is a gift from the dog: a short
 > message in the dog's own voice to the person it loves ("I took your side of
-> the bed to keep it warm."), in that dog's own personality,, drawn from the buyer's own answers in a 90-second
-> chat with Biscuit, signed "Love, [dog]" with a paw, and checked by a person
+> the bed to keep it warm."), in that dog's own personality, drawn from the buyer's own answers in a 90-second
+> chat with Buddy, signed "Love, [dog]" with a paw, and checked by a person
 > before it prints.
 
 - **Proposition:** the person feels the dog chose this for them.
@@ -76,10 +82,9 @@ test, never claims of results.
 | Words from the buyer's answers, "Love, [dog]" and a paw | The gift says what only this household knows | The person feels seen by the dog | Canon V3 section 4; the real design on screen | Never quote a buyer's typed words |
 | "Change a word"; a person checks every order | Mistakes are caught before printing | Safe to try | Canon (HANDOFF rule 9, V3 4.3 and 4.4) | Use the canon's wording, including any misprint promise exactly as stated |
 | Printful makes each one to order for US buyers | It is made for this person | A one-off gift | Canon; the live store | Free US shipping only as the live store shows it today |
-| The Morning Mug (hero object) | The words at the first coffee | A small daily reminder | Canon V3 sections 3 and 8; approved mug photos | Price from the live store today |
-| The sherpa blanket | The words on the couch | Comfort tied to the dog's spot | Canon V3 section 3 | Needs approved real photography before media shows it |
-| The framed print | The words on the wall | Something to keep in view | Canon V3 section 3 | Same: approved photography first |
-| The tree ornament | The words on the tree; an add-on with another gift | A bigger basket at little cost | Canon V3 section 3 (add-on price) | The add-on price only once the store applies it (`docs/ENGINE.md`, "Offer readiness") |
+| The mug | The words at the first coffee | A small daily reminder | Canon V3 sections 3 and 8; approved mug photos | Price from the live store today |
+| The blanket | The words on the couch | Comfort tied to the dog's spot | Canon V3 section 3 | Needs approved real photography before media shows it |
+| The portrait | The words on the wall | Something to keep in view | Canon V3 section 3 | Same: approved photography first |
 
 ## 4. The offer (Hormozi, "Value Equation")
 
@@ -98,7 +103,7 @@ copy. A Value Equation idea goes to the Sunday report as a proposal for
 Krish; any build is a brief for a heartside session.
 
 **Money model ideas, proposals only** ("$100M Money Models"): attraction
-is the Morning Mug; expansion is the choose-gifts screen and the ornament
+is the mug; expansion is the choose-gifts screen and the Artist's touch
 add-on (report the multi-gift share weekly); continuity is the next occasion
 (Valentine's Day, Mother's Day, Father's Day, the dog's birthday) by
 consented email once Krish turns the flows on, never a subscription;
@@ -129,7 +134,7 @@ Use the highest rung that exists, next to the claim it supports:
 6. Testimonials, ratings, reviews, counts: none until real and permissioned.
    Never invented; `check` refuses invented proof.
 
-Biscuit, openly AI-made, is never a testimonial, authority or customer. Use
+Buddy, openly AI-made, is never a testimonial, authority or customer. Use
 one influence principle per asset (Cialdini), the one that resolves the doubt.
 
 ## 7. Diagnose a weak post or page (Part I, "The persuasion chain")
@@ -190,7 +195,7 @@ facts are labelled gaps, never filled in ("Drafting instruction").
 **Rubric for packs** (Part VI, "Evaluation Rubric"). Score 0 to 4 each:
 audience, desire, awareness fit, difference, offer value (the Value Equation
 levers shown), proof (real design and process), clarity, flow, objections
-(spelling, timing, "what to write"), ethics (disclosure, AI labelled,
+(spelling, timing, "what to write"), ethics (creators' gifts disclosed,
 nothing invented), action, measurement (creative id, tracked link, one
 signal). Out of 48:
 under 28, rewrite or drop before `check` (stricter than the corpus's bands);
@@ -224,11 +229,11 @@ recorded so no session "fixes" it back:
    life. Problem-Solution leads name gift-giving friction only. No memorial
    lane.
 7. **No AI-drawn product and no AI customers.** Demonstration uses the real
-   design. Biscuit is openly AI-made and never proof.
+   design. Buddy is openly AI-made and never proof.
 8. **Heartside's words.** US English and the canon's voice rules: no em
-   dashes, no "it's not X, it's Y", no exclamation marks in body copy
-   (Biscuit may use one per line), no banned or retired lines, no "I" in the
-   dog's voice on a gift. The corpus's UK spelling, em dashes, contrarian and
+   dashes, no "it's not X, it's Y", no exclamation marks
+   (Buddy included), no banned or retired lines. Gift lines are the dog
+   talking: "I" is the dog and "you" is the person (Krish, 20 October). The corpus's UK spelling, em dashes, contrarian and
    curiosity headline families must pass these first.
 9. **Nothing in bulk.** The corpus's outreach and email sequences shrink to
    the 20 approved gifted US creators, one note per named person citing

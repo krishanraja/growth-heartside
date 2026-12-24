@@ -1,6 +1,9 @@
 # Failure and fix register
 
 Filed 27 Oct 2026 from the architecture review (`docs/briefs/2026-10-27-architecture.md`). Entries 1 to 60 are R01 to R60; new entries take R61 onward.
+The rows keep what was true when they were written. Closed since: 11 (`check` refuses Biscuit and holds Buddy's voice), 12 (4 December
+was confirmed for the blanket on 10 November), 18 (the doctrine says the dog talks), 28 (`growth.py attribution`
+measures it) and 35 (each run id carries its GitHub run). `docs/plans/A1.md`, section 7, lists the rows still to re-check.
 
 
 Everything below comes from `/home/user/growth-heartside`. That is the full git history (62 commits, 17 to 23 Oct 2026; the current branch matches `main`), `CHANGES.md`, `NOW.md`, everything under `docs/`, `recommendations.json`, `tests/` and the `growth.py` self-test. I also made read-only GitHub REST calls for the bodies of PRs #1 to #22 and the Actions run history; findings from those are labelled as from outside the repo.

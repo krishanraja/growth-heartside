@@ -74,9 +74,8 @@ For each scheduled row use the operating instructions below, the [Drive map](DRI
 and the current **00 README for Codex** in the social library. The sheet owns the exact
 caption and timing. These practices guide the next build; never use them to edit a locked post.
 
-1. **Gap.** Open with `X of Y, U-n, short by Z` against this week's ladder
-   ($200 for the week of 26 October, $728 for 2 November, $1,417 for 9
-   November, $2,431 for 16 November), from `growth.py attribution`.
+1. **Gap.** Open with `X of Y, U-n, short by Z` against this week's rung of
+   the ladder in `docs/NORTH_STAR.md`, from `growth.py attribution`.
 2. **Contribution.** Split the gap across Instagram, Facebook and TikTok by
    last week's attributed orders. While every channel reads $0, split it
    evenly and say that is an assumption.
@@ -126,8 +125,8 @@ schedule rows exist. A connected account or a high owner rating is not a schedul
    identity, slot, approved cell, media, format, fingerprint and caption. Check the slot
    against both queued and live items; resolve an ambiguous provider receipt before retrying.
 2. Only publish from a row Krish marked `approved = yes` in the Sheet (Ruling (Krish, 2026-11-09: "Go with your recommendations"); a chat approval no longer counts). Verify the actual permalink and read back the
-   media and words. A scheduler ID is not a live URL. Use only the permitted status,
-   live_url, notes and Results fields as directed in the live README. If the asset requires
+   media and words. A scheduler ID is not a live URL. Codex returns both as a
+   `post_check` record, and Claude writes status, live_url, notes and Results into the Sheet. If the asset requires
    a crop, caption replacement or changed audio, return it to the engine; do not improvise.
 3. At one hour check delivery and the first signs of sends or clicks. Log reach/views,
    absolute actions, denominator, elapsed time and whether organic. At 24 hours, 72 hours
