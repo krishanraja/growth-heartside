@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-23
-head: 2466fa4
+as_of: 2026-12-24
+head: 6a54906
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-23)
+## Where it is right now (as of 2026-12-24)
 
 <!-- north-star-state {"week_of": "2026-12-21", "week_target": 35966, "current": 0, "current_as_of": "2026-12-21", "current_source": "Shopify Admin API orders, read only: the whole store had 0 orders in the trailing 28 days, so organic is 0", "urgency": 5, "urgency_reason": "0% of the week's target, and the store is paused"} --> **North Star number: U5, stalled while the site is paused.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0 (21 December; the whole store took no order in the window), against $35,966 this week, on the way to $50,000 by 28 December 2026. Short by $35,966 with a week left. The first organic order is still to come, and none can come while the store is locked.
 
@@ -44,18 +44,11 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 Live:
 
 - The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
+- A pull request that adds a font Krish banned now fails the check (`font-rule.json`, #185). Only the merge gate changed: the pause holds, and nothing here reaches the store or an audience. (2026-12-23)
 - The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. The joke lab now takes what a joke is aimed at from the reading's own target field, because the engine no longer returns it among the labels. Maintenance only while the site is paused: nothing here reaches the store or an audience. (2026-12-22)
 - The hourly store sync is prepared for a schedule pause; manual dispatch and all strict failure checks remain intact. No storefront, publishing, spending or order-workflow change. The daily personal posting calendar recurrence was ended on 22 December, with its prior schedule retained in the event description. (2026-12-22)
 - A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Only the merge gate changed: the pause holds, and nothing here reaches the store. The pinned humour engine moved to ec752c3 in the same change: the old pin had begun installing old code, which failed the required check on every pull request. (2026-12-22)
-- Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
-- Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
-- Maintenance only while the site is paused. Nothing here reaches the store or an audience, and no engine was started, paused or resumed. (2026-12-22)
 - The Heartside storefront has been behind its password since 2026-12-16, and the site is paused by Krish's word of 2026-12-20. Shopify itself reports the password setting on and the plan active (read only, 21 Dec); every page lands on /password and the product reads answer HTTP 401, so all four gifts read "public catalog could not be checked". Until 19 Dec the runs stayed green and nobody was told. Since #172 `growth.py sync` prints its notes, `--strict` exits 3 when the store does not answer, `sync.yml` uses it, and the Control Center purchase hold names the cause. (2026-12-21)
-- The one-person notes ledger moved from local/answers/ to local/state/answers-notes-ledger.json, which the recovery checkpoint carries, so a scheduled Wednesday run in Actions no longer starts with an empty ledger and notes last week's pages again; a test restores a checkpoint into a fresh tree and proves it. (2026-12-15)
-- The Wednesday Answers brief now prepares rule 7's one-person notes from the off-site targets: one note per cited gift guide, comparison page, listing or page to correct that has its own address, at most 5 new pages a week, each citing its page, checked whole by the copy check as an email draft or held, into local/answers/off-site-notes.md and the local Answers pack for Krish's own send; nothing is sent, no forum thread gets one, and no page is noted twice. (2026-12-15)
-- The Wednesday Answers brief now reads every saved AEO kit's off-site placements (with route, url and why where Control Center serves them, else host and source type) into a local target list mapped to the GEO-AEO levers, and bundles the kits' heartside site fixes (Markdown alternates, llms.txt) into one local build brief, both under gitignored local/answers/ and named in the pack by one counts-only line; no pitch is drafted and nothing is sent (rule 7). (2026-12-15)
-- The revenue desk's Heartside adapter is in config/revenue-desk.json: post, session, add to cart, order and net sales, each read from a named engine function, bands as unbound assumptions with no figure, one action per alarm, offer terms from engine/offers.py, no spend authority, the store job still off. growth.py --self-test checks it (engine/revenue_desk.py). Add to cart has no reader in attribution.py or insights.py; it is read store wide from ledger.summary and is blind when no aggregate report covers the window. (2026-11-24)
-- The insight desk is wired into this engine, additive only. config/insight-desk.json is the adapter to the ai-harness insight-desk skill (still a candidate there, so read it from a local ai-harness checkout until it is admitted). factory/insight_sheet.py checks an insight-sheet/1 sheet with the standard library; factory/jokelab.py brief --insight puts a sheet's chosen insight and lead idea in front of the brief, and without the flag the brief is byte for byte what it was. factory/insight_bench.py runs the two offline checks over the floor's concept and joke declines and the live posts: 59 items, all fail the insight form, 48 fail specificity, none pass both, and the synthetic control passes both, so it reports calibrated. The self-test checks the adapter names only real commands. No sheet has been made yet; no model, divergent or humour call was made. (2026-11-24; still open on 2026-12-09: the only commit since is a canon sync, and no sheet appears in the record)
 
 Waiting or not measured:
 
