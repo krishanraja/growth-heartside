@@ -12,4 +12,6 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 - Only Krish changes it.
 <!-- north-star:end -->
 
+Before making or judging a post, read its part in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md).
+
 @AGENTS.md

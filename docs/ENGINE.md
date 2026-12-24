@@ -80,7 +80,8 @@ jobs in `automations.json` every 15 minutes. The day pack, radar, creators and s
 jobs are under `off_schedule` since 14 Nov (Krish's ruling): never due, not in `--job all`,
 run only when named. It is a single serialized writer
 per branch. All scheduling uses `America/New_York`, including daylight saving;
-GitHub can start late. The independent public product sync remains hourly.
+GitHub can start late. The separate public product sync (`sync.yml`)
+ran hourly until 22 December and is started by hand while the store is paused.
 
 ```sh
 python3 growth.py run                 # only due jobs, idempotent per day/job
@@ -366,7 +367,8 @@ permalink through the engine workflow's `operator_events`, after which the next
 report carries the `creative_published` event.
 
 The bearer is the `CONTROL_CENTER_ENGINE_TOKEN` secret, given only to the
-three `growth.py cc` steps; `CONTROL_CENTER_URL` is a repository variable. The
+`growth.py cc` steps of `control-center.yml` and, when the switch below is on, the kits step of
+`engine.yml`; `CONTROL_CENTER_URL` is a repository variable. The
 client uses HTTPS only, follows no redirect and times out after 20 seconds. It
 never prints, logs or stores the token; failures are codes. With no secret the
 step fails with "CONTROL_CENTER_ENGINE_TOKEN is not set" and makes no request.
@@ -374,13 +376,11 @@ step fails with "CONTROL_CENTER_ENGINE_TOKEN is not set" and makes no request.
 (`GET answers`) and keeps answers-engine's (formerly AEO-Engine's) win kits (1.26.0,
 `features.ai_answers_detail`) under the gitignored `local/control-center/`,
 outside the checkpoint, for the Wednesday Answers brief. It is read only, prints
-counts, and no workflow runs it yet, so the hosted runner briefs from kits only
-where that read ran first on the same machine (`engine/ai_answers.py`). In
-practice the scheduled Wednesday run in `engine.yml` never sees a kit: the daily
-Control Center run keeps them on its own ephemeral runner. Switching the hosted
-brief on needs `engine.yml` to carry `CONTROL_CENTER_ENGINE_TOKEN` for that one
-read, which is Krish's decision and open; until then a session runs `cc kits`
-before the Wednesday brief (`jobs/answers.md` step 2).
+counts. `engine.yml` runs it on Wednesdays, before the Answers brief, when the
+repository variable that step names is `yes`. Krish answered that ask on
+14 November (`docs/plans/A1.md`, D21); whether the variable is set is read live
+in the repository's Actions variables. While it is not, the brief says it is
+held, and a session can run `cc kits` first (`jobs/answers.md` step 2).
 `python3 -m unittest tests.test_protocol` proves the loop against an in-process
 stand-in; the CLI's default `--mode synthetic` never touches Krish's numbers or list.
 

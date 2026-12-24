@@ -19,15 +19,25 @@ reviewable drafts, keeps creative/evidence history and makes conservative
 experiment recommendations. It never publishes social posts, sends outreach,
 places gifts, confirms printing, changes the store or schedules paid AI requests.
 
-**Start with [NOW.md](NOW.md)** for where the engine is today, then [A1, the one plan](docs/plans/A1.md), for what to build, in order. [The 17 Oct completion handoff](docs/HANDOFF.md) is the record of what was first delivered and how it was verified.
+## Where everything is
 
-- [Runbook and current capability limits](docs/ENGINE.md)
-- [Acquisition strategy and 30-day experiment](STRATEGY.md)
-- [AI production, provider budgets and provenance](docs/PROVIDERS.md)
-- [Reference corpus: dog datasets, organic growth research and the copywriting corpus](knowledge/README.md), applied to copy in [the copy doctrine](knowledge/COPY-DOCTRINE.md)
-- [Control Center brief: the growth engine protocol](docs/CONTROL-CENTER-BRIEF.md)
-- [Operating instructions](AGENTS.md), [playbook](PLAYBOOK.md), [browser boundary](BROWSER.md)
-- [Heartside's own state](https://github.com/krishanraja/heartside/blob/main/NOW.md), read live (`python3 growth.py now`); the 17 Oct product handoff was [heartside PR #13](https://github.com/krishanraja/heartside/pull/13), now history
+Read these first, in this order: [NOW.md](NOW.md) for today, [the North Star](docs/NORTH_STAR.md),
+[AGENTS.md](AGENTS.md) for the rules, then [A1](docs/plans/A1.md), the one plan.
+Before you make or judge a post, read [the quality manual](docs/QUALITY_MANUAL.md): each part, the bar for it,
+what checks it and where it stands.
+
+| For | Read |
+|---|---|
+| Making a film or a still | [Video production skill](.agents/skills/heartside-video-production/SKILL.md) (it names the other eight), [humour](docs/HUMOUR.md), [factory](factory/README.md), [motion templates](factory/hyperframes/README.md), [creative inside the platform](docs/CREATIVE-UI.md) |
+| Codex and generators | [Codex lane](codex/README.md), [card state](codex/INDEX.md), [providers and provenance](docs/PROVIDERS.md), [voice licences](docs/VOICE-LICENSES.md), [prepaid credits session](docs/CREDITS-SESSION.md) |
+| Writing copy | [Copy doctrine](knowledge/COPY-DOCTRINE.md), [playbook](PLAYBOOK.md), [reference corpus](knowledge/README.md) |
+| Krish's yes, filing and publishing | [Review board](docs/REVIEW-BOARD.md), [publishing checklist](docs/PUBLISHING.md), [Drive map](docs/DRIVE-MAP.md), [current library](library/CURRENT.md), [boost library and naming](docs/BOOST-LIBRARY.md), [brand assets](docs/brand/README.md) |
+| Channels and money | [Channel tasks](docs/CHANNEL-TASKS.md), [order loop](LOOP.md), [strategy](STRATEGY.md), [Instagram conversion](docs/strategy/2026-11-19-ig-conversion.md), [paid boosts](docs/PAID-BOOSTS.md), [creators](docs/CREATORS.md), [AI answers and search](docs/GEO-AEO.md) |
+| Running the engine | [Runbook and limits](docs/ENGINE.md), [Control Center brief](docs/CONTROL-CENTER-BRIEF.md) and [protocol](docs/control-center/ENGINE-PROTOCOL.md), [get going](docs/GET-GOING.md), [browser boundary](BROWSER.md), [failure register](docs/REGISTER.md), job prompts in `jobs/`, [harness context](docs/HARNESS_CONTEXT.md) |
+| Heartside's own state | [Its NOW.md](https://github.com/krishanraja/heartside/blob/main/NOW.md), read live with `python3 growth.py now` |
+
+Records, kept as they were written: [CHANGES.md](CHANGES.md), `docs/history/`, `docs/audits/`, `docs/briefs/`, `docs/boost/`,
+`docs/social/`, [the 17 October handoff](docs/HANDOFF.md) and [the November schedule](docs/SCHEDULE.md).
 
 ## Produce and review
 
@@ -63,9 +73,9 @@ IANA timezone conversion handles daylight saving. GitHub may run late. Completed
 jobs are idempotent; failures remain retryable, and a failed job keeps the
 engine's own reason in the run summary and in the next Control Center report's
 holds. Checkpoints restore verified
-state between machines and runs. The separate hourly product sync reads
-heartside and fails when its rules change or the store does not answer, as it does while the store is
-locked; it commits nothing. Heartside's
+state between machines and runs. The separate product sync reads heartside and fails when its rules
+change or the store does not answer; it commits nothing. Its hourly schedule is off while the store is
+paused, so it runs only by hand. Heartside's
 status is read live from its own `NOW.md` (`python3 growth.py now`), never
 copied here.
 
