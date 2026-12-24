@@ -2,7 +2,7 @@
 
 Makes organic posts in a dog's voice that sell Heartside gifts: reels, photo posts and carousels with their captions, comments on other accounts, profile pages and AI-answer pages.
 11 out of 10: a new film beats F38, F39 and F40 in a blind pairing, beats its channel's median reactions after 72 hours, and brings an order we can trace to it.
-Today (24 December 2026) everything is on hold: Krish paused the site on 20 December. Organic sales are $0, no post has a traced order, and the judge agrees with Krish on 12 of 23 recorded answers.
+Today (24 December 2026) everything is on hold: Krish paused the site on 20 December. Organic sales are $0, no post has a traced order, and the judge agrees with Krish on 13 of 28 recorded answers.
 
 ## How to use this
 
@@ -41,7 +41,7 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 - **Bad.** F48, "Day in the life of a CEO", 10 November: four of its beats were stills with a slow push-in. Krish: "Should be a video, right?"
 - **Check.** Blocks the merge: `python -m unittest tests/test_creative_ui.py` holds text outside the area, moving labels, a wrong export and the real F48 timeline. That proves the rules, on kept examples. A new reel is measured only when a person runs the checker on it.
 - **Judge.** The person cutting it runs `python3 codex/check_picture.py` on the reel and plays it at phone size inside each app, then the panel reads the contact sheet.
-- **Last result.** 12 November: F34 and its three variants and 21 campaign reels passed; F10 and F11 failed; seven films and the roasts were not rendered there ([audit](audits/2026-11-12-corpus-audit.md)).
+- **Last result.** 12 November: F34 and its three variants and 21 campaign reels passed; F10 and F11 failed; F01 no longer matched its lock; six films and the roasts were not rendered there ([audit](audits/2026-11-12-corpus-audit.md)).
 - **Raise it.** Test the opening shot first. Average watch time was 2 to 5 seconds on every channel, and 1.7 seconds on F38 ([15 November](audits/2026-11-15-interest-vs-paid.md)).
 - **Stop when.** The check passes and the first shot shows the dog already doing the thing the first label names.
 
@@ -61,10 +61,10 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 - **Bar.** Every post gives a viewer one way to the shop that works on that app, and any order it brings is counted under that post.
 - **Good.** The Facebook reel "Not sponsored. He is the product.", 18 November: its link carries the post's own id.
 - **Bad.** The same batch, 18 November: 105 posts, and only those 14 Facebook reels had a counted way to an order. All 70 on TikTok and Instagram had none, and 14 TikTok captions said "Link in bio" when that profile had no clickable link on record.
-- **Check.** Run by hand: `python3 growth.py paths <schedule.csv>` names the counted path of every row. `tests/test_paths.py` proves the counting on each pull request. Nothing records the command being run on the batch above.
+- **Check.** Run by hand: `python3 growth.py paths docs/social/2026-11-18-buffer-week.json` names the counted path of every post, and exits 1 if one has none or the file is empty. It reads a batch file or a Schedule export. `tests/test_paths.py` proves the counting on each pull request. Nothing records the command being run on the batch above.
 - **Judge.** The person scheduling opens the profile on a phone and taps the link.
 - **Last result.** 24 December, run over the batch file: 14 of 105 counted. Instagram's 30 days to 19 November: 5,319 views, 6 profile visits, 1 link tap.
-- **Raise it.** Set each profile's website to the tracked address `python3 growth.py paths` prints, then record the date in `config/profile-links.json`. Every "Link in bio" on that profile then counts. TikTok showed no website field on 10 November, so its captions make no promise until it does. Only Krish sets a profile.
+- **Raise it.** Set each profile's website to the tracked address `python3 growth.py paths` prints, then record the date in `config/profile-links.json`. Every "Link in bio" on that profile then counts. Only Krish sets a profile. TikTok had no website field on 11 November; Krish sent TikTok's business verification that day and no decision is recorded ([status](profile-pages/2026-11-11-tiktok-website-eligibility.md)). Until the field appears, no TikTok caption says "Link in bio".
 - **Stop when.** Every row in the next batch has a counted path, or its caption makes no promise of a link.
 
 ### Approval and release
@@ -82,18 +82,18 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 
 - **Bar.** The tier 2 judge, scoring blind, gives the same yes or no as Krish on at least 80% of finished posts.
 - **Good.** F31, the gingerbread corgi, 10 November: two scores of 9, and Krish said yes.
-- **Bad.** d1-absurd-01, 17 November: scored 9, and Krish turned it down. F34 is the opposite: two scores of 8, and Krish called it a 9.
+- **Bad.** d1-absurd-01, 17 November: scored 9, and Krish turned it down. F34 is the opposite: its last two scored drafts got 8, and Krish gave the final cut a 9.
 - **Check.** Run by hand: `python3 factory/panel.py agreement --frozen` exits 1 below 80% or with nothing to compare. `tests/test_panel.py` proves on each pull request that it can fail and that every case still quotes its record.
 - **Judge.** Krish's recorded answers, in `factory/bank/frozen-verdicts.json`.
-- **Last result.** 24 December: 12 of 23, or 52%. In 10 of the 11 misses the judge held a post Krish approved. The scores date from November, so this measures the judge as it was then.
-- **Raise it.** Rebuild `factory/bank/anchors.json` around the ten it wrongly held, score the same 23 again without showing the answers, and compare. It uses the sub-agents of a paid plan, so it waits for a session Krish starts.
-- **Stop when.** It reaches 19 of 23. Until then a score is advice, and Krish sees the piece.
+- **Last result.** 24 December: 13 of 28, or 46%. In 12 of the 15 misses the judge held a post Krish approved. The scores date from November, so this measures the judge as it was then.
+- **Raise it.** Rebuild `factory/bank/anchors.json` around the twelve it wrongly held, score the same 28 again without showing the answers, and compare. It uses the sub-agents of a paid plan, so it waits for a session Krish starts.
+- **Stop when.** It reaches 23 of 28. Until then a score is advice, and Krish sees the piece.
 
 ### Group chat reels
 
 - **Bar.** Three dogs insult each other like old friends, messages build up the screen as they do in WhatsApp, and the last line lands on a real gift.
 - **Good.** F34, the face-blanket roast, 10 November. It is the model for every chat post, and its structure is locked.
-- **Bad.** P04, the delivery van, 10 November, with bark sounds and one message at a time. Krish: "I think it's kind of stupid to have a barking noise in it."
+- **Bad.** The sixth draft of the same post, then called P04, 10 November, with bark sounds and one message at a time. Krish: "I think it's kind of stupid to have a barking noise in it."
 - **Check.** Blocks the merge: `python -m unittest tests/test_factory_lock.py` holds a novelty sound and an unapproved line, and `tests/test_creative_ui.py` keeps four messages on screen. Whether the insults are funny is read by a person.
 - **Judge.** Krish. The judge held F34 and all three variants at 8, so do not drop a chat post on its score.
 - **Last result.** 10 November: four approved. F10, an earlier chat reel, reached 1,098 Instagram views and now fails two of Krish's rules ([audit](audits/2026-11-12-corpus-audit.md)). No reading for F34 is recorded.
@@ -174,7 +174,7 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 ## Focus on
 
 - The way to an order. 91 of 105 posts had no counted path, and 6 of 5,319 views became a profile visit.
-- The judge. At 52% it is close to a coin toss, and it held F34, F38, F39 and F40.
+- The judge. At 46% it is no better than a coin toss, and it held F34, F38, F39 and F40.
 - Real dogs doing real things, with the parody in the words. F38 drew 4,416 views on TikTok and Instagram on 18 November, the most of any post.
 - The opening shot. Average watch time is 2 to 5 seconds.
 - Reading results. Nothing in this repository says what the week of 18 November did.
@@ -182,7 +182,7 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 ## Avoid
 
 - Polishing pictures round a weak joke. Two scripts scored 9 as words, then 8 and 7 as films, and were shelved (aecefbf).
-- Flat labels over a dog lying still. Krish on 18 November: "No, it's boring as fuck."
+- Flat labels over a dog lying still. Krish on 18 November: "It's passable. It's not enjoyable."
 - Making many at once. Twelve posts were built on 10 November and none reached 9 (0d01156). Batches 11 to 13 filed none (cbe65b0).
 - Paying to boost before a paid visit adds to a cart. 478 Facebook visits brought none in the 45 days to 15 November.
 - Holding real footage back because the judge says 8. Krish ruled against it on 18 November.
@@ -207,6 +207,6 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 
 - Reopening the shop. Krish's move: nothing here can sell while it is locked.
 - A tracked link in each profile. Krish's move: a few minutes on his phone, no cost.
-- Today's judge has not been scored on the 23. The next session he starts, on the plan already paid for.
+- Today's judge has not been scored on the 28. The next session he starts, on the plan already paid for.
 - The rules still name Biscuit, the retired host, in [the playbook](../PLAYBOOK.md) and [the strategy](../STRATEGY.md); both say so at the top. A session's move, listed in [A1](plans/A1.md), section 7.
 - A check on the path from chat to the scheduler. A session's move once posting restarts: refuse a batch file whose rows lack a lock result or a counted path.
