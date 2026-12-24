@@ -28,11 +28,11 @@ what checks it and where it stands.
 
 | For | Read |
 |---|---|
-| Making a film or a still | [Video production skill](.agents/skills/heartside-video-production/SKILL.md) (it names the other eight), [humour](docs/HUMOUR.md), [factory](factory/README.md), [motion templates](factory/hyperframes/README.md), [creative inside the platform](docs/CREATIVE-UI.md) |
+| Making a film or a still | [Video production skill](.agents/skills/heartside-video-production/SKILL.md) (it names the other video skills), [humour](docs/HUMOUR.md), [factory](factory/README.md), [motion templates](factory/hyperframes/README.md), [creative inside the platform](docs/CREATIVE-UI.md) |
 | Codex and generators | [Codex lane](codex/README.md), [card state](codex/INDEX.md), [providers and provenance](docs/PROVIDERS.md), [voice licences](docs/VOICE-LICENSES.md), [prepaid credits session](docs/CREDITS-SESSION.md) |
 | Writing copy | [Copy doctrine](knowledge/COPY-DOCTRINE.md), [playbook](PLAYBOOK.md), [reference corpus](knowledge/README.md) |
 | Krish's yes, filing and publishing | [Review board](docs/REVIEW-BOARD.md), [publishing checklist](docs/PUBLISHING.md), [Drive map](docs/DRIVE-MAP.md), [current library](library/CURRENT.md), [boost library and naming](docs/BOOST-LIBRARY.md), [brand assets](docs/brand/README.md) |
-| Channels and money | [Channel tasks](docs/CHANNEL-TASKS.md), [order loop](LOOP.md), [strategy](STRATEGY.md), [Instagram conversion](docs/strategy/2026-11-19-ig-conversion.md), [paid boosts](docs/PAID-BOOSTS.md), [creators](docs/CREATORS.md), [AI answers and search](docs/GEO-AEO.md) |
+| Channels and money | [Channel tasks](docs/CHANNEL-TASKS.md), [comments on other accounts](.agents/skills/heartside-audience-comments/SKILL.md), [order loop](LOOP.md), [strategy](STRATEGY.md), [Instagram conversion](docs/strategy/2026-11-19-ig-conversion.md), [paid boosts](docs/PAID-BOOSTS.md), [creators](docs/CREATORS.md), [AI answers and search](docs/GEO-AEO.md) |
 | Running the engine | [Runbook and limits](docs/ENGINE.md), [Control Center brief](docs/CONTROL-CENTER-BRIEF.md) and [protocol](docs/control-center/ENGINE-PROTOCOL.md), [get going](docs/GET-GOING.md), [browser boundary](BROWSER.md), [failure register](docs/REGISTER.md), job prompts in `jobs/`, [harness context](docs/HARNESS_CONTEXT.md) |
 | Heartside's own state | [Its NOW.md](https://github.com/krishanraja/heartside/blob/main/NOW.md), read live with `python3 growth.py now` |
 
