@@ -70,11 +70,11 @@ the paid preview; preserve existing locked files and approved captions.
 
 ## 4. Release steps (Codex, from the library)
 
-1. **Find the row.** Take the row from the live `02…` Sheet and the file from `Posts/<id>/` (organic),. Check the SHA-256 against the manifest.
+1. **Find the row.** Take the row from the live `02…` Sheet and the file from `Posts/<id>/`. Check the SHA-256 against the manifest.
 2. **Check the release.**
    - Run the exact placement review in `docs/CREATIVE-UI.md`, binding media, cover, copy, account, destination, labels and attachments. Missing required device/state evidence means hold for the new release, never invent a pass.
    - **Posting:** check the approval column is marked, and that the lock fingerprint matches.
    - **Boosting:** also check that every gate in `docs/PAID-BOOSTS.md` is recorded in the manifest.
 3. **Publish.** Publish once, with the cover, caption, labels and link exactly as built. Read back the live permalink, the media and the words.
-4. **Write back.** Write `status`, `live_url` and `notes`, plus template revision and the real viewer UI checks (device, state, evidence and any unverified gaps). Read the post at 1 hour, 24 hours, 72 hours and 7 days, and record "not shown" for any number that is missing, never zero. Track re-exports caused by normal-view UI collisions.
+4. **Write back.** Return a `post_check` record with the status, live address and notes, plus template revision and the real viewer UI checks (device, state, evidence and any unverified gaps). Claude writes them into the Sheet (`docs/DRIVE-MAP.md`, "Who writes what"). Read the post at 1 hour, 24 hours, 72 hours and 7 days, and record "not shown" for any number that is missing, never zero. Track re-exports caused by normal-view UI collisions.
 5. **Hand back what fails.** Anything that needs a crop, recut, caption change or new audio goes back to the engine. Never improvise it at upload.

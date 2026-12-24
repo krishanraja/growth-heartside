@@ -20,6 +20,7 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 
 When Krish says "Get going", or opens a session with no more specific task, follow `docs/GET-GOING.md`: do the next unticked step of its build to its checks, in one pull request, and tick it there. Keep that file current as the plan changes. Never ask him to paste a prompt or repeat a brief: everything needed is in this repository.
 
+Before you make, judge or change a post, its caption or the judge, read that part's entry in [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md): the bar, what checks it, the last result and the next thing to raise. Write the new result back there.
 
 ## Codex at any point (Ruling, Krish, 2026-11-15)
 
@@ -475,9 +476,9 @@ All on the machine that runs it, under `local/`, never committed:
 Nothing here holds a copy of heartside's status or plan (Ruling, Krish,
 2026-10-22: each venture's own repository is the only reference for its
 status and plan). To see what heartside is doing, read its `NOW.md` on
-GitHub, or run `python3 growth.py now`. The hourly GitHub Action
-(`.github/workflows/sync.yml`) only reads heartside and fails when its rules
-change; it commits nothing. The copy kept here until 2026-10-22 is in
+GitHub, or run `python3 growth.py now`. The sync GitHub Action
+(`.github/workflows/sync.yml`, run by hand while the store is paused) only reads
+heartside and fails when its rules change; it commits nothing. The copy kept here until 2026-10-22 is in
 `docs/history/2026-10-22-HEARTSIDE-NOW.md`.
 
 ## Changing the engine

@@ -1,10 +1,13 @@
 """The judging panel: code checks, judge briefs drawn from the floor and anchors, and agreement with Krish."""
-import os, sys, tempfile, unittest
+import json, os, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'factory'))
 import panel  # noqa: E402
 from PIL import Image  # noqa: E402
 
 MANIFEST = os.path.join(os.path.dirname(__file__), '..', 'factory', 'sprints', '2026-11-S120.json')
+# Records nobody rewrites. A living file (factory/bank/anchors.json, docs/SCHEDULE.md, codex/INDEX.md) would turn this
+# test red the day a session improves it.
+KEPT = ('docs/briefs/', 'docs/history/', 'docs/inventory/', 'docs/audits/', 'factory/floor.json')
 
 
 class PanelTest(unittest.TestCase):
@@ -51,6 +54,41 @@ class PanelTest(unittest.TestCase):
                 {'slot': 'B', 'tier': 'krish', 'verdict': 'krish-no', 'score': None},
                 {'slot': 'C', 'tier': 'tier2', 'verdict': 'tier2-7', 'score': 7}]
         self.assertEqual(panel.agreement(rows), (0.5, 2))
+
+    def test_a_judge_that_disagrees_or_was_never_measured_fails(self):
+        # Until 24 Dec the command printed "rebuild the anchors" and exited 0 at any rate, and with no data at all.
+        def run(rows):
+            with tempfile.TemporaryDirectory() as d:
+                log = os.path.join(d, 'panel.jsonl')
+                with open(log, 'w', encoding='utf-8') as f:
+                    f.writelines(json.dumps(r) + '\n' for r in rows)
+                done = subprocess.run([sys.executable, panel.__file__, 'agreement'], capture_output=True, text=True,
+                                      env={**os.environ, 'HEARTSIDE_PANEL_LOG': log})
+                return done.returncode, done.stdout
+        def pair(slot, score, krish):
+            return [{'slot': slot, 'tier': 'tier2', 'verdict': 'read', 'score': score},
+                    {'slot': slot, 'tier': 'krish', 'verdict': krish, 'score': None}]
+        right = [r for i in range(4) for r in pair(f'R{i}', 9, 'krish-yes')]
+        self.assertEqual(run([])[0], 1)
+        self.assertEqual(run(right + pair('W', 8, 'krish-yes'))[0], 0)                          # 4 of 5 is 80%
+        code, said = run(right[:6] + pair('W', 8, 'krish-yes'))                                 # 3 of 4 is 75%
+        self.assertEqual(code, 1); self.assertIn('rebuild the anchors', said)
+
+    def test_every_frozen_verdict_quotes_the_record_it_came_from(self):
+        root = os.path.join(os.path.dirname(__file__), '..')
+        with open(panel.FROZEN, encoding='utf-8') as f:
+            cases = json.load(f)['cases']
+        self.assertEqual(len({c['id'] for c in cases}), len(cases))
+        flat = lambda t: ' '.join(t.split())
+        for c in cases:
+            self.assertIn(c['krish'], ('yes', 'no'), c['id'])
+            self.assertTrue(c['panel_reads'] and all(1 <= n <= 10 for n in c['panel_reads']), c['id'])
+            for source in (c['panel_source'], c['krish_source']):
+                self.assertTrue(source['file'].startswith(KEPT), f"{c['id']}: quote a dated record ({', '.join(KEPT)}); {source['file']} is rewritten")
+                with open(os.path.join(root, source['file']), encoding='utf-8') as f:
+                    self.assertIn(flat(source['says']), flat(f.read()).replace('\\"', '"'), c['id'])
+        rate, n = panel.agreement(panel.frozen_rows())
+        self.assertEqual(n, len(cases))
 
 
 if __name__ == '__main__':

@@ -8,7 +8,9 @@ guarantee 10/10 outputs without destroying all of my Claude tokens or taking 20 
     python3 factory/panel.py tier0  MANIFEST SLOT [MEDIA]     code checks: the sprint slot, its spec, its media
     python3 factory/panel.py brief  tier1|tier2 SHEET...      the exact prompt for a judge sub-agent (Haiku for tier1, Sonnet for tier2)
     python3 factory/panel.py record SLOT TIER VERDICT [--score N] [--note ...]   tier1-pass|tier1-fail|tier2-N|krish-yes|krish-no
-    python3 factory/panel.py agreement                        how often the panel's 9+ matched Krish's yes
+    python3 factory/panel.py agreement [--frozen]             how often the panel's 9+ matched Krish's yes; exit 1 under 80%
+                                                              or with nothing to compare. --frozen reads the recorded set
+                                                              (factory/bank/frozen-verdicts.json) in place of this machine's log
 
 Tier 0 is free and runs in seconds. Tier 1 asks six yes-or-no questions from Krish's floor of one contact sheet
 per asset, four assets per call; any no sends the asset back with the failing frame. Tier 2 scores only Tier 1's
@@ -22,6 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LOG = os.environ.get('HEARTSIDE_PANEL_LOG', f'{ROOT}/local/factory/panel.jsonl')
 ANCHORS = f'{HERE}/bank/anchors.json'
+FROZEN = f'{HERE}/bank/frozen-verdicts.json'
+AGREE = 0.8   # under this the judge's anchors are rebuilt before the next batch
 VIDEO = ('.mp4', '.mov', '.webm', '.m4v')
 
 
@@ -161,9 +165,27 @@ def agreement(rows=None):
     return sum(panel[s] == krish[s] for s in both) / len(both), len(both)
 
 
+def frozen_rows(path=FROZEN):
+    """The recorded cases in the log's own shape. A post needs 9 from every read, so its lowest read counts."""
+    rows = []
+    for c in json.load(open(path, encoding='utf-8'))['cases']:
+        rows.append({'slot': c['id'], 'tier': 'tier2', 'verdict': 'read', 'score': min(c['panel_reads'])})
+        rows.append({'slot': c['id'], 'tier': 'krish', 'verdict': 'krish-' + c['krish'], 'score': None})
+    return rows
+
+
+def verdict_on_judge(rate, n):
+    """What the agreement means, and whether the judge may gate a batch."""
+    if rate is None:
+        return 'no slot judged by both the panel and Krish yet: the judge is unmeasured and gates nothing', False
+    said = f'panel and Krish agree on {rate:.0%} of {n}'
+    return (said, True) if rate >= AGREE else (f'{said}; under {AGREE:.0%} rebuild the anchors before the next batch', False)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('args', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--score', type=float); ap.add_argument('--note', default='')
+    ap.add_argument('--frozen', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'sheet':
         print(sheet(a.args[0], a.out or os.path.splitext(a.args[0])[0] + '.sheet.png'))
@@ -176,9 +198,8 @@ def main():
     elif a.cmd == 'record':
         slot, tier, verdict = a.args; print(record(slot, tier, verdict, a.score, a.note))
     elif a.cmd == 'agreement':
-        rate, n = agreement()
-        print('no slot judged by both the panel and Krish yet' if rate is None else
-              f'panel and Krish agree on {rate:.0%} of {n}; under 80% rebuild the anchors before the next batch')
+        said, ok = verdict_on_judge(*agreement(frozen_rows() if a.frozen else None))
+        print(said); sys.exit(0 if ok else 1)
     else:
         sys.exit(f'unknown command {a.cmd}')
 

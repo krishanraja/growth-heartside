@@ -101,7 +101,8 @@ When Krish corrects, declines or swears at something:
    open(p, 'w', encoding='utf-8', newline='').write(s); json.load(open(p, encoding='utf-8'))
    ```
    Then `git diff --stat factory/floor.json` must show insertions only. If the rule already exists, add his words to
-   that entry's `words` list with a one-line string replace instead.
+   that entry's `words` list with a one-line string replace instead. If the check is code, write `code:` and name the
+   test that shows it in `"proved_by": ["tests/<file>.py::<test>"]`; the self-test fails without it.
 3. Send the same words to his taste ledger with `report_to_taste_engine` (repository `krishanraja/growth-heartside`,
    venture `heartside`, where and when he typed them).
 4. Commit the floor change with a body line `Ruling (Krish, YYYY-MM-DD): <the ruling, in one line>`.

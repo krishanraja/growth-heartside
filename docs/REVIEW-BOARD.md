@@ -68,8 +68,9 @@ Read the board at the start of every session and before acting on anything that 
 - **No:** do what `on_no` said. His note is a correction: put his exact words on the floor
   (`factory/floor.json`) and in his taste ledger, like any decline.
 - **A post Yes** is his approval of that post. Codex reads approval only from the Sheet's `approved` column, which only
-  Krish marks (`docs/DRIVE-MAP.md`). Whether a board Yes may be copied into the Sheet for him is his open decision on
-  the board (`decision-board-yes-marks-sheet`). Until he answers Yes to it, no session writes `approved`. A post goes
+  Krish marks (`docs/DRIVE-MAP.md`). He answered Yes on 10 November to copying a board Yes into the Sheet
+  for him (`decision-board-yes-marks-sheet`), and a safety check refused the rule change (`docs/plans/A1.md`, D14). No
+  session writes `approved`. A post goes
   out only when no publishing hold is in force.
 
 ## Queued for the board

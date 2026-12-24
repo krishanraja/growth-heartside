@@ -94,7 +94,7 @@ My Drive / Ventures / Active Ventures / Heartside/          1QInHx-RNx9fXYdc0KSv
 └── POSITIONING.md, V3-GIFTS-FROM-YOUR-DOG.md, SYNC.md                                           Krish's. Read only.
 ```
 
-Read on 9 Nov: none of the listed Sheets has a row for F14 to F27, yet the publishing desk's records show F17 to F24 live on Instagram, Facebook and TikTok (posted on approvals Krish gave in chat), F25 and F26 on quality hold as drafts, and F27 not in Buffer. Their rows go in a new `02e` Sheet before anything else is posted. A folder in `Posts/` never makes a post postable; only an approved row in a Sheet the live README lists does.
+Read on 9 Nov: none of the listed Sheets has a row for F14 to F27, yet the publishing desk's records show F17 to F24 live on Instagram, Facebook and TikTok (posted on approvals Krish gave in chat), F25 and F26 on quality hold as drafts, and F27 not in Buffer. The `02e` Sheet planned for their rows became the first Sprint 120 Sheet, so they still have none. A folder in `Posts/` never makes a post postable; only an approved row in a Sheet the live README lists does.
 
 ## Auditing: every session that touches Drive
 
@@ -132,7 +132,7 @@ Nothing is ever copied, moved or dragged from 03a into 03b, by a person, Codex o
 | `03a_Social-Production/` session folders | the growth engine (Drive connector) and Codex | one new dated folder per working session | Only the session that created a folder writes into it, and only while that session runs. Afterwards it is read only. No files loose at 03a's top level |
 | `03b_Social-Schedule/` top level | the growth engine only | the Drive connector | Exactly the files in the tree above, plus a new `02<letter>` Sheet when a batch needs one (below). No other files and no new folders |
 | `03b_Social-Schedule/Posts/<post id>/` | Krish's home computer only | `python3 factory/send_library.py <library folder>` through content-engine's library lane | No one uploads, copies or makes a folder here by hand or through a connector. It is never edited or deleted from a session; the home computer writes new versions beside changed ones |
-| `02…` Sheets, columns `status`, `live_url`, `notes`, and a `Results` tab | Codex only | after it posts | Codex changes no other column, row or file |
+| `02…` Sheets, columns `status`, `live_url`, `notes`, and a `Results` tab | Claude only (Ruling, Krish, 2026-11-15; `AGENTS.md`, "Claude and Codex: who does what") | from the `post_check` record Codex returns after it posts | Codex never updates Drive |
 | `02…` Sheets, column `approved` | Krish only | by hand. Only `yes` here lets Codex post the row (Ruling, Krish, 2026-11-09: "Go with your recommendations", superseding the 4 Nov ruling that a chat approval recorded in `notes` counted) | The engine never writes `yes` |
 
 ## The rules for a 03a session folder
@@ -146,7 +146,7 @@ Nothing is ever copied, moved or dragged from 03a into 03b, by a person, Codex o
 ## The rules for a new post in 03b
 
 1. **Post id.**
-   - A new concept takes the next free number. F45 is the highest filed today (10 Nov), so the next is `F46`. Check `Posts/` and `factory/specs` before choosing. Never reuse a number, even for a retired concept.
+   - A new concept takes the next free number. F46 to F59 are taken, so the next is `F60` (`docs/briefs/2026-11-18-compile/HANDOFF.md`, 18 Nov). Check `Posts/` and `factory/specs` before choosing. Never reuse a number, even for a retired concept.
    - A variant of a locked concept is `<id>-<breed>`, for example `F06-frenchie`. Ids match `[A-Z][0-9]{2,3}(-[a-z0-9]+)*`, and the lane refuses anything else.
 2. **File names** are `heartside_<id>_<slug>_<kind>.<ext>`:
    - `<slug>` is lowercase words joined by hyphens, the same for every file of the post.

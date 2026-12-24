@@ -5,6 +5,9 @@ US reach, the click, a stranger's purchase), then run one daily loop that reads,
 **buy lane** carries the North Star number: posts that end on the real product and carry a counted path,
 led by the blanket, the portrait and bundles. The viral lane builds audience and is never ranked for money.
 
+`docs/plans/A1.md` is the plan these steps now sit in. The day pack, radar, creators and store jobs came off the
+schedule on 14 November (`automations.json`, `off_schedule_ruling`).
+
 ## What is built
 
 - `factory/loop.py`, the decision core. Rules are constants there, and only Krish's ruling changes them:
@@ -26,7 +29,6 @@ led by the blanket, the portrait and bundles. The viral lane builds audience and
 - The readers that feed it: Buffer per-post readings inside `engine.yml` wait on Krish's ruling 5 (a
   read-only Buffer key in the runner's secrets); the weekly browser read stays in a session he starts.
 - The private ledger page and the placement registry over the 02 Sheets.
-- The batch Sheet builder (one board item per batch) and the freeze of the day pack, radar, creators and
-  store jobs, which wait on the L1 ruling.
+- The batch Sheet builder (one board item per batch).
 
 Every widening of authority is its own Yes or No on the board. Nothing here posts, sends or spends.

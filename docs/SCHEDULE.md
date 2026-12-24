@@ -1,5 +1,8 @@
 # Sprint 120 schedule: everything filed, one view
 
+**This is the record of 10 and 11 November.** The Sheets on [the Drive map](DRIVE-MAP.md) are the current schedule, nothing is
+scheduled while the store is paused, and the asks below were answered on 10 November (`docs/plans/A1.md`, section 8).
+
 Krish, 10 Nov, to the batch 1 session: "let the master session know that everything is wrapped up in both sprint
 sessions and that it needs to wrap all of this up really clearly for the growth repository to get scheduling
 aggressively."

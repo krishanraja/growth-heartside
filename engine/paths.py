@@ -75,9 +75,38 @@ def counted_path(row, registry, profiles):
     return 'none', 'no tracked link, registered code or profile link'
 
 
+def batch_row(item):
+    """One post of a scheduler batch file (docs/social/*-buffer-week.json) as a Schedule row. The file holds no
+    creative id, so the row's own is the one tag in its text; two different tags leave it empty, and uncounted."""
+    if not isinstance(item, dict) or not item.get('platform') or not isinstance(item.get('text'), str):
+        raise ValueError('every post in a batch file needs a platform and a text')
+    tags = set(TAG.findall(item['text']))
+    own = tags.pop() if len(tags) == 1 else ''
+    platform = str(item['platform']).strip().lower()
+    if not own.startswith(PREFIX.get(platform, '?') + '_'):
+        own = ''
+    return {'slot': item.get('asset') or '', 'platform': platform, 'post_id': item.get('asset') or '',
+            'creative_id': own, 'caption': item['text'], 'link': ''}
+
+
 def read_rows(path):
-    with open(path, encoding='utf-8', newline='') as handle:
-        return list(csv.DictReader(handle))
+    """The rows of a Schedule export (CSV) or of a scheduler batch file (a JSON list). A file with nothing to
+    read is refused: an empty batch must never look like one whose every post has a path."""
+    with open(path, encoding='utf-8-sig', newline='') as handle:
+        if str(path).lower().endswith('.json'):
+            data = json.load(handle)
+            if not isinstance(data, list):
+                raise ValueError(f'{path}: a batch file is a list of posts')
+            rows = [batch_row(item) for item in data]
+        else:
+            reader = csv.DictReader(handle)
+            missing = {'platform', 'caption'} - set(reader.fieldnames or [])
+            if missing:
+                raise ValueError(f'{path}: no {" or ".join(sorted(missing))} column')
+            rows = list(reader)
+    if not rows:
+        raise ValueError(f'{path}: no posts to check')
+    return rows
 
 
 def audit(rows, registry=None, profiles=None):

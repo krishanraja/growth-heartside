@@ -62,6 +62,9 @@
    "category": "sound",
    "rule": "A film ends on a resolved beat and a finished music phrase, with the product held at least 3 seconds.",
    "check": "code: lock.py media (end frame held 3 s); review: the music resolves",
+   "proved_by": [
+    "tests/test_creative_ui.py::test_a_compliant_layout_passes_and_each_breach_holds"
+   ],
    "applies_to": [
     "reel"
    ]
@@ -112,7 +115,7 @@
    ],
    "category": "presentation",
    "rule": "No badge, label, watermark or slogan bar on a post, an AI label included (no-ai-label). It reads as an organic post, not an ad.",
-   "check": "code: lock.py STANDING checks; review: look at the final crop",
+   "check": "review: lock.py's standing checks ask for it on every post; look at the final crop",
    "applies_to": [
     "reel",
     "still",
@@ -131,6 +134,9 @@
    "category": "joke",
    "rule": "A roast has a dog who is visibly in on the joke, shown with real dog expressions that read as trolling (the flat stare, the head tilt, the paw on the thing, the slow look back), never a human smile, grin or side-eye (Krish, 2026-11-09: \"Go with your recommendations\"). A mild line on a neutral dog fails. Retired lines stay retired for that breed.",
    "check": "code: lock.py check (retired line/breed pairs); review: the image alone shows the troll, with no human facial expression on the dog",
+   "proved_by": [
+    "tests/test_factory_lock.py::test_ramp_needs_krish_for_the_first_variants_and_declines_pause"
+   ],
    "applies_to": [
     "reel",
     "still",
@@ -148,6 +154,9 @@
    "category": "product",
    "rule": "The product is the store's own render, pixels unaltered (AGENTS.md rule 4). A Codex result of ok means its commands ran, never that the picture is right.",
    "check": "code: lock.py check (renders.json sha256); review: Claude looks at every Codex output at full size before accepting it",
+   "proved_by": [
+    "tests/test_factory_lock.py::test_altered_or_wrong_breed_render_is_held"
+   ],
    "applies_to": [
     "reel",
     "still",
@@ -211,6 +220,9 @@
    "category": "process",
    "rule": "Only the publishing desk touches Buffer or any live queue. A production card never names Buffer, a scheduler or a live post.",
    "check": "code: codex card lint (codex/README.md, \"Card rules\")",
+   "proved_by": [
+    "growth.py::a card with no floor that names Buffer is refused"
+   ],
    "applies_to": [
     "card"
    ]
@@ -388,6 +400,9 @@
    "category": "sound",
    "rule": "No literal sound effects acting out the joke (barks, woofs, cartoon noises). A chat post carries only the phone's own message sounds; the music is added in the platform.",
    "check": "code: lock.py check refuses any chat sfx other than the message pop and key click on social-ui specs",
+   "proved_by": [
+    "tests/test_factory_lock.py::test_social_ui_chat_refuses_novelty_sfx_and_long_typing"
+   ],
    "applies_to": [
     "reel"
    ]
@@ -401,7 +416,10 @@
    ],
    "category": "presentation",
    "rule": "A chat fills the screen and builds as a real group chat does: every new message lands under the last and the older ones push up and scroll off the top, never a few bubbles alone on an empty screen.",
-   "check": "code: the chat template keeps every message that fits between the header and the chat floor; a frame after the opening with fewer than four messages on screen fails, unless a photo or link fills the space",
+   "check": "code: the chat template keeps every message that fits between the header and the chat floor; review: a frame after the opening with fewer than four messages on screen is held, unless a photo or link fills the space",
+   "proved_by": [
+    "tests/test_creative_ui.py::test_chat_latest_payoff_visible_and_oversize_never_silently_disappears"
+   ],
    "applies_to": [
     "reel"
    ]
@@ -430,7 +448,10 @@
    ],
    "category": "presentation",
    "rule": "Every dog-does-dog-things reel carries a deadpan format label on every shot (a time and the human slot, as in F38), stating plainly what the dog is supposedly doing while it does something else. Labels sit inside y 220 to 1450, never on the eyes, face or the action. The song is chosen and placed so the audio lands.",
-   "check": "review: every shot of a dog-does-dog-things reel has a label; code: label_y between 220 and 1450; review: name the song and its start point in the Schedule notes",
+   "check": "review: every shot of a dog-does-dog-things reel has a label; code: codex/check_picture.py holds a label outside the critical box (y 330 to 1180), which is tighter than this rule; review: name the song and its start point in the Schedule notes",
+   "proved_by": [
+    "tests/test_creative_ui.py::test_label_box_ending_and_export"
+   ],
    "applies_to": [
     "reel"
    ]
@@ -445,7 +466,10 @@
    ],
    "category": "presentation",
    "rule": "A dog-does-dog-things reel is real motion in every beat: each beat is a video clip of the dog doing the thing. A still with a push-in is not a beat. Only the store's product render holds still.",
-   "check": "review: every non-product shot in the timeline is a clip, not a still; code: no shot of kind still in a dog-does-dog-things timeline",
+   "check": "code: codex/check_picture.py holds a labelled reel whose timeline shows a still anywhere but the product; review: each clip shows the dog really moving",
+   "proved_by": [
+    "tests/test_creative_ui.py::test_a_still_is_not_a_beat"
+   ],
    "applies_to": [
     "reel"
    ]
@@ -484,6 +508,9 @@
    "category": "generation",
    "rule": "Generated dogs must look like someone's real pet, shot on the owner's phone. That means slightly scruffy, uneven fur, a bit of mess, ordinary home light, imperfect framing and real household clutter. Never a groomed show dog, studio light, glossy fur or catalogue perfection. A list of flaws in a text-to-video prompt is not enough: Kling 3.0 rendered a clean, even coat and dropped every listed flaw (17 Nov beagle test). Judge the frames, never the prompt, and in a timed window keep a dog Krish has already passed as real (the hero and sidekick C) rather than rolling a new one. A second dog is never asked to sit beside or watch: it reads as posed when centred, square-on and staring at the lens with evenly groomed curls (17 Nov charity anchor). Put it lying off to one side, partly out of frame, with a flattened or muddy patch. A prop set upright or centred reads as a product shot: ask for it tipped over or half out of frame. Dramatic light streaks read as painted on; ordinary daylight reads as real. Answer Krish's realism question dog by dog, honestly.",
    "check": "code: growth.py still check (the prompt is factory/dog_roll.py's, unedited, with its realism block and avoid list; the credits were reserved for that exact prompt); review: every generated dog frame is read on a contact sheet for 'could be a real pet on a phone' before any motion is made; the panel's tier 1 asks it as its own question (17 Nov: the day 1 review checked anatomy and text but not realism, and pristine dogs reached Krish)",
+   "proved_by": [
+    "tests/test_stills.py::test_an_edited_prompt_is_held_with_the_way_too_perfect_words"
+   ],
    "applies_to": [
     "reel",
     "still",
@@ -502,6 +529,9 @@
    "category": "process",
    "rule": "No AI label on a Heartside post, at any point, for AI dogs and AI people alike (Krish, 10 and 15 Nov): none on screen, none in the caption, and the platforms' AI-generated setting is never switched on. Codex does not switch it on, and no README or row note asks it to. A label a platform sets by itself is left as it is; changing it is a setting, which stays with Krish (AGENTS.md rule 1).",
    "check": "review: no README, Schedule note, caption or frame asks for or carries an AI label; code: still check refuses a record that asks for one",
+   "proved_by": [
+    "tests/test_stills.py::test_asking_for_the_platforms_ai_label_is_held"
+   ],
    "applies_to": [
     "reel",
     "still",
@@ -519,6 +549,9 @@
    "category": "process",
    "rule": "An AI person appears in a post only with Krish's yes before it is used in that named piece and his yes on the finished asset before it goes out, each recorded with his words; concept-level approval never stands in for either. Never a customer, buyer, reviewer or testimonial, never holding or reviewing the product as a customer would, and no AI label (no-ai-label; AGENTS.md rule 4). ai-harness's ugc-avatar plans and gates it.",
    "check": "review: both yeses, with his words, on the post's Schedule row before it is marked approved, the second bound to the file's sha256; code: growth.py check refuses a caption that presents a customer, review or testimonial (claims row not-a-real-customer)",
+   "proved_by": [
+    "growth.py::a caption presenting a testimonial is refused whoever speaks it"
+   ],
    "applies_to": [
     "reel",
     "still",
@@ -552,7 +585,11 @@
    ],
    "category": "presentation",
    "rule": "Every on-screen label, caption or chat in a reel sits inside the band y 250 to 1250 of a 1080x1920 frame, clear of TikTok's and Instagram's top bar and their username, caption and sticker area. Labels sit in one fixed place for the whole reel, centered, one font and size: the top band (text top y 300) by default, or just under the middle (text top about y 1050), which Krish chose for F38 on 11 Nov. Recrop any shot where that spot would cross a dog's eyes or mouth. Never move a label shot by shot; recrop instead. Chats end at y 1250 (factory/ui_layout.py CHAT_FLOOR).",
-   "check": "code: every label anchor is the same, with its text between y 250 and 1250; chat blocks end at CHAT_FLOOR 1250. review: a contact sheet with lines at 250 and 1250 shows every frame's text inside them",
+   "check": "code: codex/check_picture.py holds labels that move between shots or leave the critical box, and a chat ends at CHAT_FLOOR; both stop at y 1180 since the 12 Nov corpus, inside this rule's band. review: a contact sheet with lines at 250 and 1250 shows every frame's text inside them",
+   "proved_by": [
+    "tests/test_creative_ui.py::test_label_box_ending_and_export",
+    "tests/test_creative_ui.py::test_chat_latest_payoff_visible_and_oversize_never_silently_disappears"
+   ],
    "applies_to": [
     "reel",
     "still"

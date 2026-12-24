@@ -8,6 +8,10 @@ held 3 to 4 s (Krish's floor endings-land, never a dead outro); and every on-scr
 fixed `label_box` inside the critical box (x 120 to 820, y 330 to 1180), at most 12 words, never moving
 between shots (floor fixed-label-position). A timeline with labels must record `label_box`: the
 position the card drew them at, in 1080x1920 pixels.
+
+A reel with two or more labelled shots is a dog-does-dog-things reel, and every beat in it is a clip: a
+still with a push-in is not a beat (floor every-beat-moves). Only the product holds still. A timeline that
+leaves out `kind` and `src` cannot be checked for this; look at the reel.
 """
 import json, os, subprocess, sys
 
@@ -42,6 +46,11 @@ if labelled:
     for s in labelled:
         if words(s['label']) > HOOK_WORDS:
             problems.append(f"label {s['label']!r}: more than {HOOK_WORDS} words")
+if len(labelled) > 1:
+    for n, s in enumerate(t['shots'], 1):
+        still = s.get('kind') == 'still' or str(s.get('src', '')).lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))
+        if still and not s.get('product'):
+            problems.append(f"shot {n} is a still: every beat of a labelled reel is a clip (floor every-beat-moves)")
 problems += ['export: ' + x for x in media_errors(video)[0]]
 print('ok' if not problems else '\n'.join(problems))
 sys.exit(1 if problems else 0)

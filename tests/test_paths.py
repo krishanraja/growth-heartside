@@ -1,4 +1,8 @@
 """Counted paths from a scheduled post to an order (engine/paths.py)."""
+import datetime
+import json
+import os
+import tempfile
 import unittest
 
 import growth
@@ -46,8 +50,33 @@ class PathTests(unittest.TestCase):
             tier, family = attribution.classify(order, {})
             self.assertEqual(tier, 'engine', p); self.assertTrue(family.endswith('_OFFER_C900'))
 
-    def test_the_shipped_profile_config_sets_nothing(self):
-        self.assertEqual(paths.set_profiles(), {})
+    def test_the_shipped_profile_config_holds_real_dates(self):
+        """Krish sets a profile link and a session records the day. The day must be a real one, never "yes" or "soon"."""
+        for platform, day in paths.set_profiles().items():
+            self.assertLessEqual(datetime.date.fromisoformat(day), datetime.date.today() + datetime.timedelta(days=1), platform)
+
+    def test_a_week_already_sent_to_the_scheduler_can_be_checked(self):
+        """The batch of 18 November: 105 posts, and only the Facebook reels had a counted path."""
+        rows = paths.read_rows(os.path.join(paths.HERE, 'docs', 'social', '2026-11-18-buffer-week.json'))
+        counted = [r for r in paths.audit(rows, {}, {}) if r['path'] != 'none']
+        self.assertEqual((len(rows), len(counted)), (105, 14))
+        self.assertEqual({(r['platform'], r['path']) for r in counted}, {('facebook', 'tracked_link')})
+
+    def test_a_file_with_nothing_to_check_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def read(name, text):
+                path = os.path.join(tmp, name)
+                with open(path, 'w', encoding='utf-8') as handle:
+                    handle.write(text)
+                return paths.read_rows(path)
+            for name, text in (('a.csv', ''), ('b.csv', 'platform,caption\n'), ('c.csv', 'channel,words\nig,x\n'),
+                               ('d.json', '[]'), ('e.json', '{"platform": "tiktok"}'), ('f.json', '[{"asset": "x"}]')):
+                with self.assertRaises(ValueError, msg=name):
+                    read(name, text)
+            self.assertEqual(read('g.csv', '\ufeffplatform,caption\ntiktok,x\n')[0]['platform'], 'tiktok')
+            link = growth.tracked('https://heartside.io', FB_CID)
+            borrowed = read('h.json', json.dumps([{'platform': 'instagram', 'text': link}]))
+            self.assertEqual(paths.audit(borrowed, {}, {})[0]['path'], 'none')   # a Facebook tag on an Instagram post
 
 
 if __name__ == '__main__':

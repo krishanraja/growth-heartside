@@ -168,6 +168,17 @@ class FloorAndDrive(unittest.TestCase):
         self.assertIn('real-dogs', ids)
         self.assertNotIn('voice-personality', ids)
 
+    def test_a_floor_entry_cannot_claim_code_that_no_test_shows(self):
+        data = json.loads((ROOT / 'factory/floor.json').read_text())
+        self.assertEqual(floor.unproved(data, ROOT), [])
+        def held(check, proof=None):
+            return floor.unproved({'entries': [{'id': 'x', 'check': check, 'proved_by': proof}]}, ROOT)
+        self.assertEqual(held('review: look at it'), [])
+        self.assertTrue(held('review: look at it; code: a check nobody wrote'))
+        self.assertTrue(held('code: x', ['tests/test_social.py::test_that_does_not_exist']))
+        self.assertTrue(held('code: x', ['factory/lock.py::check']))                       # code is not a test of itself
+        self.assertEqual(held('code: x', ['tests/test_social.py::test_drive_audit_catches_sprawl']), [])
+
     def test_drive_audit_catches_sprawl(self):
         drive_map = json.loads((ROOT / 'config/drive-map.json').read_text())
         F = drive_audit.FOLDER

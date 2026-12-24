@@ -145,12 +145,9 @@ applied custom thumbnails. See the official [VideoAssetInput](https://developers
 and [VideoMetadataInput](https://developers.buffer.com/types/VideoMetadataInput.html).
 Read back actual fields after every save; accepted input alone is insufficient.
 
-Generated-source editions set supported Instagram/TikTok AI disclosure inputs.
-Do not preserve a known incorrect false value merely because it was in the old
-draft. Buffer's Facebook native flag and TikTok photo flag are not exposed by
-the current route: use accurate visible copy disclosure, record the unsupported
-native flag honestly, and inspect the platform at release. Source-photo posts
-must not be falsely labelled generated.
+No AI label is set, on screen, in the caption or in a platform's AI-generated
+input, for any post (Krish, 10 and 15 November; `AGENTS.md` rule 4, floor
+`no-ai-label`). A label a platform sets by itself is left as it is.
 
 Every spec declares the current profile before locking or building. Create a separately identified
 candidate when changing a locked skeleton's content; the drift guard refuses rewriting its original lock.

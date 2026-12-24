@@ -4,7 +4,7 @@
 
 Krish pays monthly for credits that Higgsfield, Runway and 21st Dev wipe at each reset. Ruling (Krish, 2026-10-29): this engine may spend up to its share of each pool every cycle with no per-batch approval, and reports what it made. The engine's GitHub runner holds no generator keys, so the spending happens here. One scheduled Claude session runs this file, when its task is on, with the Control Center, Higgsfield, Runway and 21st Dev connectors attached (Krish, 2026-10-29: "Scheduled sessions").
 
-It is not one of the eight jobs in `automations.json`. Control Center's scheduled task runs it, not the Codex or Cowork automations.
+It is not one of the jobs in `automations.json`. Control Center's scheduled task runs it, not the Codex or Cowork automations.
 
 ## Read first
 

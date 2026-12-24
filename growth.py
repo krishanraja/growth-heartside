@@ -43,10 +43,11 @@ packs apart from makeyourmindup's (see `post` below).
         factory/sprints/ to the slot's creative id on that platform (the
         slot's first platform when none is named).
 
-    python3 growth.py paths SCHEDULE.csv
-        Each Schedule row's counted path to an order (tracked link, registered
+    python3 growth.py paths SCHEDULE.csv|BATCH.json
+        Each scheduled post's counted path to an order (tracked link, registered
         code, tracked profile link, or none) and the tracked profile URLs Krish
-        can set. Exits non-zero while any row has no counted path. Read only.
+        can set. Exits non-zero while any row has no counted path, or when
+        the file holds no posts. Read only.
     python3 growth.py codes [MANIFEST]
         Drafts the post-family discount code names for a sprint's buy and
         signature slots, as tracking words with no discount, and the
@@ -1817,6 +1818,8 @@ def self_test():
     from engine import floor as floor_mod
     t('factory/floor.json is well formed: exact words, a rule and a check for every rejection',
       floor_mod.errors(json.load(open(os.path.join(HERE, 'factory/floor.json'), encoding='utf-8'))) == [])
+    t('every floor entry that says code checks it names the test that shows it',
+      floor_mod.unproved(json.load(open(os.path.join(HERE, 'factory/floor.json'), encoding='utf-8')), HERE) == [])
     from engine import stills as _stills
     from factory import dog_roll as _dog_roll
     _floor, _pools = _stills.load_floor(HERE), _stills.load_pools(HERE)
