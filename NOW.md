@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, a dated good and bad example, its check, its last result and the next thing to raise. Every pull request checks that the files and checks it names exist. The judge is now measured on 28 recorded answers from Krish and agrees on 13 (46%); its report fails below 80%, where before it always passed. A rule on the floor that says code enforces it must name the test that proves it; four did not have that code. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24) (2026-12-24)
 - The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
 - A pull request that adds a font Krish banned now fails the check (`font-rule.json`, #185). Only the merge gate changed: the pause holds, and nothing here reaches the store or an audience. (2026-12-23)
 - The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. The joke lab now takes what a joke is aimed at from the reading's own target field, because the engine no longer returns it among the labels. Maintenance only while the site is paused: nothing here reaches the store or an audience. (2026-12-22)
@@ -57,6 +58,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-24 Current documents were read against the code and corrected, and README.md now lists every current one. Nothing reaches the store, an audience or a schedule. (2026-12-24)
 - 2026-12-22 Every pull request now installs the pinned humour engine and runs the two joke lab tests that need it. They had been skipped, so a pin that did not install or no longer fitted could have merged on green. The tests make no paid call.
 - 2026-12-22 The Wednesday Answers brief keeps the exact address of a site fix that names a file, such as /llms.txt or a page's Markdown copy; it used to drop the address. That fix was written on 15 December and missed its pull request by two minutes. Its address pattern could hang on a long bad address, so it was tightened before it went in, with a test. The Control Center protocol copy is 1.61.0, which changes no report field this engine sends, and the humour engine pin moved to that repository's main of 22 December. Nothing keeps these two copies in step by itself.
 - 2026-12-22 A merge now waits for every check on the commit, not only `check`. The closeout fold reads the hook's hash from the one file the publisher updates. The store sync still fails while the shop is locked, and its message now names the cause: rules changed, store locked, or store not answering. The Control Center protocol copy is 1.60.0 (was 1.38.0), the humour engine pin is its current main, and the note renderer's two known dependency faults are fixed. #175 stays open: its publisher holds it until Krish lifts the pause.
@@ -67,12 +69,12 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
+- Next (2026-12-24): Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Still to rewrite:** `PLAYBOOK.md` and `STRATEGY.md` carry a 29 Oct banner saying heartside's canon wins; their Biscuit-era passages are still there and are A1's housekeeping item (section 7). Until that pull request lands, follow heartside's canon and copy nothing from them.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-23): recalibration proposed. The storefront pause prevents organic revenue; this change reduces operational noise only and does not alter the target or deadline.
+- North Star check (2026-12-24): recalibration proposed. The storefront pause prevents organic revenue; this change makes the judge and the path to an order measurable and does not alter the target or deadline.
 
 ## Read next
 
