@@ -5,6 +5,9 @@ import panel  # noqa: E402
 from PIL import Image  # noqa: E402
 
 MANIFEST = os.path.join(os.path.dirname(__file__), '..', 'factory', 'sprints', '2026-11-S120.json')
+# Records nobody rewrites. A living file (factory/bank/anchors.json, docs/SCHEDULE.md, codex/INDEX.md) would turn this
+# test red the day a session improves it.
+KEPT = ('docs/briefs/', 'docs/history/', 'docs/inventory/', 'docs/audits/', 'factory/floor.json')
 
 
 class PanelTest(unittest.TestCase):
@@ -81,6 +84,7 @@ class PanelTest(unittest.TestCase):
             self.assertIn(c['krish'], ('yes', 'no'), c['id'])
             self.assertTrue(c['panel_reads'] and all(1 <= n <= 10 for n in c['panel_reads']), c['id'])
             for source in (c['panel_source'], c['krish_source']):
+                self.assertTrue(source['file'].startswith(KEPT), f"{c['id']}: quote a dated record ({', '.join(KEPT)}); {source['file']} is rewritten")
                 with open(os.path.join(root, source['file']), encoding='utf-8') as f:
                     self.assertIn(flat(source['says']), flat(f.read()).replace('\\"', '"'), c['id'])
         rate, n = panel.agreement(panel.frozen_rows())

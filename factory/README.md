@@ -190,5 +190,5 @@ runs it in four tiers:
 Every verdict and Krish's own yes or no go to `local/factory/panel.jsonl`; `panel.py agreement` shows how often the
 panel matched him and exits 1 below 80%, or when there is nothing to compare. Below 80%, the anchors are rebuilt before
 the next batch. `panel.py agreement --frozen` reads the recorded set, `bank/frozen-verdicts.json`, which travels with the
-repository: 12 of 23 on 24 December. When Krish answers on a post the judge scored, add it there with both quotations. Its first live run on 10 Nov failed
+repository: 13 of 28 on 24 December. When Krish answers on a post the judge scored, add it there with both quotations. Its first live run on 10 Nov failed
 three dance shots on `payoff`: a dance alone is not a joke, so the post gained an ending gag.
