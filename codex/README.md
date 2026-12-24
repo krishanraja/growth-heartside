@@ -54,6 +54,7 @@ middle or just under"). Never move a label shot by shot to clear a face; recrop 
 `fixed-label-position`.
 
 Every card's timeline records `label_box`: the [x0, y0, x1, y1] the labels were drawn in, in 1080x1920 pixels.
+Every other beat is a clip: a labelled reel with a still in it is held (floor `every-beat-moves`).
 The final shot is the real product render, moving, for 3 to 4 s. Export with the preset in
 `engine/creative_ui.py` (`FFMPEG_VIDEO`, `FFMPEG_AUDIO`: H.264 yuv420p BT.709, 30 fps, at most 12 Mbps, AAC 48 kHz
 stereo, true peak at or under -1 dBTP). `python3 codex/check_picture.py <reel> <timeline>` holds anything else.

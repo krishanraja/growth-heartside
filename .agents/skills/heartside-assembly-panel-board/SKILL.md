@@ -30,7 +30,8 @@ python docs/briefs/<round>/assembly/cut.py gate <id>      # re-run every gate on
 - Labels sit at a fixed place: text top y 360, centred x 140 to 820. The safe band is x 120 to 820, y 330 to 1180.
   If a label covers the dog's face, recrop the shot with `--frame` and leave the label where it is.
 - A take can be a path to a bank clip (`s1=<STUDIO>/kling3/b2-rv-06.mp4`), so bank footage cuts without renaming.
-- The end card is the store's own render or a painted product, pixels unaltered, held 3 to 4 seconds. Use
+- The end card is the store's own render or a painted product, pixels unaltered, held 3 to 4 seconds, on the branded
+  card Krish ruled on 18 Nov (floor `premium-end-card`; `docs/briefs/2026-11-18-influencer/endcard.py` draws it). Use
   `--ground plain` for a cream ground behind it. On 18 Nov both tiers flagged every film's end card (the painted
   blanket on plain cream) as bolted on. Give the product a reason to be there: the blanket shows the film's own dog,
   or the product sits in the dog's world in the last shot. Never add a line that only sells: "Gary also got the
@@ -112,8 +113,9 @@ count every paint in `<STUDIO>/log-painter.md`.
 7. The tier 2 judge varies by about 1 point. A 9 that rests on one beat, or that the judge's own `floor_risk` says Krish
    would reject, is an 8: hold it.
 8. Every cut gets `python factory/jokelab.py cut <run> <cand> --score N --words <file>`. When it exits 1, stop cutting.
-9. After Krish answers, record `python factory/panel.py record <id> krish krish-yes` (or `krish-no`). Check `python factory/panel.py agreement`. Below 80%, rebuild
-   the anchors in `factory/bank/anchors.json` before the next batch.
+9. After Krish answers, record `python factory/panel.py record <id> krish krish-yes` (or `krish-no`). Check `python factory/panel.py agreement`: it exits 1
+   below 80%. Then rebuild the anchors in `factory/bank/anchors.json` before the next batch. Add the post, its score and
+   his words to `factory/bank/frozen-verdicts.json`, the set `agreement --frozen` reads.
 
 ## 4. Tracked links
 

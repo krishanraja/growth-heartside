@@ -157,6 +157,7 @@ class LockTest(unittest.TestCase):
         lock.record(v, 'krish-decline', 'not funny'); lock.record(v, 'krish-decline', 'still not')
         self.assertEqual(json.load(open(f'{self.tmp.name}/locks/F06-frenchie.json'))['status'], 'paused')
         self.assertTrue(any(r['line'] == 'F06.kla1' for r in lock.ledger()['retired']))
+        self.assertTrue(any('F06.kla1: retired for lab after a decline' in p for p in self.problems(v)))
 
 
 if __name__ == '__main__':

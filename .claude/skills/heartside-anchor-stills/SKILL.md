@@ -5,7 +5,8 @@ description: How to make the one approved anchor still per set (image-to-image f
 
 # Anchor stills first, then image-to-video
 
-Floor rule: `higgsfield-generator-method`. Krish, 17 Nov: "surely you should just generate anchor stills that you are
+Floor rules: `higgsfield-generator-method`, and since 18 Nov `pin-both-ends`: make an end still from the start still
+and give the generator both, one test clip first. Krish, 17 Nov: "surely you should just generate anchor stills that you are
 happy with first using codex in 2 min" and "yeah I think you need to use the
 https://github.com/krishanraja/higgsfield-generator properly".
 

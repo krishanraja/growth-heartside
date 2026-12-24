@@ -1,0 +1,405 @@
+{
+ "about": "Finished posts that both the tier 2 judge and Krish have answered, taken from this repository's records. `python3 factory/panel.py agreement --frozen` reads it. panel_reads are the last reads of the version Krish saw; the lowest one counts, because a post needs 9 from every read. Each source quotes words that must still be in the file it names (tests/test_panel.py). Left out: posts judged before their labels were added (F41, F42), posts the judge never scored, and the cuts Krish never saw because they scored below 9. The scores were given under the anchors of their own day, so this measures the judge as it was. To measure today's judge, score these same posts again without showing it the answers, then change panel_reads and panel_source together. Add a case for every new answer from Krish on a post the judge scored.",
+ "cases": [
+  {
+   "id": "F34",
+   "what": "the face-blanket roast, a dog group chat",
+   "panel_reads": [
+    8,
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "factory/bank/anchors.json",
+    "says": "The panel gave its last two drafts 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-structure.md",
+    "says": "9, file it and lock the structure"
+   }
+  },
+  {
+   "id": "F34-golden",
+   "what": "the same chat, golden retriever",
+   "panel_reads": [
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "9, then 8 after the closer was tightened"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "i approve them all"
+   }
+  },
+  {
+   "id": "F34-dachshund",
+   "what": "the same chat, dachshund",
+   "panel_reads": [
+    8,
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "bro she can finally fold u 💀\" | 8, 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "i approve them all"
+   }
+  },
+  {
+   "id": "F34-doodle",
+   "what": "the same chat, doodle",
+   "panel_reads": [
+    8,
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "its called the couch 💀\" | 8, 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-F34-chat-variants-record.md",
+    "says": "i approve them all"
+   }
+  },
+  {
+   "id": "F38",
+   "what": "My dog's 4 AM routine",
+   "panel_reads": [
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "The judges held all three at 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "Approved of them all"
+   }
+  },
+  {
+   "id": "F39",
+   "what": "My dog's gym era",
+   "panel_reads": [
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "The judges held all three at 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "Approved of them all"
+   }
+  },
+  {
+   "id": "F40",
+   "what": "My dog's Monday morning",
+   "panel_reads": [
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "The judges held all three at 8"
+   },
+   "krish_source": {
+    "file": "docs/briefs/2026-11-10-dog-does-dog-things-scripts.md",
+    "says": "Approved of them all"
+   }
+  },
+  {
+   "id": "F30-pepper",
+   "what": "a photo post",
+   "panel_reads": [
+    8
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/SCHEDULE.md",
+    "says": "It was judged 8; Krish's `yes` on the row is the decision"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F31",
+   "what": "gingerbread corgi, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-3-record.md",
+    "says": "**F31 Gingerbread corgi** (\"The gingerbread house came without a roof, apparently.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F32",
+   "what": "flour ghost lab, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-4-record.md",
+    "says": "**F32 Flour ghost** (black lab, patchy flour, white nose; \"He has not been in the pantry.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F33",
+   "what": "snowman lab, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-5-record.md",
+    "says": "**F33 Snowman lab** (top hat on, carrot in mouth; \"He says the snowman fell over on its own.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F35",
+   "what": "package frenchie, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-6-7-record.md",
+    "says": "**F35 Package frenchie** (shipping label on its forehead; \"Your package arrived in perfect condition.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F36",
+   "what": "pillowcase collie, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-6-7-record.md",
+    "says": "**F36 Pillowcase collie** (\"He has never been on the bed.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "F37",
+   "what": "toilet-roll dachshund, a photo post",
+   "panel_reads": [
+    9,
+    9
+   ],
+   "krish": "yes",
+   "date": "2026-11-10",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-10-volume-build-batch-6-7-record.md",
+    "says": "**F37 Toilet-roll tube dachshund**, remade with the roll unspooled down the hall (\"He was not in the bathroom.\") | 9, 9"
+   },
+   "krish_source": {
+    "file": "docs/history/2026-11-12-closeout-notes-that-never-folded.md",
+    "says": "Krish approved every row in 02r (M2:M58 = yes)"
+   }
+  },
+  {
+   "id": "d1-absurd-01",
+   "what": "a dog's 4 a.m. influencer routine",
+   "panel_reads": [
+    9
+   ],
+   "krish": "no",
+   "date": "2026-11-17",
+   "panel_source": {
+    "file": "factory/floor.json",
+    "says": "scored 9 at the panel, and Krish declined it"
+   },
+   "krish_source": {
+    "file": "factory/floor.json",
+    "says": "No, it's not funny - the post that is already live on this topic is 10x better"
+   }
+  },
+  {
+   "id": "cp-besttrained",
+   "what": "Best-trained dog",
+   "panel_reads": [
+    8
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-workday",
+   "what": "Gary's workday",
+   "panel_reads": [
+    7
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-walk",
+   "what": "The walk he begged for",
+   "panel_reads": [
+    7
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-leaveit",
+   "what": "Leave it",
+   "panel_reads": [
+    7
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-technically",
+   "what": "Technically on the floor",
+   "panel_reads": [
+    7
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-copycat",
+   "what": "Doug copies Gary",
+   "panel_reads": [
+    6
+   ],
+   "krish": "no",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Workday, copycat, walk, leave it, technically on the floor, best-trained</td><td class=\"n\">6 to 8</td><td><span class=\"pill dead\">no</span>"
+   }
+  },
+  {
+   "id": "cp-alarm",
+   "what": "Your alarm",
+   "panel_reads": [
+    7
+   ],
+   "krish": "yes",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Your alarm (cp-alarm)</td><td class=\"n\">7</td><td><span class=\"pill live\">yes</span>"
+   }
+  },
+  {
+   "id": "st-v2-c07",
+   "what": "Customs",
+   "panel_reads": [
+    7
+   ],
+   "krish": "yes",
+   "date": "2026-11-18",
+   "panel_source": {
+    "file": "docs/briefs/2026-11-18-compile/HANDOFF.md",
+    "says": "cp-besttrained 8; cp-workday, cp-walk, cp-leaveit, cp-technically, cp-alarm, st-v2-c07 7; cp-copycat 6"
+   },
+   "krish_source": {
+    "file": "docs/inventory/2026-11-18-inventory.html",
+    "says": "<tr><td>Customs (st-v2-c07)</td><td class=\"n\">7</td><td><span class=\"pill live\">yes</span>"
+   }
+  }
+ ]
+}

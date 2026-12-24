@@ -123,6 +123,7 @@ class LayoutTests(unittest.TestCase):
         self.assertTrue(all(ui_layout.CHAT_TOP <= y and y + block.height <= ui.CRITICAL[3] for block, y in visible))
         built = ui_layout.chat_blocks(blocks)
         self.assertIs(built[-1][0], blocks[-1])
+        self.assertEqual(len(built), 4)                                       # every message that fits stays, past the old cap of three
         self.assertEqual(built[-1][1] + blocks[-1].height, ui.CRITICAL[3])   # the newest message ends above the bottom UI
         with self.assertRaises(ValueError):
             ui_layout.recent_blocks([Image.new('RGBA', (756, 700))])
@@ -256,6 +257,28 @@ class CodexPictureCheckTests(unittest.TestCase):
             self.assertIn('labels move', run(moving)[1])
             dead = copy.deepcopy(good); dead['shots'][1]['seconds'] = 0.5; dead['shots'][2]['seconds'] = 5.0
             self.assertIn('held 3 to 4 seconds', run(dead)[1])
+
+    def test_a_still_is_not_a_beat(self):
+        # F48, which Krish answered "Should be a video, right?" (10 Nov): four of its six beats were stills.
+        import shutil, subprocess
+        if not shutil.which('ffmpeg'):
+            self.skipTest('needs ffmpeg')
+        root = Path(__file__).resolve().parents[1]
+        f48 = json.loads((root / 'codex/inputs/dog-things-wave-3/F48.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as tmp:
+            reel = Path(tmp) / 'reel.mp4'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=s=108x192:d=1:r=30', str(reel)], check=True)
+            def stills(timeline):
+                path = Path(tmp) / 'timeline.json'; path.write_text(json.dumps(timeline))
+                out = subprocess.run([sys.executable, str(root / 'codex/check_picture.py'), str(reel), str(path)], capture_output=True, text=True).stdout
+                return [line.split(' is a still')[0] for line in out.splitlines() if 'is a still' in line]
+            self.assertEqual(stills(f48), ['shot 1', 'shot 2', 'shot 4', 'shot 5'])
+            moving = copy.deepcopy(f48)
+            for shot in moving['shots']:
+                shot.update(kind='clip', src='clips/take.mp4')
+            moving['shots'].append({'kind': 'still', 'src': 'render.jpg', 'seconds': 3.5, 'product': True})
+            self.assertEqual(stills(moving), [])                                    # only the product holds still
+            self.assertEqual(stills({'shots': f48['shots'][:1]}), [])               # one line over one photo is a photo post
 
 
 class ReviewFindingTests(unittest.TestCase):

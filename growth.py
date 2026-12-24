@@ -1817,6 +1817,8 @@ def self_test():
     from engine import floor as floor_mod
     t('factory/floor.json is well formed: exact words, a rule and a check for every rejection',
       floor_mod.errors(json.load(open(os.path.join(HERE, 'factory/floor.json'), encoding='utf-8'))) == [])
+    t('every floor entry that says code checks it names the test that shows it',
+      floor_mod.unproved(json.load(open(os.path.join(HERE, 'factory/floor.json'), encoding='utf-8')), HERE) == [])
     from engine import stills as _stills
     from factory import dog_roll as _dog_roll
     _floor, _pools = _stills.load_floor(HERE), _stills.load_pools(HERE)
