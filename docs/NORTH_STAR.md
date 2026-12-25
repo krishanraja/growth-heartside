@@ -10,6 +10,10 @@ Set by Krish on 18 October 2026. It is not reached yet. It is what every session
 
 This repository serves [Heartside's North Star](https://github.com/krishanraja/heartside/blob/main/docs/NORTH_STAR.md). The lines above are this repository's part of it.
 
+Serves: the goal "A dynasty that lasts" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "What the company is worth, sold or held".
+
+Job: find buyers for Heartside through posts, with no paid ads.
+
 ## The number
 
 **Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them**: $50,000 by 28 December 2026, on a front-loaded weekly ladder. Checkpoints: 16 Nov 2026: $4,862; 14 Dec 2026: $25,436; 28 Dec 2026: $50,000.
