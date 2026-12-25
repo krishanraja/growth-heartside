@@ -239,6 +239,21 @@ class CardLookTests(unittest.TestCase):
         self.assertAlmostEqual((right - left) / (bottom - top), whole.width / whole.height, places=2)
         self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
                          whole.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
+        # A studio picture on one flat backdrop is still whole and untouched, and its backdrop runs to the card's edges.
+        studio = Image.new('RGB', (800, 1000), (243, 238, 232))
+        studio.paste(whole.crop((0, 0, 400, 500)), (200, 250))
+        studio.save(assets.local_path(self.root, self.source['mug_black']['path']))
+        marks = []
+        image = media.card(self.root, self.source, scene, (1080, 1350), record=marks)
+        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
+        self.assertEqual(bottom, 1350)
+        self.assertAlmostEqual((right - left) / (bottom - top), .8, places=2)
+        self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
+                         studio.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
+        for point in ((4, top + 4), (1075, 1345), (left - 3, 900)):
+            self.assertEqual(image.getpixel(point), (243, 238, 232), point)
+        self.assertEqual(image.getpixel((4, top - 4)), (251, 246, 241))   # cream above the picture's own top edge
+        self.assertIsNone(media.backdrop(whole))
         # Two renders in one scene stay side by side, each whole, inside the margins.
         marks = []
         media.card(self.root, self.source, {**scene, 'asset': ['mug_black', 'mug_pink']}, (1080, 1350), record=marks)

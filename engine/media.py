@@ -201,6 +201,19 @@ def scene_picture(path, roles):
     return photo
 
 
+def backdrop(picture):
+    """The picture's own backdrop colour when its whole border is one flat tone (a studio shot of a mug), else None."""
+    from PIL import Image, ImageStat
+    w, h = picture.size
+    edge = Image.new('RGB', (2 * (w + h), 8))
+    edge.paste(picture.crop((0, 0, w, 8)), (0, 0))
+    edge.paste(picture.crop((0, h - 8, w, h)), (w, 0))
+    edge.paste(picture.crop((0, 0, 8, h)).transpose(Image.Transpose.ROTATE_90), (2 * w, 0))
+    edge.paste(picture.crop((w - 8, 0, w, h)).transpose(Image.Transpose.ROTATE_90), (2 * w + h, 0))
+    stat = ImageStat.Stat(edge)
+    return tuple(stat.median) if max(stat.stddev) < 6 else None
+
+
 def card(root, source_assets, scene, size, layout='recognition', record=None, hook=False):
     from PIL import Image, ImageDraw, ImageOps
     width, height = size
@@ -280,9 +293,15 @@ def card(root, source_assets, scene, size, layout='recognition', record=None, ho
             photo = photo.resize((width, full), Image.Resampling.LANCZOS).crop((0, 0, width, min(full, height - top)))
             at = (0, top)
         else:
-            # Shown whole inside the margins: two renders side by side, or a gift the bottom edge would cut.
-            photo = ImageOps.contain(photo, (width - 2 * margin, height - margin - top), Image.Resampling.LANCZOS)
-            at = ((width - photo.width) // 2, top + (height - margin - top - photo.height) // 2)
+            # Shown whole: two renders side by side, or a gift the bottom edge would cut. A studio picture on one
+            # flat backdrop gets that colour to the card's edges, so it reads as the same full-width picture and
+            # not as a panel (as the films' end shots lay a plain render out); anything else sits inside the margins.
+            tone = backdrop(photo) if len(roles) == 1 else None
+            area = (0, top, width, height) if tone else (margin, top, width - margin, height - margin)
+            if tone:
+                draw.rectangle(area, fill=tone)
+            photo = ImageOps.contain(photo, (area[2] - area[0], area[3] - area[1]), Image.Resampling.LANCZOS)
+            at = ((area[0] + area[2] - photo.width) // 2, (area[1] + area[3] - photo.height) // 2)
         out.paste(photo, at)
         marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
     if record is not None:
