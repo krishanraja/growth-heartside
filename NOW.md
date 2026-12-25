@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The number missed its date of 28 December 2026 and keeps its size. Its date is now 29 March 2027, by Krish's ruling of 25 December 2026, with new weekly steps from 28 December. The missed date and the last reading stay in `docs/NORTH_STAR.md`. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
 - A new plan this engine puts on Krish's list is now titled "A new route to the number". It says how far the reading is from this week's target, then the first step. The plan and the report's lines no longer use a word that grades the number. No target, date, reading or level changed, the pause holds, and nothing here reaches the store or an audience. (2026-12-25)
@@ -77,7 +78,7 @@ Waiting or not measured:
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Still to rewrite:** `PLAYBOOK.md` and `STRATEGY.md` carry a 29 Oct banner saying heartside's canon wins; their Biscuit-era passages are still there and are A1's housekeeping item (section 7). Until that pull request lands, follow heartside's canon and copy nothing from them.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue. This was already open on 24 December and does not alter the target or deadline.
+- North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue, so no weekly step can be met until Krish reopens the store. The size and the new date are his ruling of 25 December and stand.
 
 ## Read next
 

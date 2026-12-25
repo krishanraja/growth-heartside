@@ -1,3 +1,0 @@
-Status: The number missed its date of 28 December 2026 and keeps its size. Its date is now 29 March 2027, by Krish's ruling of 25 December 2026, with new weekly steps from 28 December. The missed date and the last reading stay in `docs/NORTH_STAR.md`.
-Next: Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
-North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue, so no weekly step can be met until Krish reopens the store. The size and the new date are his ruling of 25 December and stand.
