@@ -1,0 +1,3 @@
+Status: The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed.
+Next: Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
+North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue. This was already open on 24 December and does not alter the target or deadline.
