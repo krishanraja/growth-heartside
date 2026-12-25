@@ -1,3 +1,0 @@
-Status: The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged.
-Next: Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
-North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue, so no weekly step can be met until Krish reopens the store. The size and the new date are his ruling of 25 December and stand.
