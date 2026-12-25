@@ -119,5 +119,160 @@ class MediaTests(unittest.TestCase):
                 assets.local_path(Path(temporary), '../outside.png')
 
 
+HOME = Path(growth.HERE)
+
+
+@unittest.skipUnless(importlib.util.find_spec('PIL'), 'Pillow is required to draw a card')
+class CardLookTests(unittest.TestCase):
+    """The card look Krish approved from pictures on 25 Dec 2026, drawn in the real Brygada 1918 file."""
+
+    def setUp(self):
+        from PIL import Image
+        import random
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        root = self.root = Path(self.folder.name)
+        (root / 'local').mkdir()
+        rng = random.Random(7)
+        self.source = {}
+        for role in assets.PRODUCT_IMAGES:   # a 4:5 picture, the shape of the store's own gallery pictures
+            picture = Image.new('RGB', (40, 50))
+            picture.putdata([(rng.randrange(256), rng.randrange(256), rng.randrange(256)) for _ in range(2000)])
+            path = root / 'local' / (role + '.png')
+            picture.resize((800, 1000), Image.Resampling.BICUBIC).save(path)
+            self.source[role] = {'path': str(path.relative_to(root))}
+        for role, (source, _) in assets.REPO_SOURCES.items():
+            path = root / 'local' / (role + Path(source).suffix)
+            shutil.copyfile(HOME / source, path)
+            self.source[role] = {'path': str(path.relative_to(root))}
+
+    def scenes(self):
+        for path in sorted((HOME / 'campaigns').glob('*.json')):
+            spec = json.loads(path.read_text())
+            for scene in spec['scenes']:
+                yield path.stem, scene
+            for hook in (spec.get('native_hooks') or {}).values():
+                yield path.stem, {**spec['scenes'][0], 'headline': hook}
+
+    def layout(self, marks, size, zoom=1):
+        from engine import creative_ui
+        return {'profile': creative_ui.REVISION, 'canvas': list(size), 'duration': 0,
+                'elements': [{'role': 'background', 'box': [0, 0, *size]}]
+                + [{'role': role, 'box': [round(v, 1) for v in media.pushed(box, size, zoom)], **({'text': text} if text else {})}
+                   for role, box, text in marks]}
+
+    def test_the_brand_files_are_in_this_repository_with_their_licence(self):
+        from PIL import ImageFont
+        font = ImageFont.truetype(str(HOME / 'engine/fonts/Brygada1918-wght.ttf'), 40)
+        self.assertEqual(font.getname()[0], 'Brygada 1918')
+        self.assertEqual([(a['minimum'], a['maximum']) for a in font.get_variation_axes()], [(400, 700)])
+        self.assertIn('SIL Open Font License, Version 1.1', (HOME / 'engine/fonts/OFL-Brygada1918.txt').read_text())
+        with patch.object(assets, 'PRODUCT_IMAGES', {}):
+            manifest = assets.prepare(self.root, 'a' * 40)
+        self.assertEqual(set(manifest['assets']), {'logo', 'display_font', 'body_font'})
+        for role, (source, rights) in assets.REPO_SOURCES.items():
+            record = manifest['assets'][role]
+            self.assertEqual(record['sha256'], assets.sha256(HOME / source))
+            self.assertEqual((record['source'], record['rights']), (source, rights))
+            self.assertEqual(assets.sha256(assets.local_path(self.root, record['path'])), record['sha256'])
+        self.assertIn('SIL OFL 1.1', manifest['assets']['display_font']['rights'])
+
+    def test_every_campaign_scene_fits_every_size_without_cutting_a_word(self):
+        from engine import creative_ui
+        seen = 0
+        for name, scene in self.scenes():
+            for size in ((1080, 1350), (1000, 1500), (1080, 1920)):
+                with self.subTest(campaign=name, headline=scene['headline'], size=size):
+                    marks = []
+                    image = media.card(self.root, self.source, scene, size, record=marks)   # raises when copy does not fit
+                    self.assertEqual(image.size, size)
+                    drawn = {role: text for role, _, text in marks if text}
+                    self.assertEqual(drawn, {'title': scene['headline'], 'text': scene['text']})
+                    if size == (1080, 1920):   # every box inside its region, at the reel's full push-in too
+                        for zoom in (1, media.PUSH):
+                            self.assertEqual(creative_ui.layout_errors(self.layout(marks, size, zoom))[0], [])
+                    else:
+                        inset = creative_ui.FEED_INSET
+                        for role, box, _ in marks:
+                            if role != 'product':
+                                self.assertTrue(creative_ui.inside(box, (inset, inset, size[0] - inset, size[1] - inset)), (role, box))
+                        if size in creative_ui.FEED:
+                            self.assertEqual(creative_ui.layout_errors(self.layout(marks, size))[0], [])
+                    seen += 1
+        self.assertGreaterEqual(seen, 60)
+
+    def test_the_approved_feed_card_keeps_its_measures(self):
+        from PIL import Image
+        scene = {'headline': 'Your dog loves you too.', 'text': 'Terrible at shopping, though.', 'asset': 'portrait_white'}
+        marks = []
+        image = media.card(self.root, self.source, scene, (1080, 1350), record=marks)
+        boxes = {role: box for role, box, _ in marks}
+        self.assertEqual(boxes['logo'], (878, 70, 1010, 202))
+        # The headline is two lines from the margin that stop short of the mark; the line under it is one line.
+        self.assertEqual(round(boxes['title'][0]), 70)
+        self.assertLessEqual(boxes['title'][2], 860)
+        self.assertGreater(boxes['title'][3] - boxes['title'][1], 230)
+        self.assertLess(boxes['text'][3] - boxes['text'][1], 75)
+        self.assertGreaterEqual(boxes['text'][1], boxes['title'][3])
+        # Ink, burgundy and cream are the brand's own values.
+        colors = {color for _, color in image.crop((0, 0, 870, 430)).getcolors(870 * 430)}
+        self.assertTrue({(18, 16, 16), (158, 26, 69), (251, 246, 241)} <= colors)
+        # The mark is the official icon, scaled only.
+        master = Image.open(HOME / 'docs/brand/official/heartside-icon-master.png').convert('RGB')
+        self.assertEqual(image.crop(boxes['logo']).tobytes(), master.resize((132, 132), Image.Resampling.LANCZOS).tobytes())
+        # The picture fills the width from its own top edge, scaled evenly, and only its bottom runs off.
+        left, top, right, bottom = boxes['product']
+        self.assertEqual((left, right, bottom), (0, 1080, 1350))
+        self.assertGreater(top, boxes['text'][3])
+        whole = Image.open(assets.local_path(self.root, self.source['portrait_white']['path'])).convert('RGB')
+        whole = whole.resize((1080, 1350), Image.Resampling.LANCZOS)
+        self.assertEqual(image.crop(boxes['product']).tobytes(), whole.crop((0, 0, 1080, 1350 - top)).tobytes())
+
+    def test_a_gift_the_bottom_edge_would_cut_is_shown_whole(self):
+        from PIL import Image
+        scene = {'headline': 'Your dog on the morning mug.', 'text': "Painted from your dog's photo.", 'asset': 'mug_black'}
+        marks = []
+        image = media.card(self.root, self.source, scene, (1080, 1350), record=marks)
+        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
+        self.assertTrue(70 <= left and right <= 1010 and bottom <= 1280)
+        whole = Image.open(assets.local_path(self.root, self.source['mug_black']['path'])).convert('RGB')
+        self.assertAlmostEqual((right - left) / (bottom - top), whole.width / whole.height, places=2)
+        self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
+                         whole.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
+        # Two renders in one scene stay side by side, each whole, inside the margins.
+        marks = []
+        media.card(self.root, self.source, {**scene, 'asset': ['mug_black', 'mug_pink']}, (1080, 1350), record=marks)
+        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
+        self.assertTrue(70 <= left and right <= 1010 and bottom <= 1280)
+        self.assertAlmostEqual((right - left) / (bottom - top), 2, places=1)
+
+    def test_copy_that_cannot_fit_stops_the_card_instead_of_losing_words(self):
+        scene = {'headline': 'Your dog loves you too. ' * 6, 'text': 'Terrible at shopping, though.', 'asset': 'blanket'}
+        for size in ((1080, 1350), (1080, 1920)):
+            with self.assertRaisesRegex(ValueError, 'does not fit'):
+                media.card(self.root, self.source, scene, size)
+        with self.assertRaisesRegex(ValueError, 'does not fit'):
+            media.card(self.root, self.source, {**scene, 'headline': 'Your dog loves you too.', 'text': scene['headline'] * 2}, (1080, 1350))
+
+    def test_tracked_type_measures_what_it_draws(self):
+        from PIL import Image, ImageDraw
+        font = media.face(HOME / 'engine/fonts/Brygada1918-wght.ttf', 134)
+        image = Image.new('L', (1080, 300), 0)
+        box = media.tracked(ImageDraw.Draw(image), (60, 200), 'loves you too.', font, 255, media.HEAD_TRACK, media.WORD_SPACE)
+        ink = image.getbbox()
+        # The box it returns holds every drawn pixel, and is no more than a side bearing wider.
+        self.assertTrue(box[0] <= ink[0] and box[1] <= ink[1] and box[2] >= ink[2] and box[3] >= ink[3], (ink, box))
+        for drawn, measured in zip(ink, box):
+            self.assertLessEqual(abs(drawn - measured), 5)
+        # As wide as the browser drew the approved picture: ink from x 63 to 865 with the pen at 60.
+        self.assertLessEqual(abs(ink[0] - 63), 2)
+        self.assertLessEqual(abs(ink[2] - 865), 3)
+        self.assertGreaterEqual(media.ink_width('loves you too.', font, media.HEAD_TRACK, media.WORD_SPACE), ink[2] - 60 - 1)
+        # Tighter letters measure narrower; a font with no weight axis still draws.
+        self.assertLess(media.measure('loves you', font, -.05), media.measure('loves you', font))
+        plain = media.face(font_path(), 40)
+        self.assertGreater(media.measure('loves you', plain), 0)
+
+
 if __name__ == '__main__':
     unittest.main()

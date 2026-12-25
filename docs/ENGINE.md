@@ -59,8 +59,15 @@ See [the AI provider contract](PROVIDERS.md). The default films combine local Ko
 score and captions. All narration remains a draft requiring human listening
 review; it uses no metered provider API. See [voice provenance](VOICE-LICENSES.md). Nothing is approved or published by rendering.
 
-The logo and typefaces come from the full synced Heartside commit
-(`--heartside-dir /path/to/heartside` reads via `git show SHA:path` without
+The mark and the typeface are this repository's own files (`engine/assets.py`, `REPO_SOURCES`): the official icon
+(`docs/brand/official/heartside-icon-master.png`) and Brygada 1918 (`engine/fonts/`, SIL OFL 1.1, its licence beside
+it), copied into the render's asset folder with their checksums. They are the card look Krish approved from rendered
+pictures on 25 December 2026 ("The rest you can upgrade"): the headline in ink at weight 700, the line under it in
+burgundy, the dog mark, and the real gift. On a feed card or a pin the gift's picture fills the width under the words
+and may run off the bottom edge; a mug, which that would cut, is shown whole (`engine/media.py`, `FEED_KEEP`). On a
+vertical card everything stays inside the critical box and the gift is shown whole. Copy that does not fit stops the
+render; words are never cut. A brand file that must come from heartside still can (`SOURCES`, read at the synced
+commit; `--heartside-dir /path/to/heartside` reads via `git show SHA:path` without
 executing its code). Product images are the live store's own gallery renders,
 named role by role in `engine/assets.py` (`PRODUCT_IMAGES`), each recorded with
 its source URL and checksum; a blank template or checkout tile is refused. A
