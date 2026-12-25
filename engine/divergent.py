@@ -5,13 +5,19 @@ own bearer (control-center PR 963). The engine uses it in three places, and only
 say `features.divergent: true`. Until then nothing here makes a call, raises or changes a result: it says
 "divergent-thinker is not served" once, quietly, and the engine runs exactly as before.
 
-1. **Recovery plays at U4 and U5** (`recovery`). The protocol asks an engine with nothing proposed for "at U4 one bold
-   swing, at U5 three unconventional recovery plays, each different in kind" (ENGINE-PROTOCOL.md, "The directive's
-   order", step 5). When the live report would carry no proposal, the engine is not held and its own number is at U4
-   or U5, it asks `diverge` once a day for three strategy sparks, built from live store truth and the North Star line,
-   never a customer's details. Every spark passes this engine's own copy and claims checks (`growth.problems`) and
-   the walls below before it is proposed. One ask per engine at a time still holds on his list, so the best spark
-   that passes becomes one plan behind `strategy`; the others stay in the report's activity, by title.
+1. **New routes to the number at U4 and U5** (`recovery`). The protocol asks an engine with nothing proposed for "at
+   U4 one bold swing, at U5 three unconventional recovery plays, each different in kind" (ENGINE-PROTOCOL.md, "The
+   directive's order", step 5). When the live report would carry no proposal, the engine is not held and its own
+   number is at U4 or U5, it asks `diverge` once a day for three strategy sparks, built from live store truth and the
+   North Star line, never a customer's details. Every spark passes this engine's own copy and claims checks
+   (`growth.problems`) and the walls below before it is proposed. One ask per engine at a time still holds on his
+   list, so the best spark that passes becomes one plan behind `strategy`; the others stay in the report's activity,
+   by title.
+
+   What Krish reads calls that plan "a new route to the number" (`ROUTE`) and says how far the reading is from this
+   week's target (`standing`), then the first step. The words that grade the number or the work ("recovery" among
+   them) are in nothing written for him since 25 December 2026. The protocol's own text, the function names here and
+   the plan heading `plan_cliches` reads still say "recovery": code and sessions read those, and he does not.
 2. **The joke lab's screen** (`factory/jokelab.py screen`): `score` with the live posts and floor lines as the
    obvious, zero model calls, so a candidate too close to them (`rejected_gravity`) or repeating what shipped
    (`rejected_archive`) is rejected before any judge reads it.
@@ -44,6 +50,12 @@ REJECTS = {'rejected_gravity': 'too close to what live posts and Krish\'s floor 
 GENERIC_CLICHES = ('Post more often', 'Run paid ads', 'Gift products to influencers', 'Offer a discount code')
 CLOSE_EVENT = 'plan_decided'
 PROPOSAL_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$')
+# What a new plan is called on Krish's list and in the report's lines. Never a word that grades him, the number or
+# the work: tests/test_divergent.py (PlainWords) holds every line written for him to that.
+ROUTE = 'A new route to the number'
+# A report's line that says a plan is waiting on him starts with this and carries the plan's id. `open_spark` finds
+# the plan by those two alone, so the words between them can change without losing a plan a past report proposed.
+PROPOSED = 'Proposed divergent-thinker'
 
 # Walls a spark is read against before it reaches Krish, on top of the copy and claims checks. The first two are the
 # two plays of the 18 Nov live run that read well and could not go out: one used strangers' photos without consent,
@@ -225,7 +237,7 @@ def record_live(root, events, results, env=None, today=None):
 
 
 # ---------------------------------------------------------------------------
-# Recovery plays at U4 and U5 (the cc report path).
+# New routes to the number at U4 and U5 (the cc report path).
 # ---------------------------------------------------------------------------
 def own_urgency(body, root):
     """This engine's own urgency, 1 to 5: the directive's north_star.own first, then NOW.md's state line. None if unread."""
@@ -244,6 +256,43 @@ def own_urgency(body, root):
     except ValueError:
         return None
     return value if value in (1, 2, 3, 4, 5) else None
+
+
+def standing(body, root, urgency):
+    """Where this engine's own number stands, as the plain words a plan gives Krish before its first step.
+
+    The reading and the day Control Center read it, this week's target, and the distance between the two. Both
+    figures are the ones in the directive's `north_star.own`, never from anywhere else, and the target is only the one
+    sent. This engine's number is one that should rise (docs/NORTH_STAR.md), so the distance is the target less the
+    reading and is said only when the reading is below it. No reading is "not measured yet". When either figure did
+    not come as a number, the words say so and give the level instead of a distance: nothing is guessed, and nothing
+    is graded.
+    """
+    from . import engine_state
+    star = (body or {}).get('north_star')
+    own = star.get('own') if isinstance(star, dict) else None
+    own = own if isinstance(own, dict) else {}
+    unit = own.get('unit')
+    if not isinstance(unit, str) or not unit:
+        block = engine_state.north_star(root)
+        unit = block['unit'] if block else ''
+    week, current = own.get('week_target'), own.get('current')
+    target = engine_state.amount(week, unit)
+    reading = engine_state.amount(current, unit)
+    if target and current is None:
+        return f'not measured yet, against {target} this week.'
+    if not target or not reading:
+        return ('this run does not hold both the reading and this week\'s target as figures, so it gives no distance. '
+                f'The level is U{urgency}.')
+    try:
+        day = dt.date.fromisoformat(own.get('read_on'))
+        when = f'when Control Center read it on {day.day} {day:%B %Y}'
+    except (TypeError, ValueError):
+        when = 'at Control Center\'s last reading'
+    text = f'{reading} {when}, against {target} this week.'
+    if current < week:
+        text += f' {engine_state.amount(week - current, unit)} to go.'
+    return text
 
 
 def plan_cliches(root):
@@ -280,10 +329,10 @@ def problem_text(state, north_star, organic):
     return (f'Heartside (heartside.io) sells gifts from your dog to US buyers, made to order: {sells}. Each gift is '
             'artwork only, painted from a photo of the buyer\'s dog, with a short note from the dog in the box. '
             f'{north_star or "The North Star is organic net sales."} Organic net sales over the trailing 28 days: '
-            f'{reading}. Find recovery plays that could make organic posts sell gifts before Christmas with $0 of paid '
-            'ads. The walls: no customer data, nothing posted, sent or spent without Krish\'s yes, no invented reviews, '
-            'ratings or scarcity, the product on screen is always the real design, and no other person\'s photos '
-            'without their permission.')
+            f'{reading}. Find new routes to that number that could make organic posts sell gifts before Christmas with '
+            '$0 of paid ads. The walls: no customer data, nothing posted, sent or spent without Krish\'s yes, no '
+            'invented reviews, ratings or scarcity, the product on screen is always the real design, and no other '
+            'person\'s photos without their permission.')
 
 
 def spark_text(spark):
@@ -312,16 +361,21 @@ def _fit(text, limit):
     return cut[:cut.rfind(' ')].rstrip(' ,;:') if ' ' in cut else cut
 
 
-def proposal_for(spark, run_id, urgency, now):
-    """One spark as a plan behind strategy, shaped as recommendations.json's plans are (stage plan, exact_payload)."""
+def proposal_for(spark, run_id, where, now):
+    """One spark as a plan behind strategy, shaped as recommendations.json's plans are (stage plan, exact_payload).
+
+    `where` is `standing`'s words. The plan says how far the number is from this week's target, then the first step;
+    its title and its words name the plan a new route to the number (`ROUTE`) and never grade the number or the work.
+    """
     safe_run = re.sub(r'[^A-Za-z0-9._-]', '-', str(run_id))[:60] or 'run'
     pid = f'heartside:divergent:{safe_run}:{spark.get("rank") or 1}'
     if not PROPOSAL_ID.match(pid):
         raise ValueError('divergent proposal id')
-    title = _fit(f'Recovery play: {spark.get("title")}', 160)
+    title = _fit(f'{ROUTE}: {spark.get("title")}', 160)
     plan = '\n'.join(line for line in [
-        f'Recovery play at U{urgency}: {_fit(spark.get("title"), 300)}',
+        f'{ROUTE}: {_fit(spark.get("title"), 300)}',
         '',
+        f'Where the number stands: {_fit(where, 400)}',
         f'How it works: {_fit(spark.get("mechanism"), 1500)}',
         f'Why it is not the obvious move: {_fit(spark.get("whyNonObvious"), 1500)}',
         f'First step: {_fit(spark.get("firstStep"), 1000)}',
@@ -369,17 +423,19 @@ def open_spark(reports, decisions, now):
         for entry in report.get('activity') or []:
             text = entry.get('line') if isinstance(entry, dict) else entry
             found = re.search(r'heartside:divergent:[A-Za-z0-9:._-]+', text) if isinstance(text, str) else None
-            if found and text.startswith('Proposed divergent-thinker') and found.group(0).rstrip('.') not in declined:
+            if found and text.startswith(PROPOSED) and found.group(0).rstrip('.') not in declined:
                 return found.group(0).rstrip('.')
     return None
 
 
 def recovery(*, root, growth, client, body, features, state, organic, north_star, held, mode, now,
              price_points=(), recent_reports=None):
-    """Recovery plays when nothing else is proposed. Returns {'proposals': [...], 'activity': [...]}, both possibly empty.
+    """New routes to the number when nothing else is proposed. Returns {'proposals': [...], 'activity': [...]}, both
+    possibly empty.
 
     `recent_reports` is a callable returning this engine's recent live reports (or raising ProtocolError). The caller
-    has already found the report would carry no proposal.
+    has already found the report would carry no proposal. Every line here is read by Krish in the engine's report, so
+    each says what happened in plain words and none grades the number or the work.
     """
     out = {'proposals': [], 'activity': []}
     urgency = own_urgency(body, root)
@@ -390,17 +446,18 @@ def recovery(*, root, growth, client, body, features, state, organic, north_star
         return out
     day = now.astimezone(dt.timezone.utc).date().isoformat()
     if _marker(root).get('last_diverge_day') == day:
-        out['activity'].append('divergent-thinker was already asked for recovery plays today; it is asked once a day.')
+        out['activity'].append('divergent-thinker was already asked for new routes to the number today; it is asked once a day.')
         return out
     try:
         waiting = open_spark(recent_reports() if recent_reports else None, (body or {}).get('decisions_since'), now)
     except ProtocolError as error:
         out['activity'].append(f'divergent-thinker not consulted: this engine\'s recent reports were unread ({error.code}), '
-                               'so a recovery play already waiting on Krish could not be ruled out.')
+                               'so a new route already waiting on Krish could not be ruled out.')
         return out
     if waiting:
-        out['activity'].append(f'divergent-thinker not consulted: its recovery play {waiting} still waits on Krish.')
+        out['activity'].append(f'divergent-thinker not consulted: its new route {waiting} still waits on Krish.')
         return out
+    where = standing(body, root, urgency)  # read before the paid call, so nothing here can fail after it
     request = {'op': 'diverge', 'problem': problem_text(state, north_star, organic), 'count': 3, 'target': 'strategy',
                'temperament': 'balanced', 'cliches': plan_cliches(root), 'bannedWords': banned_words(growth),
                'namespace': NAMESPACE,
@@ -409,12 +466,13 @@ def recovery(*, root, growth, client, body, features, state, organic, north_star
     try:
         answer = call(client, request, timeout=DIVERGE_TIMEOUT)
     except ProtocolError as error:
-        out['activity'].append(f'divergent-thinker gave no recovery plays this run ({error.code}).')
+        out['activity'].append(f'divergent-thinker gave no new routes to the number this run ({error.code}).')
         return out
     sparks = [s for s in answer.get('sparks') or [] if isinstance(s, dict)]
     run_id = str(answer.get('runId') or 'unknown')
-    out['activity'].append(f'At U{urgency} with nothing proposed, asked divergent-thinker for three recovery plays, each '
-                           f'different in kind (run {run_id}; its model calls are on Control Center\'s daily cap of one).')
+    out['activity'].append(f'At U{urgency} with nothing proposed, asked divergent-thinker for three new routes to the '
+                           f'number, each different in kind (run {run_id}; its model calls are on Control Center\'s '
+                           'daily cap of one).')
     sparks.sort(key=lambda s: s.get('rank') if isinstance(s.get('rank'), int) else 99)
     chosen = None
     for spark in sparks:
@@ -423,9 +481,9 @@ def recovery(*, root, growth, client, body, features, state, organic, north_star
         if refused:
             out['activity'].append(f'Held divergent-thinker spark {spark.get("rank")} ("{name}"): ' + '; '.join(refused[:3]) + '.')
         elif chosen is None:
-            chosen = proposal_for(spark, run_id, urgency, now)
+            chosen = proposal_for(spark, run_id, where, now)
             out['proposals'].append(chosen)
-            out['activity'].append(f'Proposed divergent-thinker recovery play {chosen["proposal_id"]} ("{name}") behind strategy.')
+            out['activity'].append(f'{PROPOSED} new route {chosen["proposal_id"]} ("{name}") behind strategy.')
         else:
             out['activity'].append(f'Kept divergent-thinker spark {spark.get("rank")} ("{name}") in reserve: one ask at a time.')
     if not sparks:

@@ -403,7 +403,13 @@ checks (`growth.problems`, as for an email draft) or a wall in `WALLS`: other pe
 recorded permission and AI-made art taken into a community (the two plays of the 18 Nov live run that read well and
 could not go out), outreach in bulk, a spend, an AI person as a customer, or customers' details. The best spark that
 passes becomes one plan behind `strategy` (`stage: plan`, the plan in `exact_payload`), shaped as
-`recommendations.json`'s plans are, carrying one evidence item `{ "label": "divergent-thinker spark <rank>, run
+`recommendations.json`'s plans are. On Krish's list it is titled "A new route to the number: <the spark's title>". The
+plan says where the number stands before anything else: the reading with the day Control Center read it, this week's
+target and the distance between them, from the directive's `north_star.own` (`standing` in `engine/divergent.py`). With
+no reading it says "not measured yet". When either figure did not come as a number it says no distance is given, and
+gives the level. Then it gives the first step. Neither the plan nor any line of the report grades the number or the
+work with a word such as "recovery" or "stalled" (`tests/test_divergent.py`, `PlainWords`). The plan carries one
+evidence item `{ "label": "divergent-thinker spark <rank>, run
 <runId>", "url": null }` so Control Center can count his approvals of engine-made ideas. One ask per engine at a time
 holds on his list, so the other sparks stay in the activity, by title, in reserve. A 429, 503 or any other refusal is
 one activity line and never fails the run. Nothing here posts, sends or spends: a plan he approves is built up to
