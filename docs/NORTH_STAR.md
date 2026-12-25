@@ -10,9 +10,9 @@ Set by Krish on 18 October 2026. It is not reached yet. It is what every session
 
 This repository serves [Heartside's North Star](https://github.com/krishanraja/heartside/blob/main/docs/NORTH_STAR.md). The lines above are this repository's part of it.
 
-Serves: the goal "A dynasty that lasts" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "What the company is worth, sold or held".
+Serves: the goal "He owns a group of companies built to last for generations", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). It finds buyers for Heartside, a shop that sells gifts for dog owners and is one of Krish's four smaller products, which have to run by themselves. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "What the company is worth, sold or held."
 
-Job: find buyers for Heartside through posts, with no paid ads.
+Job: find buyers for Heartside through posts, with no paid adverts.
 
 ## The number
 
