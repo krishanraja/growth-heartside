@@ -34,7 +34,7 @@ HOME = Path(__file__).resolve().parents[1]
 # and never as a customer's dog. On a vertical card it is shown whole. On a
 # feed card or a pin it fills the width under the words and may run off the
 # bottom edge, as on the card Krish approved on 25 Dec 2026; a role whose
-# gift that would cut is shown whole there too (media.FEED_KEEP). Blank
+# gift that would cut keeps the whole gift in view (media.FEED_KEEP). Blank
 # templates and checkout tiles are never used. A role whose image leaves the
 # gallery stops the render instead of falling back to anything else; the
 # runner records why (engine/runner.py).

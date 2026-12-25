@@ -1,6 +1,7 @@
 """Render the current product renders into a reviewable pack. No AI calls or spend."""
 import datetime as dt
 from functools import lru_cache
+import itertools
 import json
 from pathlib import Path
 import shutil
@@ -80,10 +81,14 @@ WORD_SPACE = -1.44
 LEADING = .95                # headline line step, of its size
 ASCENT, DESCENT = .761, .255   # where the tallest letter's top and the longest tail sit from the baseline, of the size
 FEED_MARGIN, FEED_MARK = 70, 132   # creative_ui.FEED_INSET; the mark's side at 1080 wide
-# How far down its own picture a gift reaches. A feed card fills its width with the picture and lets the bottom
-# run off, as approved; where that would cut the gift itself, the picture is shown whole instead. Read on the
-# store's mug picture (the mug's base and shadow end 86% of the way down); the portraits and the blanket may run off.
-FEED_KEEP = {'mug_black': .86, 'mug_pink': .86}
+# Where a gift sits in its own picture, top to bottom, as fractions of the picture's height. A feed card fills its
+# width with the picture and lets the bottom run off, as approved; where that would cut the gift itself, the card
+# shows the band of the picture that holds the whole gift instead, still across the full width, and only when
+# that band is taller than the room under the words is the picture drawn smaller. Read on the store's six mug
+# pictures (heartside design/launch-reel-2026-11-02/inputs): the rim starts 18.6% of the way down, the base's
+# shadow ends by 86%, and everything outside the band is plain backdrop. A picture framed differently is caught
+# by `plain` and shown whole, never cropped. The portraits and the blanket fill their pictures and may run off.
+FEED_KEEP = {'mug_black': (.175, .86), 'mug_pink': (.175, .86)}
 FEED_SHOWN = .55             # any other picture still shows at least this much of its height
 
 
@@ -160,6 +165,26 @@ def wrap_text(text, font, width, tracking=0, word_space=0):
     return result
 
 
+def balanced(lines, font, width, tracking=0, word_space=0):
+    """The same words at the same size on the same number of lines, broken again so the widest line is as short as
+    it can be and the block never ends on one stray word (Krish, 2 Nov: a lone word on its own line "looks
+    shitty"). Greedy wrapping fills each line before it starts the next, which leaves stubs like "red." alone."""
+    words, rows = ' '.join(lines).split(), len(lines)
+    if rows < 2 or len(words) <= rows or any(not line for line in lines):
+        return lines
+    best = None
+    for cuts in itertools.combinations(range(1, len(words)), rows - 1):
+        edges = (0, *cuts, len(words))
+        attempt = [' '.join(words[edges[i]:edges[i + 1]]) for i in range(rows)]
+        widths = [ink_width(line, font, tracking, word_space) for line in attempt]
+        if max(widths) > width:
+            continue
+        score = (len(words) > 2 and edges[-1] - edges[-2] == 1, max(widths), max(widths) - min(widths))
+        if best is None or score < best[0]:
+            best = (score, attempt)
+    return best[1] if best else lines
+
+
 def fit_lines(text, font_path, sizes, width, most, tracking, word_space, height=None, leading=LEADING):
     """The largest size in `sizes` at which `text` wraps into at most `most` lines of `width` (and, given a
     `height`, into that too): (font, lines). The words are never cut to fit."""
@@ -214,6 +239,18 @@ def backdrop(picture):
     return tuple(stat.median) if max(stat.stddev) < 6 else None
 
 
+def plain(picture, first, last):
+    """True when the rows of a picture from `first` to `last` (fractions of its height) hold only backdrop: each
+    row is one tone from side to side (a wall, a floor, the tail of a soft shadow), so cropping them cuts nothing."""
+    from PIL import Image, ImageChops
+    strip = picture.crop((0, round(first * picture.height), picture.width, round(last * picture.height)))
+    if strip.height < 4:
+        return True
+    strip = strip.resize((max(1, strip.width // 4), max(1, strip.height // 4)), Image.Resampling.BOX)   # averages the grain away
+    rows = strip.resize((1, strip.height), Image.Resampling.BOX).resize(strip.size, Image.Resampling.NEAREST)
+    return max(high for _, high in ImageChops.difference(strip, rows).getextrema()) < 32
+
+
 def card(root, source_assets, scene, size, layout='recognition', record=None, hook=False):
     from PIL import Image, ImageDraw, ImageOps
     width, height = size
@@ -240,13 +277,15 @@ def card(root, source_assets, scene, size, layout='recognition', record=None, ho
         out.paste(logo, logo_xy, logo)
         marks.append(('logo', (logo_xy[0], logo_xy[1], logo_xy[0] + logo.width, logo_xy[1] + logo.height), None))
         if headline:
-            # Two lines, 96 down to 66 px; only a headline too long for that takes three. The size stops at 96 so
-            # the gift under it keeps its room: this column is 670 px wide and the gift has to stay whole in it.
+            # Two lines, 74 down to 66 px; only a headline too long for that takes three. The size stops at 74 so
+            # the gift under it is never smaller than it was before this look: at 74 the picture starts at y 614,
+            # and at 616 or above a 4:5 gift is at least 246 px wide in this 670 px column, where it stays whole.
             top, room = headline_box[1] + 12, headline_box[2] - headline_box[0]   # 12 px clear of the mark above
             try:
-                font, lines = fit_lines(headline, display, range(96, 64, -2), room, 2, HEAD_TRACK, space)
+                font, lines = fit_lines(headline, display, range(74, 64, -2), room, 2, HEAD_TRACK, space)
             except ValueError:
                 font, lines = fit_lines(headline, display, range(78, 64, -2), room, 3, HEAD_TRACK, space, height=headline_box[3] - top)
+            lines = balanced(lines, font, room, HEAD_TRACK, space)   # never "Your dog loves you / too."
             drawn = lines_at(draw, lines, headline_box[0], top + round(ASCENT * font.size), round(LEADING * font.size),
                              font, INK, HEAD_TRACK, space)
             marks.append(('hook' if hook else 'title', drawn, headline))
@@ -258,6 +297,7 @@ def card(root, source_assets, scene, size, layout='recognition', record=None, ho
         marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
         if text:   # up to three lines of 54 px at a 62 px step, inside the subtitle band
             font, lines = fit_lines(text, body, (54,), text_box[2] - text_box[0], 3, TEXT_TRACK, space)
+            lines = balanced(lines, font, text_box[2] - text_box[0], TEXT_TRACK, space)
             drawn = lines_at(draw, lines, text_box[0], text_box[1] + round(ASCENT * font.size), 62, font, BURGUNDY, TEXT_TRACK, space)
             marks.append(('text', drawn, text))
     else:
@@ -272,7 +312,10 @@ def card(root, source_assets, scene, size, layout='recognition', record=None, ho
         under = margin   # the lowest ink so far, and the gap the next thing keeps below it
         gap = 0
         if headline:   # up to two lines that stop short of the mark, 134 down to 72 px
-            font, lines = fit_lines(headline, display, [px(v) for v in range(134, 70, -2)], logo_xy[0] - px(18) - margin, 2, HEAD_TRACK, space)
+            room = logo_xy[0] - px(18) - margin
+            font, lines = fit_lines(headline, display, [px(v) for v in range(134, 70, -2)], room, 2, HEAD_TRACK, space)
+            if len(lines[-1].split()) == 1:   # the approved breaks stay; only a line that would end on one stray word is broken again
+                lines = balanced(lines, font, room, HEAD_TRACK, space)
             baseline, step = margin + round(ASCENT * font.size), round(LEADING * font.size)
             marks.append(('hook' if hook else 'title', lines_at(draw, lines, margin, baseline, step, font, INK, HEAD_TRACK, space), headline))
             under, gap = baseline + step * (len(lines) - 1) + DESCENT * font.size, px(7)
@@ -282,26 +325,45 @@ def card(root, source_assets, scene, size, layout='recognition', record=None, ho
                 font, lines = fit_lines(text, body, [px(v) for v in range(68, 54, -2)], room, 1, TEXT_TRACK, space)
             except ValueError:
                 font, lines = fit_lines(text, body, (px(54),), room, 2, TEXT_TRACK, space)
+                lines = balanced(lines, font, room, TEXT_TRACK, space)
             baseline, step = round(under + gap + .732 * font.size), round(58 / 54 * font.size)
             marks.append(('text', lines_at(draw, lines, inset, baseline, step, font, BURGUNDY, TEXT_TRACK, space), text))
             under = baseline + step * (len(lines) - 1) + DESCENT * font.size
         top = round(under + px(36))
-        full = round(photo.height * width / photo.width)
-        keep = max([FEED_SHOWN] + [FEED_KEEP.get(role, 0) for role in roles])
-        if len(roles) == 1 and height - top >= keep * full:
-            # The whole width, from its own top edge; only the bottom runs off the card.
-            photo = photo.resize((width, full), Image.Resampling.LANCZOS).crop((0, 0, width, min(full, height - top)))
+        full, room = round(photo.height * width / photo.width), height - top
+        span = FEED_KEEP.get(roles[0]) if len(roles) == 1 else None
+        if span and not (plain(photo, 0, span[0]) and plain(photo, span[1], 1)):
+            span, whole = None, True   # this picture's gift is not inside the recorded band: never crop it
+        else:
+            whole = bool(span)
+        if span and (span[1] - span[0]) * full <= room:
+            # The band that holds the whole gift, centred on it: the picture's own backdrop is cropped above and below.
+            start = min(max(round((span[0] + span[1]) * full / 2 - room / 2), 0), max(full - room, 0))
+        elif len(roles) == 1 and not whole and room >= FEED_SHOWN * full:
+            start = 0   # from the picture's own top edge; only the bottom runs off the card
+        else:
+            start = None
+        if start is not None:
+            # The whole width, scaled evenly, as approved.
+            photo = photo.resize((width, full), Image.Resampling.LANCZOS).crop((0, start, width, min(full, start + room)))
             at = (0, top)
         else:
-            # Shown whole: two renders side by side, or a gift the bottom edge would cut. A studio picture on one
-            # flat backdrop gets that colour to the card's edges, so it reads as the same full-width picture and
-            # not as a panel (as the films' end shots lay a plain render out); anything else sits inside the margins.
+            # Smaller than the full width: two renders side by side, or a gift whose band is taller than the room
+            # under the words. A studio picture on one flat backdrop gets that colour to the card's edges, so it
+            # still reads as one full-width picture (as the films' end shots lay a plain render out); its gift is
+            # drawn as large as the room holds its band. Anything else is shown whole inside the margins.
             tone = backdrop(photo) if len(roles) == 1 else None
             area = (0, top, width, height) if tone else (margin, top, width - margin, height - margin)
             if tone:
                 draw.rectangle(area, fill=tone)
-            photo = ImageOps.contain(photo, (area[2] - area[0], area[3] - area[1]), Image.Resampling.LANCZOS)
-            at = ((area[0] + area[2] - photo.width) // 2, (area[1] + area[3] - photo.height) // 2)
+            if tone and span:
+                tall = round(room / (span[1] - span[0]))
+                photo = photo.resize((round(photo.width * tall / photo.height), tall), Image.Resampling.LANCZOS)
+                photo = photo.crop((0, round(span[0] * tall), photo.width, round(span[0] * tall) + room))
+                at = ((width - photo.width) // 2, top)
+            else:
+                photo = ImageOps.contain(photo, (area[2] - area[0], area[3] - area[1]), Image.Resampling.LANCZOS)
+                at = ((area[0] + area[2] - photo.width) // 2, (area[1] + area[3] - photo.height) // 2)
         out.paste(photo, at)
         marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
     if record is not None:

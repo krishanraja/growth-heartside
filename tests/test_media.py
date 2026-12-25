@@ -210,6 +210,8 @@ class CardLookTests(unittest.TestCase):
         self.assertEqual(boxes['logo'], (878, 70, 1010, 202))
         # The headline is two lines from the margin that stop short of the mark; the line under it is one line.
         self.assertEqual(round(boxes['title'][0]), 70)
+        font = media.face(HOME / 'engine/fonts/Brygada1918-wght.ttf', 130)   # the approved break: "Your dog / loves you too."
+        self.assertEqual(media.wrap_text(scene['headline'], font, 790, media.HEAD_TRACK, media.WORD_SPACE), ['Your dog', 'loves you too.'])
         self.assertLessEqual(boxes['title'][2], 860)
         self.assertGreater(boxes['title'][3] - boxes['title'][1], 230)
         self.assertLess(boxes['text'][3] - boxes['text'][1], 75)
@@ -229,37 +231,143 @@ class CardLookTests(unittest.TestCase):
         self.assertEqual(image.crop(boxes['product']).tobytes(), whole.crop((0, 0, 1080, 1350 - top)).tobytes())
 
     def test_a_gift_the_bottom_edge_would_cut_is_shown_whole(self):
+        # Until the review of 25 Dec a mug was always drawn whole and smaller: a 703 px panel inside the margins
+        # unless its backdrop was one flat tone. That read as a picture pasted on a card, the old look. The mug's
+        # place in its picture is now a band (top, bottom); the card shows that band across the full width when it
+        # fits under the words, and falls back to a smaller picture only when it does not.
         from PIL import Image
         scene = {'headline': 'Your dog on the morning mug.', 'text': "Painted from your dog's photo.", 'asset': 'mug_black'}
-        marks = []
-        image = media.card(self.root, self.source, scene, (1080, 1350), record=marks)
-        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
-        self.assertTrue(70 <= left and right <= 1010 and bottom <= 1280)
         whole = Image.open(assets.local_path(self.root, self.source['mug_black']['path'])).convert('RGB')
-        self.assertAlmostEqual((right - left) / (bottom - top), whole.width / whole.height, places=2)
-        self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
-                         whole.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
-        # A studio picture on one flat backdrop is still whole and untouched, and its backdrop runs to the card's edges.
+        first, last = media.FEED_KEEP['mug_black']
+        self.assertTrue(0 < first < .2 and .8 < last < 1)
+
+        def product(scene, size=(1080, 1350)):
+            marks = []
+            image = media.card(self.root, self.source, scene, size, record=marks)
+            return image, dict((role, box) for role, box, _ in marks)['product']
+
+        long = {**scene, 'headline': 'Your dog loves you too.', 'text': 'A short note from the dog comes in the box.'}
+        # A studio picture as the store frames its mugs: one flat backdrop, the gift between 20% and 80% of the way down.
         studio = Image.new('RGB', (800, 1000), (243, 238, 232))
-        studio.paste(whole.crop((0, 0, 400, 500)), (200, 250))
+        studio.paste(whole.crop((0, 0, 500, 600)), (150, 200))
+        self.assertTrue(media.plain(studio, 0, first) and media.plain(studio, last, 1))
+        self.assertFalse(media.plain(studio, 0, .25) or media.plain(studio, .75, 1))
+        self.assertFalse(media.plain(whole, 0, first))
         studio.save(assets.local_path(self.root, self.source['mug_black']['path']))
-        marks = []
-        image = media.card(self.root, self.source, scene, (1080, 1350), record=marks)
-        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
+
+        # The band fits: the picture fills the width, scaled evenly, and the window holds the whole gift.
+        image, (left, top, right, bottom) = product(scene)
+        self.assertEqual((left, right, bottom), (0, 1080, 1350))
+        room = bottom - top
+        self.assertGreaterEqual(room, (last - first) * 1350)
+        start = round((first + last) * 1350 / 2 - room / 2)
+        self.assertTrue(0 < start <= first * 1350 and last * 1350 <= start + room, (start, room))
+        self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
+                         studio.resize((1080, 1350), Image.Resampling.LANCZOS).crop((0, start, 1080, start + room)).tobytes())
+        image, (left, top, right, bottom) = product(scene, (1000, 1500))   # a pin has the room too
+        self.assertEqual((left, right, bottom), (0, 1000, 1500))
+
+        # Longer words leave less room than the band: the picture's backdrop runs to the card's edges and the gift
+        # is as large as the room holds its band, still untouched (one even scale and a crop).
+        image, (left, top, right, bottom) = product(long)
+        room = 1350 - top
+        self.assertLess(room, (last - first) * 1350)
+        tall = round(room / (last - first))
+        self.assertEqual((top, bottom), (481, 1350))
+        self.assertEqual(right - left, round(800 * tall / 1000))
+        self.assertGreater(right - left, 940)   # the whole picture, contained, would be 695 px wide here
+        self.assertLess(right - left, 1080)
+        self.assertEqual(left, (1080 - (right - left)) // 2)
+        scaled = studio.resize((right - left, tall), Image.Resampling.LANCZOS)
+        self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
+                         scaled.crop((0, round(first * tall), right - left, round(first * tall) + room)).tobytes())
+        for point in ((4, top + 4), (1075, 1345), (left - 3, 900), (right + 2, 900)):
+            self.assertEqual(image.getpixel(point), (243, 238, 232), point)
+        self.assertEqual(image.getpixel((4, top - 4)), (251, 246, 241))   # cream above the picture's own top edge
+
+        # A picture framed differently, with the gift outside the recorded band, is never cropped: it is shown
+        # whole inside the margins, however much room there is.
+        whole.save(assets.local_path(self.root, self.source['mug_black']['path']))
+        self.assertIsNone(media.backdrop(whole))
+        for words in (scene, long):
+            image, (left, top, right, bottom) = product(words)
+            self.assertTrue(70 <= left and right <= 1010 and bottom <= 1280)
+            self.assertAlmostEqual((right - left) / (bottom - top), whole.width / whole.height, places=2)
+            self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
+                             whole.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
+        # So is a studio picture whose gift reaches past the band: whole, on its own backdrop.
+        tall_gift = Image.new('RGB', (800, 1000), (243, 238, 232))
+        tall_gift.paste(whole.crop((0, 0, 500, 800)), (150, 100))
+        tall_gift.save(assets.local_path(self.root, self.source['mug_black']['path']))
+        image, (left, top, right, bottom) = product(scene)
         self.assertEqual(bottom, 1350)
         self.assertAlmostEqual((right - left) / (bottom - top), .8, places=2)
         self.assertEqual(image.crop((left, top, right, bottom)).tobytes(),
-                         studio.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
-        for point in ((4, top + 4), (1075, 1345), (left - 3, 900)):
-            self.assertEqual(image.getpixel(point), (243, 238, 232), point)
-        self.assertEqual(image.getpixel((4, top - 4)), (251, 246, 241))   # cream above the picture's own top edge
-        self.assertIsNone(media.backdrop(whole))
+                         tall_gift.resize((right - left, bottom - top), Image.Resampling.LANCZOS).tobytes())
+
         # Two renders in one scene stay side by side, each whole, inside the margins.
-        marks = []
-        media.card(self.root, self.source, {**scene, 'asset': ['mug_black', 'mug_pink']}, (1080, 1350), record=marks)
-        left, top, right, bottom = dict((role, box) for role, box, _ in marks)['product']
+        image, (left, top, right, bottom) = product({**scene, 'asset': ['mug_black', 'mug_pink']})
         self.assertTrue(70 <= left and right <= 1010 and bottom <= 1280)
         self.assertAlmostEqual((right - left) / (bottom - top), 2, places=1)
+
+    def test_the_line_under_the_headline_never_ends_on_a_stub(self):
+        # Greedy wrapping filled the first line and left "red." or "dog?" alone under it in 54 px burgundy, on five
+        # feed cards and six story cards. The same words at the same size on the same number of lines are now
+        # broken evenly (Krish, 2 Nov, on a lone word on its own line: "looks shitty").
+        font = media.face(HOME / 'engine/fonts/Brygada1918-wght.ttf', 54)
+        text = 'Black, dark blue, dark green, pink or red.'
+        greedy = media.wrap_text(text, font, 937, media.TEXT_TRACK, media.WORD_SPACE)
+        self.assertEqual(greedy, ['Black, dark blue, dark green, pink or', 'red.'])
+        even = media.balanced(greedy, font, 937, media.TEXT_TRACK, media.WORD_SPACE)
+        self.assertEqual(even, ['Black, dark blue, dark', 'green, pink or red.'])
+        self.assertEqual(' '.join(even), text)
+        self.assertEqual(media.balanced(['One line.'], font, 937), ['One line.'])
+        self.assertEqual(media.balanced(['Two', 'words'], font, 937), ['Two', 'words'])
+        width = lambda line, f: media.ink_width(line, f, media.TEXT_TRACK, media.WORD_SPACE)
+        seen = wrapped = 0
+        for name, scene in self.scenes():
+            for size in ((1080, 1350), (1000, 1500), (1080, 1920)):
+                calls = []
+                real = media.lines_at
+                with patch.object(media, 'lines_at', side_effect=lambda *a: (calls.append(a), real(*a))[1]):
+                    media.card(self.root, self.source, scene, size)
+                under = [a for a in calls if a[6] == media.BURGUNDY]
+                self.assertEqual(len(under), 1)
+                lines, used = under[0][1], under[0][5]
+                self.assertEqual(' '.join(lines), scene['text'])
+                seen += 1
+                if len(lines) > 1:
+                    wrapped += 1
+                    with self.subTest(campaign=name, text=scene['text'], size=size):
+                        self.assertGreaterEqual(width(lines[-1], used), .35 * width(lines[-2], used), lines)
+                        self.assertGreater(len(lines[-1].split()), 1, lines)
+                # The headline keeps its words too, and never ends on one stray word either ("Your dog loves you / too.").
+                (head,) = [a for a in calls if a[6] == media.INK]
+                self.assertEqual(' '.join(head[1]), scene['headline'])
+                if len(head[1]) > 1 and len(scene['headline'].split()) > 2:
+                    with self.subTest(campaign=name, headline=scene['headline'], size=size):
+                        self.assertGreater(len(head[1][-1].split()), 1, head[1])
+        self.assertGreaterEqual(seen, 60)
+        self.assertGreaterEqual(wrapped, 10)
+
+    def test_a_story_card_never_shows_the_gift_smaller_than_before_this_look(self):
+        # Before 25 Dec every story card drew its 4:5 gift 246 px wide, in the box (352, 616, 598, 924). A 96 px
+        # headline pushed the picture down and the gift shrank to 214 px on twelve cards. The two-line headline
+        # stops at 74 px (64 before), so the picture never starts below y 616.
+        narrowest = 10 ** 6
+        for name, scene in self.scenes():
+            with self.subTest(campaign=name, headline=scene['headline']):
+                marks = []
+                media.card(self.root, self.source, scene, (1080, 1920), record=marks)
+                boxes = dict((role, box) for role, box, _ in marks)
+                left, top, right, bottom = boxes['product']
+                self.assertGreaterEqual(right - left, 246)
+                self.assertLessEqual(top, 616)
+                self.assertEqual(bottom, 924)
+                title = boxes['title']
+                self.assertGreater(title[3] - title[1], 64)   # still larger type than the 64 px it replaced
+                narrowest = min(narrowest, right - left)
+        self.assertLess(narrowest, 260)
 
     def test_copy_that_cannot_fit_stops_the_card_instead_of_losing_words(self):
         scene = {'headline': 'Your dog loves you too. ' * 6, 'text': 'Terrible at shopping, though.', 'asset': 'blanket'}
