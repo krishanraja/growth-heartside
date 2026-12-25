@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
 - A new plan this engine puts on Krish's list is now titled "A new route to the number". It says how far the reading is from this week's target, then the first step. The plan and the report's lines no longer use a word that grades the number. No target, date, reading or level changed, the pause holds, and nothing here reaches the store or an audience. (2026-12-25)
 - The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, a dated good and bad example, its check, its last result and the next thing to raise. Every pull request checks that the files and checks it names exist. The judge is now measured on 28 recorded answers from Krish and agrees on 13 (46%); its report fails below 80%, where before it always passed. A rule on the floor that says code enforces it must name the test that proves it; four did not have that code. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24)
