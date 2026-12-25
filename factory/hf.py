@@ -25,15 +25,16 @@ sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 import lock
 import ui_layout
 from engine import sound
-from engine.creative_ui import FFMPEG_VIDEO, FFMPEG_AUDIO
+from engine.creative_ui import FFMPEG_VIDEO, FFMPEG_AUDIO, CRITICAL, inside
 
 HF = os.path.join(HERE, 'hyperframes')
 BIN = os.path.join(HF, 'node_modules', '.bin', 'hyperframes')
 FPS = 30
 TEMPLATES = {
-    # template: (directory, label box, note seconds, product seconds, product rectangle at its first frame)
-    'note': ('note', [150, 380, 820, 980], 5.6, 3.5, (170, 380, 770, 1130)),
+    # template: (directory, note seconds, product seconds, product rectangle at its first frame)
+    'note': ('note', 5.6, 3.5, (170, 380, 770, 1130)),
 }
+PAPER, GROUND = (255, 253, 248), (246, 241, 231)   # the note's paper card and the cream it lies on (note/index.html)
 PUSH = 1.08   # the template's push-in on the product; the layout records the product at its largest
 
 
@@ -67,6 +68,20 @@ def backdrop(src, out):
     Image.blend(back, Image.new('RGB', (W, H), (20, 18, 15)), 0.25).save(out)
 
 
+def paper_box(frame):
+    """Where the note's paper card really is in a rendered frame: [left, top, right, bottom] around every pixel
+    nearer the paper's colour than the cream ground. The card's height follows its line and the type that sets it,
+    so the layout records what was drawn, never a box typed in beforehand (a fixed one said the words stopped at
+    y 980 when a five-line note's card ran to 1014)."""
+    im = Image.open(frame).convert('RGB')
+    mid = [(p + g) / 2 for p, g in zip(PAPER, GROUND)]
+    box = Image.merge('RGB', [band.point(lambda v, m=m: 255 if v > m else 0) for band, m in zip(im.split(), mid)]) \
+        .convert('L').point(lambda v: 255 if v == 255 else 0).getbbox()
+    if not box:
+        raise SystemExit(f'{os.path.basename(frame)}: no paper card found in the last note frame')
+    return list(box)
+
+
 def psnr(a, b):
     diff = ImageChops.difference(a, b); stat = ImageStat.Stat(diff)
     mse = sum(v ** 2 for v in stat.rms) / 3
@@ -91,7 +106,7 @@ def build(spec_path, preview=False):
     problems, warnings = lock.check(spec)
     if problems and not preview:
         raise SystemExit('HELD by lock.py check:\n' + '\n'.join(problems))
-    folder, label_box, note_s, product_s, rect = TEMPLATES[spec['template']]
+    folder, note_s, product_s, rect = TEMPLATES[spec['template']]
     render = spec['end']['renders'][0]
     src = os.path.join(lock.LIB, 'renders', render)
     if sha(src) != lock.RENDERS[render]['sha256']:
@@ -102,7 +117,8 @@ def build(spec_path, preview=False):
     os.makedirs(os.path.join(build, 'assets', 'fonts'))
     shutil.copy(os.path.join(HF, folder, 'index.html'), build)
     shutil.copy(os.path.join(HF, 'node_modules', 'gsap', 'dist', 'gsap.min.js'), os.path.join(build, 'assets'))
-    shutil.copy(os.path.join(lock.LIB, 'fonts', 'Brygada1918.ttf'), os.path.join(build, 'assets', 'fonts'))
+    # The display face is this repository's own file (engine/fonts/), not the library's, under the name the template loads.
+    shutil.copy(os.path.join(ROOT, 'engine', 'fonts', 'Brygada1918-wght.ttf'), os.path.join(build, 'assets', 'fonts', 'Brygada1918.ttf'))
     # The product reaches Chrome already scaled to its first-frame rectangle the way factory/common.py scales it
     # (Pillow, Lanczos) and lossless, so Chrome draws it 1:1 there; measured on 15 Nov, letting Chrome downscale the
     # JPEG itself cost 3.3 dB on the product after encoding against the existing pipeline.
@@ -119,6 +135,11 @@ def build(spec_path, preview=False):
                    check=True, env=env, cwd=build)
     rendered = time.monotonic() - started
     pngs = sorted(f for f in os.listdir(frames) if f.endswith('.png'))
+    # The card as it was drawn on the last frame of the note, whole and signed. A card that leaves the critical box
+    # stops the build here; the layout and the picture check below read the same measured box.
+    label_box = paper_box(os.path.join(frames, pngs[round(note_s * FPS) - 1]))
+    if not inside(label_box, CRITICAL) and not preview:
+        raise SystemExit(f'HELD: the note card {label_box} leaves the critical box {list(CRITICAL)}; use a shorter line')
     out_dir = os.path.abspath(os.environ.get('HEARTSIDE_OUT', os.path.join(ROOT, 'local', 'media', 'factory')))
     os.makedirs(out_dir, exist_ok=True)
     mp4 = os.path.join(out_dir, f"{spec['id']}.mp4")
