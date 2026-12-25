@@ -961,14 +961,15 @@
     "The rest you can upgrade"
    ],
    "category": "presentation",
-   "rule": "Ruling (Krish, 2026-11-18), with the layout he approved from a rendered picture on 2026-12-25: a film's end card is premium and branded. The film's own painted picture fills the width at the top, pixels untouched (one even scale, a crop and a 1.00 to 1.04 push-in only), with the dog's face inside the critical box. Under it is a flat slab of the official icon's burgundy, with no glow, vignette or ring. On the slab, in Brygada 1918: the headline \"Your dog\u2019s gift for you.\", the line \"Link in bio\" in sentence case, and the approved icon unaltered. The words and the mark never move or scale, and all of them sit inside the critical box (docs/briefs/2026-11-18-influencer/endcard.py, layout `safe`; the picture he approved put them below the box, which stays as layout `pictured` until he chooses between the two). A bare painting is not the gift: the film still holds the real gift for at least 3 seconds before such a card (endings-land).",
-   "check": "code: tests/test_endcard.py holds the words, the mark and their boxes inside the critical box, the flat burgundy, the unaltered icon and picture, the push-in on the picture only, and refuses a card with no named face or a painting with no held gift before it; review: the last frame at full size",
+   "rule": "Ruling (Krish, 2026-11-18), with the layout he approved from a rendered picture on 2026-12-25: a film's end card is premium and branded. The film's own painted picture fills the width at the top, pixels untouched (one even scale, a crop and a 1.00 to 1.04 push-in only), with the dog's face inside the critical box. Under it is a flat slab of the official icon's burgundy, with no glow, vignette or ring. On the slab, in Brygada 1918: the headline \"Your dog\u2019s gift for you.\", the line \"Link in bio\" in sentence case, and the approved icon unaltered. The words and the mark never move or scale, and all of them sit inside the critical box (docs/briefs/2026-11-18-influencer/endcard.py, layout `safe`; the picture he approved put them below the box, which stays as layout `pictured` until he chooses between the two). The card crops its picture to the top of the frame, a store render as much as a painting, so it is never the shot that shows the gift: the film holds the real gift, whole, for at least 3 seconds before the card (endings-land), and its sound runs through the card.",
+   "check": "code: tests/test_endcard.py holds the words, the mark and their boxes inside the critical box, the flat burgundy, the unaltered icon and picture, the push-in on the picture only, and refuses a card with no named face, a film that does not hold the whole gift for 3 seconds before the card, or sound that stops before the card ends; review: the last frame at full size",
    "proved_by": [
     "tests/test_endcard.py::test_the_default_card_keeps_its_words_and_mark_inside_the_critical_box",
     "tests/test_endcard.py::test_the_picture_is_only_scaled_evenly_and_cropped_with_the_face_in_the_box",
     "tests/test_endcard.py::test_only_the_picture_pushes_in",
     "tests/test_endcard.py::test_it_never_guesses_where_the_face_is",
-    "tests/test_endcard.py::test_a_painting_never_takes_the_place_of_the_real_gift"
+    "tests/test_endcard.py::test_a_painting_never_takes_the_place_of_the_real_gift",
+    "tests/test_endcard.py::test_the_card_alone_never_shows_a_4_by_5_gift_whole"
    ],
    "applies_to": [
     "reel"

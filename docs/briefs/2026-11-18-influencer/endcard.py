@@ -23,10 +23,12 @@ Reads local/media/studio/<id>/build.json and writes <id>_vo_card.mp4 beside <id>
   hold      the seconds that render is held (cut.py writes it)
   focus     [x, y], where the dog's face is in the picture the card shows, as fractions of that picture. The card
             never guesses it: without it nothing is built.
-  painting  optional: the film's own painting from the approved examples, shown instead of the render. A painting
-            is not the gift, so the film keeps its own held shot of the real gift (at least 3 seconds, floor
-            `endings-land`) and the card follows it for `card_hold` seconds (3 to 4, default 3). With no painting
-            the card shows the render itself and takes the place of the last `hold` seconds, as before.
+  painting  optional: the film's own painting from the approved examples, shown instead of the render.
+The card always follows the film's own held shot of the real gift (at least 3 seconds, floor `endings-land`) for
+`card_hold` seconds (3 to 4, default 3); it never takes that shot's place. The card crops its picture to the top
+750 px, which keeps about half the height of a 4:5 render: on the card alone a mug loses its rim and base and a
+framed portrait its top and bottom, so the whole gift has to be on screen just before it. The film's sound must
+run through the card.
 """
 import json
 import subprocess
@@ -131,18 +133,18 @@ def seconds(path, stream=None):
 
 
 def plan(end, duration, sound):
-    """What the card shows and where it goes in the film: (picture, focus, body seconds, card seconds)."""
+    """What the card shows and where it goes in the film: (picture, focus, body seconds, card seconds). The whole
+    film stays, held gift shot included, and the card comes after it: the card shows its picture cropped, a render
+    as much as a painting, so it is never the shot that shows the gift whole."""
     hold = end['hold']
-    if not end.get('painting'):
-        return end['render'], end.get('focus'), round(duration - hold, 3), hold   # the render itself: the card is the gift's held shot
     card = end.get('card_hold', 3.0)
     if hold < 3:
-        raise ValueError(f'a painting is not the gift: the film must hold the real gift for at least 3 seconds before the card, and holds it {hold}')
+        raise ValueError(f'the card crops its picture: the film must hold the real gift, whole, for at least 3 seconds before the card, and holds it {hold}')
     if not 3 <= card <= 4:
         raise ValueError('the card is held for 3 to 4 seconds')
     if sound < duration + card - 0.05:
         raise ValueError(f'the sound stops {duration + card - sound:.1f} seconds before the card ends: mix the track through the card, never a silent outro')
-    return end['painting'], end.get('focus'), round(duration, 3), card
+    return end.get('painting') or end['render'], end.get('focus'), round(duration, 3), card
 
 
 def build(fid, layout='safe'):

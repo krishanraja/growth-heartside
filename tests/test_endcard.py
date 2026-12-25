@@ -99,18 +99,35 @@ class EndCardTests(unittest.TestCase):
         self.assertEqual(self.card.frame.__defaults__[0], 'safe')
 
     def test_a_painting_never_takes_the_place_of_the_real_gift(self):
+        # Until 25 Dec's review a card that showed the store's render took the place of the film's held gift shot
+        # (plan(render, 20.0, 20.0) gave body 16.5, card 3.5). The card crops its picture to the top 750 px, so a
+        # mug lost its rim and base and a framed portrait its top and bottom in the only shot that held the gift.
+        # A render is now treated like a painting: the held shot stays whole and the card follows it.
         plan = self.card.plan
         render = {'render': 'local/render.png', 'hold': 3.5, 'focus': [0.5, 0.3]}
-        self.assertEqual(plan(render, 20.0, 20.0), ('local/render.png', [0.5, 0.3], 16.5, 3.5))   # the render is the held gift
+        self.assertEqual(plan(render, 20.0, 23.0), ('local/render.png', [0.5, 0.3], 20.0, 3.0))
         painting = {**render, 'painting': 'assets/painting.png'}
         self.assertEqual(plan(painting, 20.0, 23.0), ('assets/painting.png', [0.5, 0.3], 20.0, 3.0))   # the gift's hold stays
-        with self.assertRaisesRegex(ValueError, 'at least 3 seconds'):
-            plan({**painting, 'hold': 2.0}, 20.0, 23.0)
-        with self.assertRaisesRegex(ValueError, 'silent outro'):
-            plan(painting, 20.0, 20.0)
-        with self.assertRaisesRegex(ValueError, '3 to 4 seconds'):
-            plan({**painting, 'card_hold': 6}, 20.0, 30.0)
+        for end in (render, painting):
+            with self.assertRaisesRegex(ValueError, 'at least 3 seconds'):
+                plan({**end, 'hold': 2.0}, 20.0, 23.0)
+            with self.assertRaisesRegex(ValueError, 'silent outro'):
+                plan(end, 20.0, 20.0)
+            with self.assertRaisesRegex(ValueError, '3 to 4 seconds'):
+                plan({**end, 'card_hold': 6}, 20.0, 30.0)
+            # No path shortens the film's own held shot of the gift: the body is always the whole film.
+            for duration, card in ((12.0, 3.0), (20.0, 3.5), (31.3, 4.0)):
+                picture, _, body, held = plan({**end, 'card_hold': card}, duration, duration + card)
+                self.assertEqual((body, held), (duration, card), end)
 
+    def test_the_card_alone_never_shows_a_4_by_5_gift_whole(self):
+        # Why the rule above holds for a render too: the picture area is 1080 x 750, and a 4:5 picture that fills
+        # the width is 1350 px tall or more, so at most 56% of its height is ever on the card.
+        split = self.card.LAYOUTS['safe']['split']
+        for size in ((1080, 1350), (2000, 2500), (800, 1000)):
+            (w, h), _ = self.card.placed(size, (0.5, 0.5), 'safe')
+            self.assertGreaterEqual(w, 1080)
+            self.assertLess(split / h, 0.56, size)
 
 if __name__ == '__main__':
     unittest.main()

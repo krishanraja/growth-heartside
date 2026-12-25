@@ -33,8 +33,9 @@ python docs/briefs/<round>/assembly/cut.py gate <id>      # re-run every gate on
 - The end card is the store's own render or a painted product, pixels unaltered, held 3 to 4 seconds, on the branded
   card Krish ruled on 18 Nov, in the layout he approved on 25 Dec (floor `premium-end-card`;
   `docs/briefs/2026-11-18-influencer/endcard.py` draws it and needs `end.focus` in the film's `build.json`, where the
-  dog's face is in the picture; it never guesses). A bare painting on the card does not count as the gift: the film
-  holds the real gift for 3 seconds before it. Use
+  dog's face is in the picture; it never guesses). The card crops its picture, a render as much as a painting, so it
+  never counts as the gift: the film holds the real gift, whole, for 3 seconds before it, the card follows for 3 to 4
+  seconds, and the sound is mixed through the card. Use
   `--ground plain` for a cream ground behind it. On 18 Nov both tiers flagged every film's end card (the painted
   blanket on plain cream) as bolted on. Give the product a reason to be there: the blanket shows the film's own dog,
   or the product sits in the dog's world in the last shot. Never add a line that only sells: "Gary also got the
