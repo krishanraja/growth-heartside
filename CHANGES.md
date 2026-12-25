@@ -5,7 +5,8 @@ Newest first. Record his words with the date, then change the job file and
 
 - 2026-12-25: The cards' new look. Krish approved a feed card and an end card from rendered pictures in Brygada 1918 with the words "The rest you can upgrade". Heartside was paused on 20 December ("Heartside site is paused till further notice"), so this is renderer code only.
   - `engine/media.py` draws feed cards, carousel slides, pins and story cards in Brygada 1918 (`engine/fonts/`, SIL OFL 1.1) with the official icon; the renderer version is 11. `docs/briefs/2026-11-18-influencer/endcard.py` draws the approved end card, by default with its words lifted into the safe area; the layout exactly as pictured stays as `--pictured` until he chooses.
-  - The reel factory's display font is Brygada 1918, and `font-rule.json` no longer lists Fraunces or DM Sans.
+  - The reel factory's display font is Brygada 1918, read from `engine/fonts/` in this repository and not from the asset library, so a library built earlier needs no rebuild. `font-rule.json` no longer lists Fraunces or DM Sans.
+  - The end card follows the film's own held shot of the whole gift for 3 to 4 seconds and never takes its place, whether it shows the store's render or a painting; the film's sound has to run through the card.
   - No job, schedule or `automations.json` entry changed. Nothing was generated, posted or spent.
 
 - 2026-11-17: The humour engine on call. Krish asked "does heartside know to consult with the humour engine as and when it needs to double check things?" and, told it only did inside a joke lab run, said "yes".
