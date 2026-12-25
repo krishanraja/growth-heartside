@@ -47,12 +47,12 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 
 ### End card
 
-- **Bar.** The real painted product, unaltered, on the brand's burgundy with the official icon and one line to the bio link, held 3 to 4 seconds.
-- **Good.** The card drawn by `docs/briefs/2026-11-18-influencer/endcard.py`, made to Krish's note of 18 November: "a lot more premium and have the heartside icon on it".
+- **Bar.** The film's own painted picture, unaltered, over a flat slab of the brand's burgundy with the headline, "Link in bio" and the official icon, every word and the mark inside the safe area, held 3 to 4 seconds. The real gift is on screen for at least 3 seconds, on the card or just before it.
+- **Good.** The card drawn by `docs/briefs/2026-11-18-influencer/endcard.py` in Brygada 1918, the layout Krish approved from a rendered picture on 25 December: "The rest you can upgrade". It began with his note of 18 November: "a lot more premium and have the heartside icon on it".
 - **Bad.** The compile films of 18 November ended on a small painted blanket, off centre on plain cream. The judges called it bolted on for every film.
-- **Check.** Blocks the merge: `python -m unittest tests/test_creative_ui.py` holds a reel whose last shot is not the product for 3 to 4 seconds. It does not know which card was used or whether the gift belongs in the joke.
+- **Check.** Blocks the merge: `python -m unittest tests/test_endcard.py` holds the words, the mark, the flat burgundy and the untouched picture, and refuses a card with no named face or a painting with no held gift before it. `python -m unittest tests/test_creative_ui.py` holds a reel whose last shot is not the product for 3 to 4 seconds. Neither knows whether the gift belongs in the joke.
 - **Judge.** Krish, on the last frame at full size.
-- **Last result.** 18 November: ruled and used on three reels. On 19 November it went on 19 more. Whether it earns profile visits was never measured.
+- **Last result.** 25 December: the new layout is built and tested, and no film has used it (the site is paused). The picture he approved put the words below the safe area, so the default lifts them into it; he has not yet seen the lifted card beside the approved one. The earlier card went on 22 reels in November, and whether it earned profile visits was never measured.
 - **Raise it.** Write why the gift is in the story before cutting. F34 does it: the dog's own face on the blanket is the joke.
 - **Stop when.** The script says why the gift is there and the card passes. If the script cannot say it, shelve the script.
 

@@ -954,14 +954,22 @@
   },
   {
    "id": "premium-end-card",
-   "date": "2026-11-18",
-   "made": "The influencer-parody films ended on the painted blanket render, small and off-centre on a plain cream ground, with no brand mark or call to action",
+   "date": "2026-12-25",
+   "made": "The influencer-parody films ended on the painted blanket render, small and off-centre on a plain cream ground, with no brand mark or call to action (18 Nov). The card built for that note set a centred serif line and a spaced capital LINK IN BIO under a ringed icon; on 25 Dec he approved a rendered picture of a new layout for it",
    "words": [
-    "videos are great, I think the final frame just needs to be a lot more premium and have the heartside icon on it with a \"your dog's gifts for you, link in bio\" type CTA?"
+    "videos are great, I think the final frame just needs to be a lot more premium and have the heartside icon on it with a \"your dog's gifts for you, link in bio\" type CTA?",
+    "The rest you can upgrade"
    ],
    "category": "presentation",
-   "rule": "Ruling (Krish, 2026-11-18): a film's end card is premium and branded: the official icon's burgundy ground, the approved icon unaltered, the store's painted render centred and untouched (scale and push-in only), and a short serif line with a LINK IN BIO call to action, all inside the critical box (docs/briefs/2026-11-18-influencer/endcard.py).",
-   "check": "review: the last frame shows the official icon, the real render centred, and a call to action naming the bio link; nothing outside the critical box",
+   "rule": "Ruling (Krish, 2026-11-18), with the layout he approved from a rendered picture on 2026-12-25: a film's end card is premium and branded. The film's own painted picture fills the width at the top, pixels untouched (one even scale, a crop and a 1.00 to 1.04 push-in only), with the dog's face inside the critical box. Under it is a flat slab of the official icon's burgundy, with no glow, vignette or ring. On the slab, in Brygada 1918: the headline \"Your dog\u2019s gift for you.\", the line \"Link in bio\" in sentence case, and the approved icon unaltered. The words and the mark never move or scale, and all of them sit inside the critical box (docs/briefs/2026-11-18-influencer/endcard.py, layout `safe`; the picture he approved put them below the box, which stays as layout `pictured` until he chooses between the two). A bare painting is not the gift: the film still holds the real gift for at least 3 seconds before such a card (endings-land).",
+   "check": "code: tests/test_endcard.py holds the words, the mark and their boxes inside the critical box, the flat burgundy, the unaltered icon and picture, the push-in on the picture only, and refuses a card with no named face or a painting with no held gift before it; review: the last frame at full size",
+   "proved_by": [
+    "tests/test_endcard.py::test_the_default_card_keeps_its_words_and_mark_inside_the_critical_box",
+    "tests/test_endcard.py::test_the_picture_is_only_scaled_evenly_and_cropped_with_the_face_in_the_box",
+    "tests/test_endcard.py::test_only_the_picture_pushes_in",
+    "tests/test_endcard.py::test_it_never_guesses_where_the_face_is",
+    "tests/test_endcard.py::test_a_painting_never_takes_the_place_of_the_real_gift"
+   ],
    "applies_to": [
     "reel"
    ]
