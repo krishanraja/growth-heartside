@@ -102,7 +102,7 @@ def build(spec_path, preview=False):
     os.makedirs(os.path.join(build, 'assets', 'fonts'))
     shutil.copy(os.path.join(HF, folder, 'index.html'), build)
     shutil.copy(os.path.join(HF, 'node_modules', 'gsap', 'dist', 'gsap.min.js'), os.path.join(build, 'assets'))
-    shutil.copy(os.path.join(lock.LIB, 'fonts', 'Fraunces.ttf'), os.path.join(build, 'assets', 'fonts'))
+    shutil.copy(os.path.join(lock.LIB, 'fonts', 'Brygada1918.ttf'), os.path.join(build, 'assets', 'fonts'))
     # The product reaches Chrome already scaled to its first-frame rectangle the way factory/common.py scales it
     # (Pillow, Lanczos) and lossless, so Chrome draws it 1:1 there; measured on 15 Nov, letting Chrome downscale the
     # JPEG itself cost 3.3 dB on the product after encoding against the existing pipeline.

@@ -3,7 +3,7 @@
 Assets live outside git (this repository is public and the music is licensed). Point
 HEARTSIDE_ASSETS at a folder holding renders/ (the live store's renders), frames/
 (generated key frames), audio/ (licensed music, SFX and voice reads) and fonts/
-(Fraunces, Karla, Courier Prime, all OFL). It defaults to local/assets/library.
+(Brygada 1918, Karla, Courier Prime, all OFL). It defaults to local/assets/library.
 """
 import itertools, math, os, re, subprocess, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -31,9 +31,9 @@ BODY = bold(F('Karla.ttf', 44), 500)
 NAME = bold(F('Karla.ttf', 30), 800)
 TITLE = bold(F('Karla.ttf', 40), 800)
 MONO = F('CourierPrime.ttf', 46)
-SUPER = F('Fraunces.ttf', 80)
+SUPER = F('Brygada1918.ttf', 80)   # the brand's display face since 25 Dec 2026; its one axis is weight, 400 to 700
 try:
-    SUPER.set_variation_by_axes([72, 650, 50, 0])
+    SUPER.set_variation_by_axes([650])
 except Exception:
     pass
 SMALL = bold(F('Karla.ttf', 32), 700)

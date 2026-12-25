@@ -14,7 +14,7 @@ Each replaces the master's video from start to start+dur with CLIP from clip_in.
   - `caption`: Karla 800 in the dark rounded box, as _caption() lays it out.
 - The rest of the master's video and the whole audio track are kept byte for byte (stream copy), so the locked voice, music and timing are unchanged.
 
-Fonts come from HEARTSIDE_ASSETS/fonts, as for build.py (Anton, Karla, Fraunces, Courier Prime; all OFL).
+Fonts come from HEARTSIDE_ASSETS/fonts, as for build.py (Anton, Karla, Brygada 1918, Courier Prime; all OFL).
 
 The output is a candidate. It replaces a locked reel only after Krish locks it, and it must pass `factory/audit.py` and `factory/lock.py media` first.
 """
