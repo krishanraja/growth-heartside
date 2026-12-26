@@ -48,6 +48,12 @@ packs apart from makeyourmindup's (see `post` below).
         code, tracked profile link, or none) and the tracked profile URLs Krish
         can set. Exits non-zero while any row has no counted path, or when
         the file holds no posts. Read only.
+    python3 growth.py batch check BATCH.json
+        May this batch go to the scheduler? Refused whole unless every post is a
+        locked post whose exact file passes lock.py gate, has a counted route to
+        an order, and leaves its platform at five posts or fewer that New York
+        day (engine/batch_gate.py). Exits 1 when refused, 2 when unreadable.
+        Read only: it approves and schedules nothing.
     python3 growth.py codes [MANIFEST]
         Drafts the post-family discount code names for a sprint's buy and
         signature slots, as tracking words with no discount, and the
@@ -1983,6 +1989,7 @@ def main():
     lk = sub.add_parser('link'); lk.add_argument('url'); lk.add_argument('creative_id'); lk.add_argument('--platform')
     cd = sub.add_parser('codes'); cd.add_argument('manifest', nargs='?', default=os.path.join(HERE, 'factory/sprints/2026-11-S120.json'))
     pa = sub.add_parser('paths'); pa.add_argument('schedule')
+    ba = sub.add_parser('batch'); ba.add_argument('action', choices=['check']); ba.add_argument('file')
     c = sub.add_parser('check'); c.add_argument('file')
     s = sub.add_parser('post'); s.add_argument('file')
     r = sub.add_parser('read'); r.add_argument('--days', type=int, default=7); r.add_argument('--kind')
@@ -2052,6 +2059,9 @@ def main():
         except (OSError, ValueError, KeyError) as e:
             sys.exit(f'Not ready: {e}')
         return
+    if a.cmd == 'batch':
+        from engine import batch_gate
+        sys.exit(batch_gate.main(HERE, a.file))
     if a.cmd == 'paths':
         from engine import paths
         try:
