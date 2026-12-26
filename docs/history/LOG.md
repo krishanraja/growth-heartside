@@ -4,6 +4,16 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-26
+
+- reconciled at `6429da5`: fixed the audit (`where_too_many`) by merging three 25 Dec North Star bullets into one and rolling six older bullets out of "Where it is right now" into this log.
+- rolled from NOW.md: The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
+- rolled from NOW.md: A pull request that adds a font Krish banned now fails the check (`font-rule.json`, #185). Only the merge gate changed: the pause holds, and nothing here reaches the store or an audience. (2026-12-23)
+- rolled from NOW.md: The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. The joke lab now takes what a joke is aimed at from the reading's own target field, because the engine no longer returns it among the labels. Maintenance only while the site is paused: nothing here reaches the store or an audience. (2026-12-22)
+- rolled from NOW.md: The hourly store sync is prepared for a schedule pause; manual dispatch and all strict failure checks remain intact. No storefront, publishing, spending or order-workflow change. The daily personal posting calendar recurrence was ended on 22 December, with its prior schedule retained in the event description. (2026-12-22)
+- rolled from NOW.md: A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Only the merge gate changed: the pause holds, and nothing here reaches the store. The pinned humour engine moved to ec752c3 in the same change: the old pin had begun installing old code, which failed the required check on every pull request. (2026-12-22)
+- rolled from NOW.md: The Heartside storefront has been behind its password since 2026-12-16, and the site is paused by Krish's word of 2026-12-20. Shopify itself reports the password setting on and the plan active (read only, 21 Dec); every page lands on /password and the product reads answer HTTP 401, so all four gifts read "public catalog could not be checked". Until 19 Dec the runs stayed green and nobody was told. Since #172 `growth.py sync` prints its notes, `--strict` exits 3 when the store does not answer, `sync.yml` uses it, and the Control Center purchase hold names the cause. (2026-12-21)
+
 ## 2026-12-24
 
 - reconciled at `6a54906`: fixed the audit (`too_long`, `where_too_many`, `old_dated_claims`) by rolling five older bullets out of "Where it is right now" into this log and dropping three identical maintenance-only bullets of 22 Dec. Added the 23 Dec font-rule check.
