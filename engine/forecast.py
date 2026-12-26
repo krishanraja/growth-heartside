@@ -16,6 +16,7 @@ import math
 from . import attribution, engine_state, ledger, readers
 
 FRESH_DAYS = 7  # config/revenue-desk.json freshness_days; tests/test_forecast.py holds the two together
+VERSION = '1.62.0'  # the protocol version that added the forecast field and the reading_stale hold
 WEEKS = 4       # the North Star number is a trailing four weeks
 FACTORS = {
     'posts': 'posts a week that end on the real product',
@@ -129,12 +130,63 @@ def lines(out):
     return said
 
 
-def holds(db, now):
-    """One hold for every reading gone too old. A factor nobody ever read is a gap the Sunday report names, not a hold."""
+def number(value):
+    """A count as the report carries it: whole numbers as int, because Control Center hashes 1 where Python writes 1.0."""
+    return None if value is None else int(value) if float(value).is_integer() else round(value, 2)
+
+
+def objective(db, now, star):
+    """The same answer in the protocol's shape for organic_net_sales_usd (1.62.0, features.forecast), or None before the ladder
+    starts and in four weeks whose refunds outweigh the sales, which the field cannot carry.
+
+    It speaks about the four weeks the newest sales reading covers and this week's step, both in the objective's own unit.
+    One number missing or too old is null and the answer unknown. The words carry no amount of money: this repository is public."""
+    today = now.astimezone(engine_state.LONDON).date()
+    needed = next((v for d, v in reversed((star or {}).get('ladder') or []) if d <= today), None)
+    if needed is None:
+        return None
+    sales, found = attribution.latest(db), inputs(db, now)
+    if sales and sales['organic']['net_sales'] < 0:
+        return None
+    fresh = bool(sales) and age(sales['observed_at'], now) <= FRESH_DAYS
+    end = dt.date.fromisoformat(sales['end']) if fresh else today
+    out = forecast(found, now)
+    value = lambda k: out['factors'][k]['value']
+    said = {'from': (end - dt.timedelta(weeks=WEEKS)).isoformat(), 'to': (end - dt.timedelta(days=1)).isoformat(), 'needed': number(needed),
+            'happened': number(sales['organic']['net_sales']) if fresh else None}
+    if out['four_weeks_usd'] is None or not fresh:
+        gaps = [] if fresh else ['Sales from organic posts have ' + ('not been read for more than a week.' if sales else 'never been read here.')]
+        for keys, words in ((out['unread'], 'Not read yet: '), (out['stale'], 'Read too long ago: ')):
+            if keys:
+                gaps.append(words + '; '.join(FACTORS[k] for k in keys) + '.')
+        views = value('views') if 'views' in out['factors'] and 'views' not in out['stale'] else None
+        return {**said, 'reaches': 'unknown', 'basis': ' '.join(gaps)[:1000], 'inputs': [{'measure': FACTORS['views'], 'needed': None, 'happened': number(views)}]}
+    views = WEEKS * value('posts') * value('views')
+    taps = views * value('us_share') * value('tap_rate')
+    basis = (f"{value('posts'):,.4g} posts a week at {value('views'):,.4g} views each is {views:,.0f} views in four weeks. That is about {taps:,.1f} "
+             f"visits from the US and {taps * value('conversion') * value('counted_share'):,.2f} orders the engine can count. "
+             'Dollars per order are in the sum and left out of this line, which is public.')
+    per_view = WEEKS * weekly({**{k: value(k) for k in FACTORS}, 'views': 1})
+    said.update(reaches='yes' if out['four_weeks_usd'] >= needed else 'no', basis=basis)
+    if per_view:
+        said['inputs'] = [{'measure': FACTORS['views'], 'needed': math.ceil(needed / per_view), 'happened': number(value('views'))}]
+    return said
+
+
+def holds(db, now, coded=False):
+    """One hold for every reading gone too old. A factor nobody ever read is a gap the Sunday report names, not a hold.
+
+    `coded` is features.reading_stale (1.62.0): the sales reading then has its own hold, which names the objective and its
+    age in days, or null when it was never read."""
     old = [f'{FACTORS[k]}, {n} days' for k, n in forecast(inputs(db, now), now)['stale'].items()]
-    line = sales_age(db, now) if attribution.latest(db) else None
+    sales, line, own = attribution.latest(db), sales_age(db, now), []
+    if coded and line:
+        own = [{'reason': 'reading_stale', 'objective_key': engine_state.NORTH_STAR_OBJECTIVE,
+                'age_days': age(sales['observed_at'], now) if sales else None, 'detail': f'{line} A reading counts for {FRESH_DAYS} days.'}]
+    if coded or not sales:
+        line = None
     if not old and not line:
-        return []
-    return [{'reason': 'A reading is too old to forecast from',
+        return own
+    return own + [{'reason': 'A reading is too old to forecast from',
              'detail': ' '.join(filter(None, [line, 'Read too long ago: ' + '; '.join(old) + '.' if old else None,
                                               f'A reading counts for {FRESH_DAYS} days.']))[:1000]}]

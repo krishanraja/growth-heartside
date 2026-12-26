@@ -2,11 +2,12 @@
 import copy
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
 
-from engine import autonomy, readers, control_center, ledger, operations, pause, protocol
+from engine import attribution, autonomy, forecast, readers, control_center, ledger, operations, pause, protocol
 from tests.test_pause import HELD, PAUSED, write
 from tests import test_protocol
 from tests.test_protocol import DIRECTIVE, SCHEMA, STATE, validate
@@ -309,6 +310,38 @@ class DailyReportTests(test_protocol.ReportTests):
         self.assertEqual(validate(SCHEMA, report), [])
         self.assertEqual([(r['reach'], r['sends'], r['saves']) for r in report['post_metrics']], [(90, 2, None)])
         self.assertNotIn('post_metrics', self.build_at(now, [], capabilities={}))
+
+    def test_the_forecast_and_an_old_reading_go_only_where_control_center_takes_them(self):
+        served = {'forecast': True, 'reading_stale': True}
+        for name in ('docs/NORTH_STAR.md', 'config/pause.json'):
+            (self.root / name).parent.mkdir(exist_ok=True)
+            (self.root / name).write_text((ROOT / name).read_text(encoding='utf-8'), encoding='utf-8')
+
+        def number(observed, net, **capabilities):
+            attribution.store(self.db, 'trailing_28d', {'start': '2026-12-21', 'end': '2027-01-18', 'timezone': 'Europe/London',
+                                                        'organic': {'orders': 2, 'net_sales': net}}, observed)
+            report = self.build_at(NOW, [], capabilities=capabilities)
+            self.assertEqual(validate(SCHEMA, report), [])
+            return report, report['objectives'][-1].get('forecast'), [h for h in report['holds'] if h['reason'] == 'reading_stale']
+
+        old = (NOW - dt.timedelta(days=9)).isoformat()
+        report, ahead, stale = number(old, 100.0, **served)
+        self.assertEqual((report['schema_version'], ahead['happened'], ahead['reaches']), ('1.62.0', None, 'unknown'))
+        self.assertEqual([(h['objective_key'], h['age_days']) for h in stale], [('organic_net_sales_usd', 9)])
+        self.assertIn('paused', report['holds'][0]['reason'])  # the pause still leads; the old reading sits beside it
+        report, ahead, stale = number(old, 100.0)
+        self.assertEqual((ahead, stale, report['schema_version'] == '1.62.0'), (None, [], False))
+
+        fresh = NOW.isoformat()
+        for factor, value in {'posts': 10, 'views': 1000, 'us_share': .5, 'tap_rate': .01, 'conversion': .02, 'counted_share': 1}.items():
+            forecast.record(self.db, {'factor': factor, 'value': value, 'as_of': fresh, 'source': 'synthetic'})
+        report, ahead, stale = number(fresh, 100.0, **served)
+        self.assertEqual((ahead['from'], ahead['to'], ahead['happened'], ahead['reaches'], stale), ('2026-12-21', '2027-01-17', 100.0, 'no', []))
+        self.assertNotIn('$', ahead['basis'])
+        self.assertEqual(ahead['inputs'][0]['needed'], math.ceil(ahead['needed'] / .2))
+        forecast.record(self.db, {'factor': 'views', 'value': 10 ** 6, 'as_of': fresh, 'source': 'synthetic'})
+        self.assertEqual(number(fresh, 100.0, **served)[1]['reaches'], 'yes')
+        self.assertIsNone(number(fresh, -5.0, **served)[1])
 
 
 class Paged:

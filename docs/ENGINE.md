@@ -318,6 +318,11 @@ it and writes `forecast.json`. It reads dollars per order from the attribution r
 imported reports; the other factors arrive as operator events of type `forecast`. One factor unread, or read more than
 7 days ago, makes the answer unknown. A reading that has gone too old is one hold in the daily report.
 
+Where Control Center serves `features.forecast` and `features.reading_stale` (protocol 1.62.0), the daily report also puts
+the forecast on `organic_net_sales_usd`: this week's step, the newest four weeks of sales, and whether the present pace
+reaches the step. Any number not read is null and the answer is unknown. Its words name no amount of money. Sales read more
+than 7 days ago, or never, become the hold `reading_stale`, which sits after the pause hold and never replaces it.
+
 ## Boost audit
 
 `python3 growth.py ads audit [--traffic FILE] [--boosts FILE] [--json]` checks every imported `boost` record
