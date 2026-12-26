@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The daily report now reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
 - The North Star file now names the goal of Krish's that this repository serves, says in one line what the repository is there for, and uses plain sentences for both. The number was kept and its date moved from 28 December 2026 to 29 March 2027 by Krish's ruling of 25 December 2026, with new weekly steps from 28 December; the missed date and the last reading stay in `docs/NORTH_STAR.md`. (2026-12-25)
 - The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
 - A new plan this engine puts on Krish's list is now titled "A new route to the number". It says how far the reading is from this week's target, then the first step. The plan and the report's lines no longer use a word that grades the number. No target, date, reading or level changed, the pause holds, and nothing here reaches the store or an audience. (2026-12-25)
@@ -55,6 +56,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-26 The shop has been paused since 20 December, but no code read the pause, so the daily run still asked Krish for work that cannot sell.
 - 2026-12-24 Current documents were read against the code and corrected, and README.md now lists every current one. Nothing reaches the store, an audience or a schedule. (2026-12-24)
 - 2026-12-22 Every pull request now installs the pinned humour engine and runs the two joke lab tests that need it. They had been skipped, so a pin that did not install or no longer fitted could have merged on green. The tests make no paid call.
 - 2026-12-22 The Wednesday Answers brief keeps the exact address of a site fix that names a file, such as /llms.txt or a page's Markdown copy; it used to drop the address. That fix was written on 15 December and missed its pull request by two minutes. Its address pattern could hang on a long bad address, so it was tightened before it went in, with a test. The Control Center protocol copy is 1.61.0, which changes no report field this engine sends, and the humour engine pin moved to that repository's main of 22 December. Nothing keeps these two copies in step by itself.
@@ -66,12 +68,12 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
+- Next (2026-12-26): Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Still to rewrite:** `PLAYBOOK.md` and `STRATEGY.md` carry a 29 Oct banner saying heartside's canon wins; their Biscuit-era passages are still there and are A1's housekeeping item (section 7). Until that pull request lands, follow heartside's canon and copy nothing from them.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-25): recalibration proposed. The storefront pause prevents organic revenue, so no weekly step can be met until Krish reopens the store. The size and the new date are his ruling of 25 December and stand.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 
