@@ -3,6 +3,11 @@
 Newest first. Record his words with the date, then change the job file and
 `automations.json` together.
 
+- 2026-12-26: The code reads the pause. Krish asked for the growth engines' build plan in full ("Build the full plan for everything, all of it."), and for held and paused engines chose "Readiness behind the holds." His pause of 20 December ("Heartside site is paused till further notice") stands exactly as it was; until today only the documents carried it, so the daily run still put asks on his list.
+  - `config/pause.json` and `engine/pause.py`: the daily report says the pause first, proposes only the reopening step, which is advice and not an ask, and counts everything else behind one hold. Every scheduled pack's headline opens with the pause. A file that cannot be trusted counts as a pause. An engine he has held in Control Center proposes nothing at all.
+  - `review/queue.json`: three asks whose moment passed are marked `lapsed` with the reason (`d6-pinterest-lane`, `d11-late-gift`, `sunday-plan-or-target`). A lapsed ask is never his answer; an answer he already gave to one still shows as his.
+  - `docs/GET-GOING.md` gains Steps 8 to 16, the plan's work for this engine. No job, schedule or `automations.json` entry changed. Nothing was posted, sent or spent.
+
 - 2026-11-17: The humour engine on call. Krish asked "does heartside know to consult with the humour engine as and when it needs to double check things?" and, told it only did inside a joke lab run, said "yes".
   - `factory/jokelab.py` gains `check` (any lines, on a named surface: line, caption, comment or gift note), `compare` (two versions) and `doctor` (reachability, no model call). Unavailable exits 2 and is never a pass.
   - `AGENTS.md` says when to consult it: before a caption, comment batch or gift note reaches the review board, after any change of words in a build, and when the judge and the session disagree. `factory/README.md` documents it; `tests/test_jokelab.py` covers each exit and that the token never prints.

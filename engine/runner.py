@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from . import ad_audit, ai_answers, assets, dashboard, insights, ledger, media, offers, review, retention, social
+from . import ad_audit, ai_answers, assets, dashboard, insights, ledger, media, offers, pause, review, retention, social
 
 # A failed job's reason is printed in the public Actions log, so it is cut down to the engine's own words.
 REDACT = (
@@ -363,6 +363,8 @@ def run_job(root, growth, job, day):
             result = {'outreach_sent': 0, 'verified_creator_profiles': 0, 'research_access': 'not_available_to_hosted_runner'}
         else:
             raise ValueError('unknown scheduled job')
+        if stopped := pause.current(root):  # AGENTS.md: "say the pause first in every report"
+            pack['headline'] = pause.headline(stopped, pack['headline'])
         errors = growth.check_pack(pack, state.get('price_points', []), state=state)
         if pack.get('production'):
             errors += media.verify(root, pack['production'], pack)

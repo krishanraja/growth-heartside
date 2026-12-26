@@ -1578,6 +1578,14 @@ def self_test():
         t(f'config/revenue-desk.json: {problem}' if problem else 'config/revenue-desk.json parses and names only real functions',
           problem is None)
 
+    # The pause (config/pause.json; AGENTS.md's first paragraph): the file is here and can be trusted, so a report never
+    # falls back to asking because it went missing, and only his recorded words can end a pause.
+    from engine import pause
+    pause_file = os.path.join(HERE, pause.PATH)
+    t('config/pause.json exists', os.path.isfile(pause_file))
+    pause_problem = pause.problem(json.load(open(pause_file, encoding='utf-8')))
+    t(f'config/pause.json: {pause_problem or "carries his words, the day and the one step that ends the pause"}', pause_problem is None)
+
     cid = 'IG_EMO_REEL_C01_H03_V1_20261019'
     link = tracked('https://heartside.io/?view=gifts', cid)
     t('a tracked link is built from the creative id', link ==

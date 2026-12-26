@@ -72,6 +72,20 @@ The live report of 2026-10-19 was `held`:
 - [x] **Step 7 (protocol 1.20.0, added 2026-11-11).** Krish's instruction and the engine's state: read the directive's `krish_instruction` and ack it `received` by id only, with its activity line first; report `priorities`, `obsessions` and `next_steps` from this repository's own files, only when the directive says `features.engine_state`, at `schema_version: "1.20.0"`; and make every wake's `run_id` unique with the GitHub run id. Proved against the stand-in (`tests/test_engine_state.py`): an instruction present, absent, held, a second wake the same day, and the words never in a report, an ack, the output or a file.
   Done 11 Nov, at Krish's request in an interactive session ("Get building"). Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next steps and outstanding items feed live across Control Centre, and Krish instructs each engine with his next best action, which starts it.
 
+**Added 26 December 2026** from Krish's build plan for the growth engines: "Build the full plan for everything, all of it." For a paused engine he chose "Readiness behind the holds.": each step below makes the day the shop reopens productive, and none of them ends the pause, posts, sends or spends.
+
+- [x] **Step 8.** The pause the code reads. `config/pause.json` holds his words, the day and the one step that ends the pause; `engine/pause.py` reads it. While it stands the Control Center report says the pause first, proposes only that step and counts the rest behind one hold, and every scheduled pack's headline opens with the pause. An ask whose date passed is marked `lapsed` in `review/queue.json` and is never recorded as his answer. A session sets `paused` to false only with his words under `reopened`. Proved by `tests/test_pause.py`.
+- [ ] **Step 9 (part of Step 1).** A gate on every batch of posts: refuse one whose posts lack a lock or a counted route to an order, or that puts more than five a day on one platform. Proved when it refuses `docs/social/2026-11-18-buffer-week.json`.
+- [ ] **Step 10.** Seven Meta checks, each unknown until someone reads it, and the Sunday job passing the traffic file to the audit. The reading itself waits for a person signed in to Events Manager.
+- [ ] **Step 11.** The weekly forecast in the Sunday report, from the 13 November sum, answering "unknown" for any input nobody read, and a hold for a reading past its freshness limit.
+- [ ] **Step 12.** Take account identifiers out of the boost notes, take the retired host out of `PLAYBOOK.md` and `STRATEGY.md`, mark the superseded $250 test, and check for identifiers in the self-test.
+- [ ] **Step 13.** One brief for the shop's own session in `docs/briefs/`: cart recovery emails, reviews, referral, add-ons and a payments readback.
+- [ ] **Step 14.** Readers proved on fixtures: post readings at 24 hours, 72 hours and 7 days, shop visits and carts, where unread is never zero. Live reads wait for a Buffer key and a wider Shopify permission, both Krish's.
+- [ ] **Step 15.** A counted route to an order for every post: discount codes by family of posts, and a refusal of "Link in bio" where no profile link is on record. Using it waits for Krish to set the profile links and create the codes.
+- [ ] **Step 16 (waits for Krish).** The creators, radar and store jobs back on the schedule. Nothing is built until he answers the ask `heartside:ask:d1-creators-by-rule`.
+
+Step 4 is built last, once he reopens the shop.
+
 ## Checks
 
 `python growth.py --self-test`, `python -m unittest discover -s tests -v`, the `automations.json` check.

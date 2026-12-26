@@ -68,6 +68,13 @@ def _problem(item):
     if answer is not None and not (isinstance(answer, dict) and answer.get('decision') in ('approved', 'declined', 'done')
                                    and all(answer.get(k) for k in ('decided_at', 'applied_on', 'where'))):
         return 'an applied answer records decision, decided_at, applied_on and where'
+    lapsed = item.get('lapsed')
+    if lapsed is not None:
+        if not (isinstance(lapsed, dict) and DAY.match(str(lapsed.get('on', ''))) and isinstance(lapsed.get('why'), str)
+                and lapsed['why'].strip() and len(lapsed['why']) <= 300):
+            return 'a lapsed ask records the day (on) and why it can no longer be answered, up to 300 characters'
+        if answer is not None:
+            return 'an ask he answered is recorded under answer, never as lapsed'
     return None
 
 
@@ -81,13 +88,24 @@ def payload_sha256(item):
     return hashlib.sha256(_canonical(body).encode()).hexdigest()
 
 
-def open_items(items):
+def unanswered(items):
+    """Asks with no answer recorded, the lapsed ones included: his answers are read back for all of them."""
     return [i for i in items if i.get('answer') is None]
 
 
+def open_items(items):
+    """Asks that may still be put to him: no answer recorded, and not lapsed."""
+    return [i for i in unanswered(items) if i.get('lapsed') is None]
+
+
+def lapsed(items):
+    """Asks time or a later ruling settled, as {id: why}. They are taken back, and never recorded as his answer."""
+    return {i['id']: i['lapsed']['why'] for i in unanswered(items) if i.get('lapsed') is not None}
+
+
 def since(items, now):
-    """The time to read decisions from: the oldest open ask's day, or None when nothing is open."""
-    days = [i['asked_on'] for i in open_items(items)]
+    """The time to read decisions from: the oldest unanswered ask's day, or None when every ask has its answer."""
+    days = [i['asked_on'] for i in unanswered(items)]
     return min(days) + 'T00:00:00Z' if days else None
 
 
@@ -101,10 +119,12 @@ def latest(decisions):
 
 
 def to_apply(items, decisions):
-    """Open asks Krish answered on their current words, by id. His words never leave Control Center here."""
+    """Unanswered asks Krish answered on their current words, by id. His words never leave Control Center here.
+
+    A lapsed ask counts too: an answer he gave before it lapsed is still his, and is never dropped."""
     found = latest(decisions)
     out = []
-    for item in open_items(items):
+    for item in unanswered(items):
         d = found.get(item['id'])
         if d and d.get('decision') in ('approved', 'declined', 'done') and d.get('payload_sha256') == payload_sha256(item):
             out.append({'id': item['id'], 'decision': d['decision'], 'decided_at': d.get('decided_at'), 'amended': bool(d.get('amended'))})
@@ -127,6 +147,12 @@ def proposals(items, decisions, limit):
     return out[:limit]
 
 
+def waiting(items, decisions):
+    """The open asks he has not answered yet, which is what a pause holds."""
+    answered = {a['id'] for a in to_apply(items, decisions)}
+    return [i for i in open_items(items) if i['id'] not in answered]
+
+
 def line(applying):
     if not applying:
         return 'Answers to apply: 0.'
@@ -138,7 +164,7 @@ def status(root, decisions):
     """The session start read: what is open, and each answer still to apply (or that decisions were unread)."""
     items = load(root)
     open_ = open_items(items)
-    lines = [f'{len(open_)} open ask(s) in {PATH}, {len(items) - len(open_)} applied.']
+    lines = [f'{len(open_)} open ask(s) in {PATH}, {len(items) - len(unanswered(items))} applied, {len(lapsed(items))} lapsed.']
     if decisions is None:
         lines.append('Decisions unread: no answer is known, so none is applied. Read them with the engine token (growth.py cc queue).')
     else:
