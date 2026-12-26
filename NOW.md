@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The shop has one brief for what happens after a first visit: cart emails, reviews, sharing from the free card, a second gift, and counts that prove the till works. Nothing in it is switched on. (2026-12-26)
 - The playbook and strategy follow heartside's current canon, advertising account numbers are out of the public notes, and no caption can say that a person checks every order, because heartside says that is not what happens. (2026-12-26)
 - The Sunday report opens with a forecast from the sum of 13 November. Every factor but the sales reading is still unread, so the first one will say unknown and name what is missing. (2026-12-26)
 - The boost audit has seven more checks on whether Meta's numbers can be believed, and the Sunday job reads the stored sessions by channel. Nobody has read Events Manager yet, so all seven report unknown. (2026-12-26)
