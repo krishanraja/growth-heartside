@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The daily report can now tell Control Center whether the present pace reaches this week's step, and how old the sales reading is. The protocol copy is 1.62.0, byte for byte. (2026-12-26)
 - Every post now needs a route an order can be traced through. There are eight codes to create instead of 60, and the batch check refuses a Link in bio that leads nowhere. Nothing is switched on. (2026-12-26)
 - The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts. Nothing reads by itself until Krish adds a Buffer key, and the shop is paused. (2026-12-26)
 - The shop has one brief for what happens after a first visit: cart emails, reviews, sharing from the free card, a second gift, and counts that prove the till works. Nothing in it is switched on. (2026-12-26)
