@@ -201,6 +201,8 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 | 24 December | Four of Krish's rules claimed code that did not exist | `python growth.py --self-test` |
 | 20 to 26 December | The shop was paused and the daily run still put asks on Krish's list | `python -m unittest tests/test_pause.py` |
 | 18 November | 105 posts scheduled with no lock, review or path check | `python -m unittest tests/test_batch_gate.py`: `growth.py batch check` refuses that file. A person runs it; the go-live step, still switched off, runs it on every batch |
+| 24 December | The copy check passed "a person checks every portrait", which is not what happens | `python -m unittest tests/test_claims.py` |
+| 5 November to 26 December | Advertising account and pixel numbers sat in a public note | `python growth.py --self-test` |
 | 18 November | Captions said "Link in bio" with no tracked or working link | no check yet |
 | 18 November | Food vanished and heads turned wrongly in finished clips | no check yet: a person watches each clip |
 
@@ -209,5 +211,4 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 - Reopening the shop. Krish's move: nothing here can sell while it is locked.
 - A tracked link in each profile. Krish's move: a few minutes on his phone, no cost.
 - Today's judge has not been scored on the 28. The next session he starts, on the plan already paid for.
-- The rules still name Biscuit, the retired host, in [the playbook](../PLAYBOOK.md) and [the strategy](../STRATEGY.md); both say so at the top. A session's move, listed in [A1](plans/A1.md), section 7.
 - F01 was edited on 4 November, the day after its lock (`factory/specs/F01.json`; A1, D15). Krish's move, only if F01 is to go out again: lock the version now in the file.

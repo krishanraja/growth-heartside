@@ -37,7 +37,7 @@ Engines merge what they read about "Heartside" from many places. Every surface u
 - **Proof points:**
   - Buddy, Heartside's host, gathers a photo of the dog and a few answers in a short chat;
   - every gift is artwork only, with no words printed on it; the short note from the dog, signed "Love, [dog]" with a paw, comes in the box and on a free digital card (heartside, Ruling, Krish, 2026-10-31);
-  - a person checks every order before it prints;
+  - the buyer sees the painting before paying (never that a person checks every order: heartside's sell sheet, 24 December, says that is not what happens);
   - US only.
 - **Prices:** mug $45, blanket $129, portrait $59 unframed or $119 framed. Live offers: 15% off two gifts and 20% off three or more, and the $29 Artist's touch add-on (heartside `docs/ECONOMICS.md`).
 - **Not a fact to state:** free shipping to every US address. Heartside's ECONOMICS says its qualified US shipping discount must not be generalized from one quoted destination.

@@ -32,8 +32,9 @@ heartside repository.
    Note:
    - anything slow, confusing or broken;
    - any cost that first appears late;
-   - whether the order-by date, free US shipping, "a real person checks
-     every order" and krish@heartside.io are visible before checkout;
+   - whether free US shipping, the refund or remake promise and
+     krish@heartside.io are visible before checkout, and whether any page
+     still says a person checks every order, which is not true;
    - whether the utm tags survive to the cart.
 
    Diagnose each page with the persuasion chain

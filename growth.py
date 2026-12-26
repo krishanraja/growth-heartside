@@ -399,7 +399,7 @@ HY = r'[\s-]'
 DEAL_CUE = r'(?:\d\s?%|\boff\b|\bsave[sd]?\b|\bsavings?\b|\bdeals?\b|\bsales?\b|\boffers?\b|\bspecials?\b|\bdiscount\w*)'
 # The broader words are claims only about a product: "The softest spot on the couch is mine." is the dog talking.
 PRODUCT = re.compile(r'\b(?:mug|blanket|portrait|(?<!paw )print|gift|sherpa|canvas|frame|ceramic|card)s?\b', re.I)
-HANDMADE = 'says handmade or hand-painted: the painter is an AI artwork system and a person checks it (heartside SELLING.md)'
+HANDMADE = 'says handmade or hand-painted: the painter is an AI artwork system (heartside SELLING.md)'
 QUALITY = 'claims physical quality heartside has not inspected yet (say "printed and shipped by Printful"; SELLING.md)'
 CLAIMS = [
     (re.compile(r'\b' + H + r'(?:made|crafted|painted|drawn|illustrated|sketched|finished)\b'
@@ -1068,6 +1068,13 @@ AD_CLAIM_RULES = {
                               r'|\bcompetitors?\b', re.I),
     'not-a-real-customer': re.compile(r'\b(?:verified (?:buyers?|purchases?|reviews?)|real customers?|customer (?:photos?|reviews?|stor(?:y|ies))'
                                       r'|testimonials?|as seen on)\b', re.I),
+    # heartside docs/SELLING.md, 24 Dec 2026: ordinary orders are confirmed with nobody looking. Krish decides before the shop reopens.
+    'person-checks': re.compile(
+        r"(?<!my )\b(?:person|human|people|someone|somebody|we|team|artist)\b(?:\s+\w+){0,2}\s+(?:checks?|reviews?|inspects?|approves?|looks? (?:at|over))\s+"
+        r"(?:over\s+)?(?:every|each|all|your)\s+(?:\w+\s+){0,2}(?:orders?|gifts?|designs?|portraits?|paintings?|mugs?|blankets?|prints?)\b"
+        r"|\b(?:orders?|gifts?|designs?|portraits?|paintings?|mugs?|blankets?|prints?)\s+(?:is|are|gets?)\s+(?:\w+\s+)?"
+        r"(?:checked|reviewed|inspected|approved)\s+by\s+(?:an?\s+|our\s+)?(?:\w+\s+)?(?:person|human|people|team|artist)\b"
+        r"|\bhuman[- ](?:checked|reviewed|check|review)\b", re.I),
 }
 AD_CLAIM_WHY = {
     'personal-attribute': 'says or suggests it knows the reader\'s personal circumstances (health, body, money, relationships), which a caption that may be boosted never does (growth.py claims)',
@@ -1075,6 +1082,7 @@ AD_CLAIM_WHY = {
     'dog-health': 'claims a gift helps a dog\'s health or behavior, or that a vet backs it: Heartside sells gifts, never remedies (growth.py claims)',
     'other-brand': 'names or beats another brand: a caption compares the gift with nothing but the dog\'s own life (growth.py claims)',
     'not-a-real-customer': 'presents a customer, review or testimonial Heartside does not have, which no AI person ever stands in for (AGENTS.md rule 4; growth.py claims)',
+    'person-checks': 'says a person checks the orders: heartside\'s sell sheet says that is not what happens (docs/SELLING.md, 24 December 2026; growth.py claims)',
 }
 AD_CLAIMS = [  # (id, the claim, verdict, held by, fails, passes)
     ('price', 'A price', 'Only a live store price or a canon price, or a sum of two', 'code: PRICE (problems)',
@@ -1091,8 +1099,10 @@ AD_CLAIMS = [  # (id, the claim, verdict, held by, fails, passes)
      'We ship to Canada too.', 'We ship to US addresses.'),
     ('proof', 'Reviews, ratings, rankings or counts', 'Never invented', 'code: FAKE_PROOF',
      'Loved by thousands of dog parents.', 'Made from a photo of your dog.'),
-    ('handmade', 'Handmade or a human artist', 'Never: an AI artwork system paints, a person checks', 'code: CLAIMS',
-     'Each portrait is hand-painted.', 'A person checks every portrait before it prints.'),
+    ('handmade', 'Handmade or a human artist', 'Never: an AI artwork system paints', 'code: CLAIMS',
+     'Each portrait is hand-painted.', 'You see the painting before you pay.'),
+    ('person-checks', 'A person checking orders', 'Never, until heartside puts a person back before printing', 'code: AD_CLAIM_RULES',
+     'A real person checks every order before it prints.', 'You see the painting before you pay.'),
     ('quality', 'Physical quality', 'Never until heartside has inspected it', 'code: CLAIMS',
      'A premium blanket built to last.', 'Printed and shipped by Printful.'),
     ('words-on-gift', 'Words printed on a gift', 'Never: every gift is artwork only, the note comes in the box', 'code: WORDS_ON_GIFT',
@@ -1122,6 +1132,16 @@ AD_CLAIMS = [  # (id, the claim, verdict, held by, fails, passes)
      'review: both yeses on the post\'s Schedule row before it is marked approved', '', ''),
     ('gifted', 'A creator\'s gifted post', 'Always disclosed as gifted (rule 7)', 'review: before the creator note goes', '', ''),
 ]
+
+
+# This repository is public: an advertising account, campaign, ad or pixel is named in words, never by its number.
+# A public post's address keeps its number, because anyone can already read it.
+ACCOUNT_NUMBER = re.compile(r'\bact[=_]\d{6,}|\b(?:business|selected_\w+|pixel|ad_?account)_ids?=\d+'
+                            r'|\b(?:accounts?|business|campaign|ad(?: set)?|pixel|dataset|post)\s+(?:id:?\s+|number\s+)?\d{12,}\b', re.I)
+
+
+def account_identifiers(text):
+    return [m.group(0) for m in ACCOUNT_NUMBER.finditer(text or '')]
 
 
 def ad_claim_problems(text):
@@ -1883,6 +1903,15 @@ def self_test():
         data = open(path, 'rb').read() if os.path.isfile(path) else None
         t(f'{entry["repository_path"]} matches its manifest bytes and SHA-256',
           data is not None and len(data) == entry['bytes'] and hashlib.sha256(data).hexdigest() == entry['sha256'])
+    named = []
+    for base, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if d not in ('.git', 'local', 'node_modules', 'tests', '__pycache__')]
+        for f in files:
+            if f.endswith(('.md', '.json', '.yml', '.csv', '.txt')):
+                path = os.path.join(base, f)
+                if account_identifiers(open(path, encoding='utf-8', errors='ignore').read()):
+                    named.append(os.path.relpath(path, HERE))
+    t('no file names an advertising account, campaign or pixel by its number: ' + ', '.join(named), not named)
     t('knowledge/COPY-DOCTRINE.md has no em dash', '\u2014' not in open(os.path.join(HERE, 'knowledge/COPY-DOCTRINE.md'), encoding='utf-8').read())
     ignored = open(os.path.join(HERE, '.gitignore')).read()
     t('local/ is never committed (the repository is public)', re.search(r'^/?local/?$', ignored, re.M) is not None)
