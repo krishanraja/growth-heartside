@@ -37,7 +37,9 @@ CANON = [
     "Roast. A tone where the dog teases the person it loves, with affection: who throws the ball badly, who steals the couch. It is shareable and funny, and it is never cruel.",
     "The gift from the dog. People already sign cards \"from the dog\", and Heartside makes that real for partners, parents, best friends and dog moms and dads.",
     "Fast and easy on a phone. One photo, a few taps, and the painting is ready in about a minute. You see it before you pay.",
-    "A person checks every order. The AI never has the last word: a human reviews each design before it prints.",
+    "Help from a real person: someone from the team replies by email within 6 hours.",
+    "My person checks every gift for treats first.",
+    "A person looks first only when the order carries an Artist's touch.",
     "Christmas is sorted if they order by December 4, with free shipping.",
     "Printed and shipped by Printful.",
     "I hear your car long before anyone else.",
@@ -218,6 +220,23 @@ class ClaimsTests(unittest.TestCase):
                 errors = growth.check_pack({**pack, 'items': [{'platform': 'instagram', 'creative_id': cid, 'text': line}]},
                                            [12.0, 29.0, 45.0, 59.0, 119.0, 129.0])
                 self.assertTrue(any(rule in e for e in errors), (rule, line))
+
+    def test_nobody_is_said_to_check_the_orders(self):
+        refused = ['A real person checks every order before it prints.', 'A person checks every order. The AI never has the last word.',
+                   'A human reviews each design before it prints.', 'Every order is checked by a person.', 'Your painting is reviewed by our team.',
+                   'Our team looks over every portrait.', 'We check every order by hand.', 'Human-checked before it ships.']
+        for line in refused:
+            self.assertTrue(growth.problems({'platform': 'instagram', 'text': line}), line)
+        for line in ('Help from a real person: someone from the team replies by email within 6 hours.', 'My person checks every gift for treats first.',
+                     'You see the painting before you pay.', "A person looks first only when the order carries an Artist's touch."):
+            self.assertEqual(growth.ad_claim_problems(line), [], line)
+
+    def test_an_account_number_is_found_and_a_public_post_is_not(self):
+        for text in ('pixel 1234567890123456', 'ad set 120000000000000001', 'https://x.example/manage?act=12345678&business_id=9', 'act_1234567890',
+                     'account 28000000000000000', 'dataset ID: 1234567890123'):
+            self.assertTrue(growth.account_identifiers(text), text)
+        for text in ('https://www.facebook.com/reel/1436823424745766/', 'https://www.tiktok.com/@yourdoghasnotes/video/7706826863389216030', 'the pixel is live', 'ad set 2'):
+            self.assertEqual(growth.account_identifiers(text), [], text)
 
     def test_an_invented_rating_or_customer_count_is_refused(self):
         for line in ('Rated 4.9 stars by dog moms.', 'Over 500 dog parents have ordered.'):

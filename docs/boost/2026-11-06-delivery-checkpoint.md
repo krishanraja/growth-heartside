@@ -6,7 +6,7 @@ Audience growth owns paid measurement following Krish's delegated ownership upda
 
 ## Fresh Ads Manager reading
 
-Read the exact selected ad 120254833023860341, ad set 120254833023880341, campaign 120254833023870341 in account 28396900196669789. Native date filter changed from last 30 days ending November 5 to Today November 6, London time. Report read in this session; use the chat tool timestamps for exact retrieval time.
+Read the exact selected ad, its ad set and its campaign in the Heartside ad account. Their numbers were taken out on 26 December 2026, because this repository is public. Native date filter changed from last 30 days ending November 5 to Today November 6, London time. Report read in this session; use the chat tool timestamps for exact retrieval time.
 
 - Delivery Active, enabled.
 - Lifetime budget USD 25.00.

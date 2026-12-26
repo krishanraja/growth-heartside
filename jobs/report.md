@@ -42,7 +42,7 @@ Kind `report`. Part 7 in `PLAYBOOK.md`. Time for Krish: about 15 minutes.
    6. Which channel helped sales that last-click hides?
    7. Which creative family deserves ten derivatives?
    8. Which work took time and moved nothing?
-   9. Can the human check keep up with next week's target?
+   9. Is any order waiting on a person, and since when?
    10. What single constraint limits growth now: attention, traffic, offer,
        conversion, trust, economics or fulfillment?
 4b. **What worked, what did not, and why** (Ruling, Krish, 2026-11-15: "this full closed loop autonomous

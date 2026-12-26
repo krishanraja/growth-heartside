@@ -16,8 +16,8 @@ open analytics and reports, and copy numbers out. You may **never**:
   Schedule, Save, Install, Add app, Confirm, Approve, Fulfill, Refund,
   Archive, Delete or Pay;
 - **confirm, edit or cancel a Printful order, or place a Shopify order.**
-  Printful is set to manual confirm so that a person checks every order
-  before it prints. That person is Krish, never you;
+  Heartside's own workflow confirms ordinary orders, and Krish handles any it
+  holds for a person. Never you;
 - change a theme, a product, a price, a discount, a shipping or market
   setting, a profile, a bio, a link, a catalog, a feed or an automation;
 - accept or decline anything (invitations, terms, cookies beyond what is

@@ -248,7 +248,11 @@
       "amount_usd": null,
       "asked_on": "2026-11-14",
       "source": "docs/plans/A1.md D19",
-      "answer": null
+      "answer": null,
+      "lapsed": {
+        "on": "2026-12-26",
+        "why": "His 10 November ruling already replaced the test, and docs/PAID-BOOSTS.md now marks it superseded and not to be run. Nothing is left for him to decide."
+      }
     },
     {
       "id": "heartside:ask:sunday-plan-or-target",

@@ -176,8 +176,8 @@ sherpa blanket, or a portrait sold unframed or framed. Every gift is artwork
 only, with no words printed on it (heartside, Ruling, Krish, 2026-10-31): the
 short note from the dog, in its own voice, signed "Love, [dog]" with a paw,
 comes in the box and on a free digital card. Printful makes each one to order
-for US buyers, and a person checks
-every order before it prints. The ornament is on hold (heartside, 27 Oct).
+for US buyers. Ordinary orders go to print with no person looking, so never
+say that a person checks them (heartside `docs/SELLING.md`, 24 Dec). The ornament is on hold (heartside, 27 Oct).
 
 The lead line is "Your dog loves you too." Prices, products and dates change.
 Read them from the sync every time, never from memory or this file. Every

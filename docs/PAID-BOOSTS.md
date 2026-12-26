@@ -41,7 +41,7 @@ Why not TikTok yet: Spark Ads (TikTok's boost of an existing post) can follow, o
 - Sales from boosted traffic never count in the $0-paid number (`engine/attribution.py`: `utm_medium=paid_social` is always paid).
 - Every paid sale raises the bar organic has to beat.
 
-That is why the test stays at $250.
+That is why a boost is small, and proposed one post at a time.
 
 ## Gates before money moves
 
@@ -77,7 +77,10 @@ Gates 8 to 14 ask whether Meta's own numbers can be believed. The boost audit ch
 14. **Sales after a click are kept apart from sales Meta claims after a view only.** A view-only sale is never counted as
     buying intent. Read once the boost has a sale to claim.
 
-## The test
+## The test of 4 November (superseded, never run)
+
+**Do not run this.** Krish's ruling of 10 November, at the top of this file, replaced the four-post $250 test: each boost is
+proposed by itself, at most $20 a day, with organic results as proof. It stays here as the record of what was planned.
 
 - **Cap:** $250 in total. It replaces the earlier $90 F12 opening A/B, whose guard-first arm is not a live post.
 - **Platform and placements:** Meta. Instagram Reels and Feed, plus Facebook Reels and Feed. Each arm promotes the Instagram post, so it shows natively on Instagram and runs across Facebook too.
