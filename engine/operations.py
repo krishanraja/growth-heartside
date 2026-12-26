@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import ad_audit, assets, autonomy, insights, ledger, media, social
+from . import ad_audit, assets, autonomy, forecast, insights, ledger, media, social
 
 
 def validate_creative(root, db, creative_id, revision):
@@ -71,8 +71,13 @@ def apply(root, db, events):
             if set(event) != {'event_id', 'type', 'traffic'}:
                 raise ValueError('traffic event uses the exact allowlisted schema')
             ad_audit.store_traffic(db, event['traffic'])
+        elif event.get('type') == 'forecast':
+            # One factor of the weekly forecast, read by a person or a reader (engine/forecast.py).
+            if set(event) != {'event_id', 'type', 'reading'}:
+                raise ValueError('forecast event uses the exact allowlisted schema')
+            forecast.record(db, event['reading'])
         else:
-            raise ValueError('operator events record only creative status, aggregate insights, social history, sessions by channel or autonomy records')
+            raise ValueError('operator events record only creative status, aggregate insights, social history, sessions by channel, forecast readings or autonomy records')
         with db:
             db.execute('INSERT INTO operator_events VALUES(?,?,?)', (event['event_id'], fingerprint, ledger.now()))
         results.append({'event_id': event['event_id'], 'status': 'applied'})
