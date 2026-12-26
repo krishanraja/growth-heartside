@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from engine import autonomy, control_center, ledger, operations, pause, protocol
+from engine import autonomy, readers, control_center, ledger, operations, pause, protocol
 from tests.test_pause import HELD, PAUSED, write
 from tests import test_protocol
 from tests.test_protocol import DIRECTIVE, SCHEMA, STATE, validate
@@ -272,10 +272,10 @@ class CheckInTests(LoopCase):
 
 
 class DailyReportTests(test_protocol.ReportTests):
-    def build_at(self, now, decisions, directive=None, **kw):
+    def build_at(self, now, decisions, directive=None, capabilities={'buffer_channels': True}, **kw):
         state = {**copy.deepcopy(STATE), 'synced_at': '2027-01-18T10:00:00Z'}
         return protocol.build_report(root=self.root, state=state, db=self.db, now=now, run_id='heartside:2027-01-18:synthetic', mode='live',
-                                     directive=directive, recommendations=[], capabilities={'buffer_channels': True},
+                                     directive=directive, recommendations=[], capabilities=capabilities,
                                      queue_decisions=decisions, buffer_channels=autonomy.channels(ENV), **kw)
 
     def test_the_report_carries_the_loop_only_while_it_is_on_and_nothing_stops_it(self):
@@ -297,6 +297,18 @@ class DailyReportTests(test_protocol.ReportTests):
         (self.root / pause.PATH).unlink()
         (self.root / autonomy.CONFIG).write_text('{"schema": "heartside-autonomy/1", "on": false}')
         self.assertEqual(self.build_at(NOW, [])['proposals'], [])
+
+
+    def test_each_posts_numbers_go_only_where_control_center_takes_them(self):
+        seen = {'source': 'buffer', 'since': '2027-01-06T12:00:00Z', 'observed_at': '2027-01-20T12:00:00Z', 'posts': [
+            {'id': 'syntheticpost1', 'status': 'sent', 'sentAt': '2027-01-19T08:00:00Z', 'channelId': 'synthetic1', 'text': 'x',
+             'metrics': [{'type': 'reach', 'value': 90, 'unit': 'count'}, {'type': 'shares', 'value': 2, 'unit': 'count'}]}]}
+        now = dt.datetime(2027, 1, 20, 13, tzinfo=dt.timezone.utc)
+        readers.record(self.db, seen, {'allowed': {'instagram': 'synthetic1'}, 'denied': []}, now)
+        report = self.build_at(now, [], capabilities={'post_metrics': True})
+        self.assertEqual(validate(SCHEMA, report), [])
+        self.assertEqual([(r['reach'], r['sends'], r['saves']) for r in report['post_metrics']], [(90, 2, None)])
+        self.assertNotIn('post_metrics', self.build_at(now, [], capabilities={}))
 
 
 class Paged:

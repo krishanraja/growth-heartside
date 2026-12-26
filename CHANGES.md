@@ -10,6 +10,7 @@ Newest first. Record his words with the date, then change the job file and
   - The plan, go-live and check-in loop (Step 1, `engine/autonomy.py`), switched off. On sending he chose "Yes, except my network.": one approval of a day's exact batch may release every post in it, each with a receipt. Only a stand-in publisher exists; who writes to Buffer is still his ruling to make.
   - Seven checks on whether Meta's own numbers can be believed (Step 10, `docs/PAID-BOOSTS.md` gates 8 to 14). None has been read yet, so each reports unknown.
   - The Sunday report opens with a forecast (Step 11): what four weeks at this pace would bring, or which readings are missing. No target changed.
+  - Post readings and the ten test cards (Step 14), proved on made-up posts: `python3 growth.py cards` prints the winners, the stops and what is unread. Nothing reads Buffer by itself until Krish adds a key.
   - A brief for the shop (Step 13): cart emails, reviews, sharing, a second gift and proof the till works, all switched off, with no new discount.
   - Corrections (Step 12): the playbook and strategy follow heartside's current canon; advertising account numbers are out of the public notes; no caption may say that a person checks every order, because heartside's sell sheet says that is not what happens.
   - His decisions are now read to the last page. Control Center gives 100 at a time, so a long history could have hidden his newest answer.

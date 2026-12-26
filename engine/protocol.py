@@ -15,7 +15,7 @@ import re
 import sqlite3
 from zoneinfo import ZoneInfo
 
-from . import ai_answers, attribution, autonomy, control_center, credits, divergent as divergent_thinker, drive_library, engine_state, forecast, ledger, offers, pause, review_queue
+from . import ai_answers, attribution, autonomy, control_center, credits, divergent as divergent_thinker, drive_library, engine_state, forecast, ledger, offers, pause, readers, review_queue
 from .control_center import CODE, Client, ProtocolError, report_digest, sha256
 
 ENGINE_ID, PRODUCT_SLUG, SLUG, COMMAND = 'growth-heartside', 'heartside', 'heartside', 'directive'
@@ -459,7 +459,8 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
         else:
             activity.append(review_queue.line(review_queue.to_apply(asks, known)))
     # The autonomy loop (Step 1): his staged plans, go-lives and check-ins, only while it is on and nothing stops the engine.
-    loop = {} if stopped or not state.get('rules_ok') else autonomy.report(root, db, queue_decisions, now, buffer_channels)
+    loop = {} if stopped or not state.get('rules_ok') else autonomy.report(root, db, queue_decisions, now, buffer_channels,
+                                                                                     first_results=readers.first_results(db) if db is not None else ())
     proposals += loop.get('proposals', [])
     holds += [h for h in loop.get('holds', []) if h['reason'] not in {x['reason'] for x in holds}]
     activity += loop.get('activity', [])
@@ -510,7 +511,9 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     # Raised only for the field that needs it: 1.20.0 for the engine's state, 1.16.0 when this run spent credits.
     staged = any(p.get('stage') for p in proposals)
     listed = buffer_channels if loop.get('proposals') and mode == 'live' and (capabilities or {}).get('buffer_channels') else None
-    version = (engine_state.VERSION if current else '1.17.0' if listed else credits.VERSION if spent else '1.10.0' if taken_back
+    # Each post's numbers as Buffer showed them (engine/readers.py), only where Control Center serves the field.
+    metrics = readers.post_metrics(db, now) if db is not None and ((capabilities or {}).get('post_metrics')) else None
+    version = (engine_state.VERSION if current else '1.17.0' if listed or metrics else credits.VERSION if spent else '1.10.0' if taken_back
                else '1.1.0' if staged else '1.0.0')
     report = {'schema_version': version, 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG, 'run_id': run_id, 'mode': mode,
               'observed_at': stamp(now), 'source': {'revision': state['sha'], 'captured_at': stamp(dt.datetime.fromisoformat(state['synced_at'].replace('Z', '+00:00')))},
@@ -524,6 +527,8 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
         report['credits_spent'] = spent
     if listed:
         report['buffer_channels'] = listed
+    if metrics:
+        report['post_metrics'] = metrics
     report.update(current)
     report['payload_sha256'] = report_digest(report)
     return report

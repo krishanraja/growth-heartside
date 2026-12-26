@@ -28,7 +28,8 @@
       "better": "up",
       "read": [
         {"module": "engine/insights.py", "function": "decisions", "what": "the newest revision of every creative with status published"},
-        {"module": "engine/ledger.py", "function": "mark", "what": "where a live post is recorded as published, with its address"}
+        {"module": "engine/ledger.py", "function": "mark", "what": "where a live post is recorded as published, with its address"},
+        {"module": "engine/readers.py", "function": "placements", "what": "posts Buffer shows as sent on this engine's channels, with the family of each counted route"}
       ],
       "commands": ["python3 growth.py creatives list", "python3 growth.py creatives mark"],
       "slices": ["platform", "creative family", "week"]
@@ -55,7 +56,7 @@
       "read": [
         {"module": "engine/ledger.py", "function": "summary", "what": "sessions_with_cart_additions from imported aggregate reports"}
       ],
-      "read_gap": "Neither engine/attribution.py nor engine/insights.py reads cart additions: attribution reads orders only, and insights allows sessions, orders and net sales on a creative but no cart field. So this step is store wide, cannot be sliced by creative, and is blind whenever no aggregate report covers the window.",
+      "read_gap": "The runner cannot read carts itself: its Shopify key reads orders only, and widening it is Krish's. The shop session's counts arrive as a shop_report event (engine/operations.py) or by growth.py metrics import. This step is store wide, cannot be sliced by creative, and is blind whenever no report covers the window.",
       "commands": ["python3 growth.py metrics import", "python3 growth.py metrics report"],
       "slices": ["week"]
     },

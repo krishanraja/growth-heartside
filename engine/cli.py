@@ -7,7 +7,7 @@ from pathlib import Path
 from . import assets, ledger, offers
 
 
-COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent', 'autonomy'}
+COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent', 'autonomy', 'cards'}
 
 
 def add_commands(sub):
@@ -44,6 +44,8 @@ def add_commands(sub):
     chk.add_argument('roll'); chk.add_argument('--stage', choices=['prompt', 'review'], default='review')
     auto = sub.add_parser('autonomy', help='The plan, go-live and check-in loop (engine/autonomy.py): off, and with no live publisher')
     auto.add_argument('action', choices=['status', 'act'])
+    cards = sub.add_parser('cards', help='The Order Loop test cards and its winners and stops, from what was read (engine/test_cards.py). Reads only.')
+    cards.add_argument('--json', action='store_true')
     dv = sub.add_parser('divergent', help='Consult divergent-thinker at will through Control Center; prints its JSON, writes nothing to his list (docs/ENGINE.md)')
     dv.add_argument('op', choices=['map', 'provoke', 'challenge', 'diverge', 'score', 'record'])
     dv.add_argument('--problem', help='the problem (every op but record)'); dv.add_argument('--context')
@@ -166,6 +168,14 @@ def run(args, growth):
         with closing(ledger.connect(root / 'local/engine.sqlite3')) as db:
             report = social.status(db)
         print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else '\n'.join(social.lines(report) or ['No social history recorded. Import it: growth.py events import <file>.']))
+        return
+    if args.cmd == 'cards':
+        from . import readers, test_cards
+        import datetime as dt
+        now = dt.datetime.now(dt.timezone.utc)
+        with closing(ledger.connect(root / 'local/engine.sqlite3')) as db:
+            week, cards = readers.week(db, now), test_cards.read(db, now)
+        print(json.dumps({'week': week, 'cards': cards}, indent=2) if args.json else '\n'.join(readers.lines(week) + [''] + test_cards.lines(cards)))
         return
     if args.cmd == 'ads':
         from . import ad_audit, social
