@@ -30,6 +30,10 @@ A session applies an answer by doing what `on_yes` or `on_no` says and recording
 (`decision`, `decided_at`, `applied_on`, `where`), with the ruling line in the commit. At session start,
 `python3 growth.py cc queue` lists each answer still to apply.
 
+An ask whose moment has passed gets `lapsed` (`on`, the day, and `why`, one plain sentence) and stops being asked.
+It is never recorded as his answer, and an item never carries both. While `config/pause.json` says the shop is
+paused, no ask is put on his list; each waits in the queue and is asked again when he reopens the shop.
+
 Never add work below the bar to fill the board. Never add the same thing twice: one item per post id or decision.
 
 ## How a session adds an item

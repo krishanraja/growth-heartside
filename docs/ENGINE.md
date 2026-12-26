@@ -329,6 +329,8 @@ A manual run from the Actions tab does the same, as `live` or `synthetic`.
    back and compares `payload_sha256`, reads Krish's decisions from the last
    seven days and closes the attempt as `succeeded`, `failed` with a lower_snake
    code, or `unknown` when a write's outcome cannot be read back.
+   While `config/pause.json` says the shop is paused, the report opens with that, proposes only the reopening step
+   and holds the rest, asks included; while Krish holds the engine in Control Center it proposes nothing (`engine/pause.py`).
    Before the report it reads Krish's decisions on `review/queue.json`'s asks (I-24): the open asks go first,
    behind their wall, in priority order; an ask he answered on its current words is not sent again and is
    listed as "Answers to apply" by id; decisions it cannot read hold `decisions_unread`. `growth.py cc queue`

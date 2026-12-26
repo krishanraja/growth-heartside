@@ -199,6 +199,7 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 | 22 December | Two humour tests were skipped, so a broken pin could merge (ea0ae04) | `.github/workflows/check.yml` fails when the package is missing |
 | 24 December | The judge was never measured on kept records, and its report could not fail | `python -m unittest tests/test_panel.py` |
 | 24 December | Four of Krish's rules claimed code that did not exist | `python growth.py --self-test` |
+| 20 to 26 December | The shop was paused and the daily run still put asks on Krish's list | `python -m unittest tests/test_pause.py` |
 | 18 November | 105 posts scheduled with no lock, review or path check | no check yet |
 | 18 November | Captions said "Link in bio" with no tracked or working link | no check yet |
 | 18 November | Food vanished and heads turned wrongly in finished clips | no check yet: a person watches each clip |

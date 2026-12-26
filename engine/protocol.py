@@ -15,7 +15,7 @@ import re
 import sqlite3
 from zoneinfo import ZoneInfo
 
-from . import ai_answers, attribution, credits, divergent as divergent_thinker, drive_library, engine_state, ledger, offers, review_queue
+from . import ai_answers, attribution, credits, divergent as divergent_thinker, drive_library, engine_state, ledger, offers, pause, review_queue
 from .control_center import CODE, Client, ProtocolError, report_digest, sha256
 
 ENGINE_ID, PRODUCT_SLUG, SLUG, COMMAND = 'growth-heartside', 'heartside', 'heartside', 'directive'
@@ -191,12 +191,14 @@ def recommendation_proposals(recommendations):
     return out
 
 
-def withdrawals(body, proposals, capabilities=None):
-    """The replaced proposals to take back, only when capabilities (or the directive) serve withdrawn."""
+def withdrawals(body, proposals, capabilities=None, lapsed=None):
+    """The replaced proposals and lapsed asks to take back, only when capabilities (or the directive) serve withdrawn.
+
+    Control Center leaves one Krish decided as it is, so a lapsed ask is never turned into an answer of his."""
     if not ((capabilities or {}).get('withdrawn') or engine_state.features(body).get('withdrawn')):
         return []
     live = {p['proposal_id'] for p in proposals}
-    return [{'proposal_id': pid, 'reason': reason} for pid, reason in WITHDRAWN.items() if pid not in live]
+    return [{'proposal_id': pid, 'reason': reason} for pid, reason in {**WITHDRAWN, **(lapsed or {})}.items() if pid not in live][:40]
 
 
 def caption_index(root):
@@ -390,6 +392,10 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     """
     spent = credits.spent(credits_spent)
     body = (directive or {}).get('directive') or {}
+    # The pause (config/pause.json) and a hold Krish set in Control Center: either way nothing he would have to
+    # answer is proposed. Paused, the one proposal is the step that reopens the shop; held, there is none at all.
+    paused, held = pause.current(root), engine_state.held(body)
+    stopped = bool(paused or held)
     # 1.20.0: his instruction's line goes first, by id only.
     activity, acks = engine_state.instruction_lines(body, now, instruction_seen)
     holds = []
@@ -424,22 +430,26 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
         latest = db.execute('''SELECT status, count(*) AS n FROM (SELECT status, row_number() OVER (PARTITION BY creative_id
           ORDER BY updated_at DESC, rowid DESC) AS rank FROM creatives) WHERE rank=1 GROUP BY status ORDER BY status''').fetchall()
         activity.append('Read the engine ledger: ' + (', '.join(f'{r["n"]} {r["status"]}' for r in latest) or 'no creative revisions recorded') + '.')
-        if state.get('rules_ok'):
+        if state.get('rules_ok') and not stopped:
             posts, post_holds = post_proposals(root, db, now)
             proposals += posts
             holds += post_holds
         events = publication_events(db, now)
         if events:
             activity.append(f'Reported {len(events)} publication(s) Krish recorded in the last 14 days.')
-    proposals += recommendation_proposals(recommendations)
-    if divergent:  # recovery plays at U4 and U5, only when nothing else is proposed (run() decides)
+    if not stopped:
+        proposals += recommendation_proposals(recommendations)
+    elif paused and not held and pause.step(paused):
+        proposals += recommendation_proposals([pause.step(paused)])
+    if divergent and not stopped:  # recovery plays at U4 and U5, only when nothing else is proposed (run() decides)
         proposals += list(divergent.get('proposals') or [])
         activity += list(divergent.get('activity') or [])
     # I-24: Heartside's asks, walled, in priority order, ahead of everything else on his list.
     asks = review_queue.load(root)
-    if review_queue.open_items(asks):
-        known = list(body.get('decisions_since') or []) + list(queue_decisions or [])
-        proposals = review_queue.proposals(asks, known, review_queue.per_report(root)) + proposals
+    known = list(body.get('decisions_since') or []) + list(queue_decisions or [])
+    if review_queue.unanswered(asks):
+        if not stopped:
+            proposals = review_queue.proposals(asks, known, review_queue.per_report(root)) + proposals
         if queue_decisions is None:
             holds.append({'reason': 'decisions_unread',
                           'detail': 'His decisions could not be read, so no answer to a review/queue.json ask is applied this run.'})
@@ -456,6 +466,13 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
             activity.append(f'Krish {"declined" if decision["decision"] == "declined" else "marked done"} {pid} on this exact payload; it is not proposed again.')
         elif decision.get('decision') == 'approved':
             activity.append(f'Krish approved {pid} on this exact payload. Only he acts on it, by hand.')
+    if held:
+        holds.insert(0, {'reason': 'Krish has held this engine',
+                         'detail': 'He held it in Control Center, so this run proposes nothing and asks nothing. His release on Growth, Engines clears it.'})
+    if paused:
+        creatives = db.execute('''SELECT count(*) FROM (SELECT status, row_number() OVER (PARTITION BY creative_id
+          ORDER BY updated_at DESC, rowid DESC) AS rank FROM creatives) WHERE rank=1 AND status='approved' ''').fetchone()[0] if db is not None else 0
+        holds.insert(0, pause.hold(paused, len(review_queue.waiting(asks, known)), creatives, len(recommendations)))
     posts = [p for p in proposals if p['wall'] == 'post']
     room = MAX_PROPOSALS - (len(proposals) - len(posts))
     if len(posts) > room:  # newest first; the rest wait for the next report
@@ -470,12 +487,15 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     else:
         activity.append('Nothing was rendered, posted, sent, published or spent by this run.')
 
-    taken_back = withdrawals(body, proposals, capabilities)
+    taken_back = withdrawals(body, proposals, capabilities, review_queue.lapsed(asks))
     if taken_back:
         activity.insert(0, 'Took back ' + str(len(taken_back)) + ' replaced proposal(s): ' + ', '.join(w['proposal_id'] for w in taken_back) + '.')
+    if paused:  # AGENTS.md: "say the pause first in every report"
+        activity.insert(0, pause.line(paused))
     status = 'degraded' if degraded or db is None else 'held' if holds else 'ready'
     # 1.20.0 fields only when the served directive says features.engine_state; an ack never goes in holds.
-    current = engine_state.state(root, body, now, constraints, recommendations) if engine_state.serves_state(body) else {}
+    constraints = [h['reason'] for h in holds[:int(bool(paused)) + int(held)]] + constraints
+    current = engine_state.state(root, body, now, constraints, [] if stopped else recommendations) if engine_state.serves_state(body) else {}
     if engine_state.serves_state(body) and acks:
         current['instruction_acks'] = acks[:engine_state.ACKS_MAX]
     # Raised only for the field that needs it: 1.20.0 for the engine's state, 1.16.0 when this run spent credits.
@@ -677,7 +697,7 @@ def run(root, growth, client, mode, env, recommendations, now=None, clock=None):
         report = build_report(root=root, state=state, db=db, now=now, run_id=local['run_id'], mode=mode,
                               directive=directive, recommendations=recommendations, degraded=degraded, answers=answers,
                               instruction_seen=seen, capabilities=served, queue_decisions=queue_decisions)
-        if not report['proposals']:
+        if not report['proposals'] and not pause.current(root):
             # The protocol's step 5: nothing proposed, so at U4 or U5 ask divergent-thinker for recovery plays
             # (engine/divergent.py). Dormant until capabilities serve features.divergent; never fails the run.
             consulted = recovery_plays(root, growth, client, directive, served, state, report, mode, now)

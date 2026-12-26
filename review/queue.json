@@ -79,7 +79,11 @@
       "amount_usd": null,
       "asked_on": "2026-11-14",
       "source": "docs/plans/A1.md D6",
-      "answer": null
+      "answer": null,
+      "lapsed": {
+        "on": "2026-12-26",
+        "why": "Its read date, 1 December 2026, has passed, so a yes could no longer be carried out as written."
+      }
     },
     {
       "id": "heartside:ask:d7-three-asks-29-oct",
@@ -105,7 +109,11 @@
       "amount_usd": null,
       "asked_on": "2026-11-14",
       "source": "docs/plans/A1.md D11",
-      "answer": null
+      "answer": null,
+      "lapsed": {
+        "on": "2026-12-26",
+        "why": "Its dates have passed: it asked about posts from 5 December to Christmas 2026, and the shop has been paused since 20 December."
+      }
     },
     {
       "id": "heartside:ask:d9-ai-label",
@@ -253,7 +261,11 @@
       "amount_usd": null,
       "asked_on": "2026-11-14",
       "source": "docs/plans/A1.md \"Every Sunday: plan or target\"",
-      "answer": null
+      "answer": null,
+      "lapsed": {
+        "on": "2026-12-26",
+        "why": "Settled by a later ruling of his: on 25 December 2026 he kept $50,000 and moved the date to 29 March 2027."
+      }
     },
     {
       "id": "heartside:ask:ig-memes-to-reels",
