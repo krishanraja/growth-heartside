@@ -27,7 +27,7 @@ HELD_RULE = ('Krish has held this engine until it is ready. Propose nothing and 
 
 NORTH_STAR = '''# North Star
 
-> By 31 December 2026, organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press.
+> By 29 March 2027, organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press.
 
 ```yaml north-star-metric
 metric: "Synthetic organic net sales, trailing 4 weeks"

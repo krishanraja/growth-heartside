@@ -22,7 +22,7 @@ The Heartside growth engine drafts the organic marketing that is meant to take H
 
 ## Who it is for and why it matters for Mindmake
 
-It is an internal engine, not sold. Its customer is Heartside: the US dog owner buying a gift that sounds like their dog (heartside's `docs/NORTH_STAR.md`). Its North Star, whose date Krish moved with the number to 29 March 2027, is that organic posts sell more Heartside gifts than paid ads ever have, with every winning format found by the engine and approved by Krish in one press (`docs/NORTH_STAR.md`).
+It is an internal engine, not sold. Its customer is Heartside: the US dog owner buying a gift that sounds like their dog (heartside's `docs/NORTH_STAR.md`). Its North Star is that by 29 March 2027 organic posts sell more Heartside gifts than paid ads ever have, with every winning format found by the engine and approved by Krish in one press (`docs/NORTH_STAR.md`).
 
 What it proves for Mindmake: an AI engine can run a store's acquisition with a person holding every wall. Angles a writer can use:
 

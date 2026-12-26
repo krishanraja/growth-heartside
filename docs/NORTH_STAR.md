@@ -4,7 +4,7 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-12-25
 
-> By 31 December 2026, organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press.
+> By 29 March 2027, organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press.
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
 
@@ -55,7 +55,7 @@ ladder:
   - [2027-03-29, 50000]
 ```
 
-Missed date: 28 December 2026. On 25 December the last reading was $0 in the four weeks to 21 December 2026, with the store paused. The number keeps its size and the date moves 13 weeks on, to 29 March 2027 (Ruling, Krish, 2026-12-25: "Keep it, new date"). The weekly steps start again on 28 December 2026, and the weeks already past keep their old targets. The sentence at the top keeps his words of 18 October; its date moves with the number.
+Missed date: 28 December 2026. On 25 December the last reading was $0 in the four weeks to 21 December 2026, with the store paused. The number keeps its size and the date moves 13 weeks on, to 29 March 2027 (Ruling, Krish, 2026-12-25: "Keep it, new date"). The weekly steps start again on 28 December 2026, and the weeks already past keep their old targets. The sentence at the top keeps his words of 18 October, and its date moved from 31 December 2026 to 29 March 2027 (Ruling, Krish, 2026-12-26: "Yes").
 
 Urgency (U1 to U5) is worked out every week from where the number stands against that week's target, by [the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md). Set by Krish on 23 October 2026.
 
