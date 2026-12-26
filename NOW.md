@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The boost audit has seven more checks on whether Meta's numbers can be believed, and the Sunday job reads the stored sessions by channel. Nobody has read Events Manager yet, so all seven report unknown. (2026-12-26)
 - The plan, go-live and check-in loop is built and switched off (`engine/autonomy.py`). It is proved against a stand-in: one yes releases exactly the batch Krish saw, once, and the pause blocks it. No live publisher exists. (2026-12-26)
 - `python3 growth.py batch check FILE` refuses a batch of posts unless each one is locked, reviewed, has a counted route to an order and stays inside five a day on its platform. It refuses all 105 posts scheduled on 18 November. (2026-12-26)
 - The daily report now reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
