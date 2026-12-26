@@ -203,7 +203,7 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 | 18 November | 105 posts scheduled with no lock, review or path check | `python -m unittest tests/test_batch_gate.py`: `growth.py batch check` refuses that file. A person runs it; the go-live step, still switched off, runs it on every batch |
 | 24 December | The copy check passed "a person checks every portrait", which is not what happens | `python -m unittest tests/test_claims.py` |
 | 5 November to 26 December | Advertising account and pixel numbers sat in a public note | `python growth.py --self-test` |
-| 18 November | Captions said "Link in bio" with no tracked or working link | no check yet |
+| 18 November | Captions said "Link in bio" with no tracked or working link | `python -m unittest tests/test_paths.py`: `growth.py batch check` refuses each one until that profile's link is on record |
 | 18 November | Food vanished and heads turned wrongly in finished clips | no check yet: a person watches each clip |
 
 ## Open

@@ -87,7 +87,7 @@ class BatchGateTests(unittest.TestCase):
         self.assertEqual(self.codes(self.post()), [['unreviewed']])
 
     def test_a_post_no_order_can_be_traced_to_is_refused(self):
-        self.assertEqual(self.codes(self.post(caption='A dog. Link in bio.')), [['uncounted']])
+        self.assertEqual(self.codes(self.post(caption='A dog. Link in bio.')), [['dead_end', 'uncounted']])
 
     def test_the_sixth_post_on_one_platform_in_a_new_york_day_refuses_that_day(self):
         five = [self.post(n) for n in range(1, 6)]

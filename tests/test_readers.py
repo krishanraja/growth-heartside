@@ -10,7 +10,7 @@ import unittest
 from unittest import mock
 
 import growth
-from engine import autonomy, forecast, ledger, operations, readers, test_cards
+from engine import attribution, autonomy, forecast, ledger, operations, readers, test_cards
 from factory import loop
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,6 +90,12 @@ class ReadingTests(Case):
         self.assertEqual(readers.family('Type PRESS301I at checkout.', 'instagram', {'PRESS301I': 'IG_EMO_C301'}), 'IG_EMO_C301')
         self.assertIsNone(readers.family('Type PRESS301I at checkout.', 'tiktok', {'PRESS301I': 'IG_EMO_C301'}))
         self.assertIsNone(readers.family('Type PRESS301I at checkout.', 'instagram', {}))
+
+    def test_posts_sharing_a_gift_code_are_not_versions_of_one_idea(self):
+        with mock.patch.object(attribution, 'load_codes', return_value={'MUG911I': 'IG_OFFER_C911'}):
+            self.read(*[post(n, text='Type MUG911I at checkout.') for n in (1, 2, 3)])
+        placed = readers.placements(self.db)
+        self.assertEqual(({p['lane'] for p in placed}, len({p['concept'] for p in placed})), ({'buy'}, 3))
 
     def test_a_client_that_fails_or_answers_oddly_writes_nothing(self):
         client = mock.Mock(**{'list_posts.return_value': {'error': 'no'}})
