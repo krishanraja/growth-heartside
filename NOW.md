@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The documents agree with the code and with Krish's ruling of 25 December: the number's date is 29 March 2027, the number and report jobs compare with the ladder in docs/NORTH_STAR.md, and nothing offers a person checking orders as proof. (2026-12-26)
 - The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. Nothing in the change concerns Heartside, so no code changed. (2026-12-26)
 - The daily report can now tell Control Center whether the present pace reaches this week's step, and how old the sales reading is. The protocol copy is 1.62.0, byte for byte. (2026-12-26)
 - Every post now needs a route an order can be traced through. There are eight codes to create instead of 60, and the batch check refuses a Link in bio that leads nowhere. Nothing is switched on. (2026-12-26)
