@@ -429,7 +429,7 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     holds += runner_holds(root, now)
     holds += order_holds(db)
     if db is not None:
-        holds += forecast.holds(db, now)
+        holds += forecast.holds(db, now, coded=bool((capabilities or {}).get('reading_stale')))
         latest = db.execute('''SELECT status, count(*) AS n FROM (SELECT status, row_number() OVER (PARTITION BY creative_id
           ORDER BY updated_at DESC, rowid DESC) AS rank FROM creatives) WHERE rank=1 GROUP BY status ORDER BY status''').fetchall()
         activity.append('Read the engine ledger: ' + (', '.join(f'{r["n"]} {r["status"]}' for r in latest) or 'no creative revisions recorded') + '.')
@@ -513,11 +513,16 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     listed = buffer_channels if loop.get('proposals') and mode == 'live' and (capabilities or {}).get('buffer_channels') else None
     # Each post's numbers as Buffer showed them (engine/readers.py), only where Control Center serves the field.
     metrics = readers.post_metrics(db, now) if db is not None and ((capabilities or {}).get('post_metrics')) else None
-    version = (engine_state.VERSION if current else '1.17.0' if listed or metrics else credits.VERSION if spent else '1.10.0' if taken_back
+    objectives = [net_sales(db, now), organic_orders(db, now), organic_net_sales(db, now)]
+    ahead = forecast.objective(db, now, engine_state.north_star(root)) if db is not None and (capabilities or {}).get('forecast') else None
+    if ahead:
+        objectives[-1]['forecast'] = ahead
+    coded = any(h['reason'] == 'reading_stale' for h in holds[:40])
+    version = (forecast.VERSION if ahead or coded else engine_state.VERSION if current else '1.17.0' if listed or metrics else credits.VERSION if spent else '1.10.0' if taken_back
                else '1.1.0' if staged else '1.0.0')
     report = {'schema_version': version, 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG, 'run_id': run_id, 'mode': mode,
               'observed_at': stamp(now), 'source': {'revision': state['sha'], 'captured_at': stamp(dt.datetime.fromisoformat(state['synced_at'].replace('Z', '+00:00')))},
-              'status': status, 'objectives': [net_sales(db, now), organic_orders(db, now), organic_net_sales(db, now)],
+              'status': status, 'objectives': objectives,
               'activity': [{'line': fit(line, 500), 'evidence_url': None} if isinstance(line, str) else
                            {'line': fit(line[0], 500), 'evidence_url': line[1]} for line in activity][:40],
               'proposals': proposals, 'events': events, 'holds': holds[:40]}

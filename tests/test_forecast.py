@@ -86,6 +86,10 @@ class LedgerTests(unittest.TestCase):
         self.sales('2027-01-17T12:00:00+00:00')
         self.assertEqual((forecast.sales_age(self.db, NOW), forecast.holds(self.db, NOW)), (None, []))
 
+    def test_a_never_read_number_has_a_hold_with_no_age_once_control_center_takes_one(self):
+        hold, = forecast.holds(self.db, NOW, coded=True)
+        self.assertEqual((hold['reason'], hold['objective_key'], hold['age_days']), ('reading_stale', 'organic_net_sales_usd', None))
+
     def test_a_reading_arrives_as_an_operator_event_and_a_guess_does_not(self):
         reading = {'factor': 'us_share', 'value': .4, 'as_of': '2027-01-23T12:00:00Z', 'source': 'Instagram audience page'}
         operations.apply(self.tmp.name, self.db, [{'event_id': 'us-1', 'type': 'forecast', 'reading': reading}])
