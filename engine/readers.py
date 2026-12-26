@@ -18,7 +18,7 @@ import re
 import statistics
 from urllib.parse import parse_qsl, urlsplit
 
-from . import attribution, autonomy
+from . import attribution, autonomy, codes
 from factory import loop
 
 MARKS = {24: 48, 72: 96, 168: 216}  # the mark, and the age in hours at which a reading is too late to stand for it
@@ -149,10 +149,15 @@ def pull(db, client, allowed, now=None):
 # What reads them.
 # ---------------------------------------------------------------------------
 def placements(db):
-    """Every post as factory/loop.py takes it. A counted route puts it in the buy lane; without one it only builds audience."""
+    """Every post as factory/loop.py takes it. A counted route puts it in the buy lane; without one it only builds audience.
+
+    A family code names a gift, not an idea (engine/codes.py), so posts that share one are never versions of each other."""
     setup(db)
-    return [{'post_id': r['post_id'], 'platform': r['platform'], 'lane': 'buy' if r['family'] else 'viral',
-             'concept': loop.concept_of(r['family']) if r['family'] else 'post-' + r['post_id'], 'posted_at': r['posted_at']}
+
+    def concept(r):
+        name = loop.concept_of(r['family'])
+        return name if name and not codes.RESERVED.match(name) else 'post-' + r['post_id']
+    return [{'post_id': r['post_id'], 'platform': r['platform'], 'lane': 'buy' if r['family'] else 'viral', 'concept': concept(r), 'posted_at': r['posted_at']}
             for r in db.execute('SELECT * FROM reader_posts ORDER BY posted_at, post_id') if r['platform'] in loop.PLATFORMS]
 
 

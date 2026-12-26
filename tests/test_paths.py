@@ -38,6 +38,17 @@ class PathTests(unittest.TestCase):
         self.assertEqual(paths.counted_path(r, {'HEART171I': 'IG_ENT_C171'}, {}), ('code', 'IG_ENT_C171'))
         self.assertEqual(paths.counted_path(r, {}, {})[0], 'none')
 
+    def test_a_second_route_never_excuses_a_dead_link_in_bio(self):
+        r = row('instagram', IG_CID, 'joke. Link in bio, code HEART171I.')
+        self.assertEqual(paths.counted_path(r, {'HEART171I': 'IG_ENT_C171'}, {})[0], 'code')
+        self.assertIn('no date for instagram', paths.dead_ends(r, 'code', {})[0])
+        self.assertEqual(paths.dead_ends(r, 'code', {'instagram': '2026-11-15'}), [])
+
+    def test_facebook_always_needs_its_own_link(self):
+        self.assertIn('own tracked link', paths.dead_ends(row('facebook', FB_CID, 'Code HEART171F.'), 'code', {})[0])
+        self.assertIn('own tracked link', paths.dead_ends(row('facebook', FB_CID, 'Link in bio.'), 'profile_link', {'facebook': '2026-11-15'})[0])
+        self.assertEqual(paths.dead_ends(row('facebook', FB_CID, 'joke'), 'tracked_link', {}), [])
+
     def test_the_profile_url_classifies_in_the_engine_tier(self):
         for p in ('instagram', 'tiktok', 'facebook', 'pinterest'):
             url = paths.profile_url(p)

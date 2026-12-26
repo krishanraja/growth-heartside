@@ -6,7 +6,8 @@
      (`lock.fingerprint`), and the exact file going out, named by `media` and `media_sha256`, passes `lock.gate`:
      the media checks, the placement review, the independent reviewer and Krish's own yes where the ramp needs it.
      A spec with no lock is refused here, because `lock.check` alone says nothing about one;
-  2. has a counted route to an order (`paths.audit`);
+  2. has a counted route to an order (`paths.audit`), and never sends a buyer to a "Link in bio" that is not on record,
+     nor leaves a Facebook post without its own tracked link (`paths.dead_ends`), whatever other route it has;
   3. leaves its platform at five posts or fewer that New York day (Krish, 2026-10-29: "up to 5 posts a day per platform").
 
 A batch is {"schema": "heartside-batch/1", "posts": [{"post_id", "platform", "due_at", "caption", "creative_id",
@@ -28,6 +29,7 @@ SCHEMA = 'heartside-batch/1'
 DAILY_CEILING = 5
 NEW_YORK = ZoneInfo('America/New_York')
 REASONS = {'unlocked': 'no lock on this exact post', 'unreviewed': 'the lock gate holds it', 'uncounted': 'no counted route to an order',
+           'dead_end': 'the caption sends a buyer nowhere we can count',
            'undated': 'no usable due time', 'over_ceiling': f'more than {DAILY_CEILING} posts on one platform in a day',
            'repeated': 'the same post twice on one platform'}
 
@@ -100,6 +102,7 @@ def check(root, posts, already=None, registry=None, profiles=None, lock=None):
     pass the ceiling between them."""
     if lock is None:
         from factory import lock
+    profiles = paths.set_profiles() if profiles is None else profiles
     days = collections.Counter(already or {})
     for post in posts:
         days[post['platform'], day_of(post.get('due_at'))] += 1
@@ -109,6 +112,7 @@ def check(root, posts, already=None, registry=None, profiles=None, lock=None):
         day, problems = day_of(post.get('due_at')), lock_problems(root, post, lock)
         if route['path'] == 'none':
             problems.append(('uncounted', route['detail']))
+        problems += [('dead_end', why) for why in paths.dead_ends(post, route['path'], profiles)]
         if day is None:
             problems.append(('undated', 'due_at needs a date, a time and an offset'))
         elif days[post['platform'], day] > DAILY_CEILING:

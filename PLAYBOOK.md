@@ -248,7 +248,8 @@ They never overrule orders.
 - **Pillar:** EMO, ENT, UTIL, PROOF, OFFER.
 - **Format:** REEL, STORY, POST, CAROUSEL, PIN, SHORT, VIDEO, LIVE, REPLY, BIO, LISTING, ARTICLE, EMAIL, NOTE.
 
-Concept numbers run on through the whole engine. The same concept keeps its
+Concept numbers run on through the whole engine. C900 to C999 are reserved: C900 is
+a profile's own link, and C910 to C913 are the gift codes (`engine/codes.py`). The same concept keeps its
 number across platforms.
 
 **Every tracked link.** Build it with `python3 growth.py link <url>

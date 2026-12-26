@@ -75,6 +75,16 @@ def counted_path(row, registry, profiles):
     return 'none', 'no tracked link, registered code or profile link'
 
 
+def dead_ends(row, path, profiles):
+    """What this caption tells a buyer to do that cannot work or cannot be counted, even when the post has another path."""
+    platform, out = (row.get('platform') or '').strip().lower(), []
+    if BIO.search(' '.join([row.get('caption') or '', row.get('link') or ''])) and platform not in profiles:
+        out.append(f'it says "Link in bio", and config/profile-links.json has no date for {platform or "this platform"}')
+    if platform == 'facebook' and path != 'tracked_link':
+        out.append('a Facebook post needs its own tracked link: python3 growth.py link <url> <creative id>')
+    return out
+
+
 def batch_row(item):
     """One post of a scheduler batch file (docs/social/*-buffer-week.json) as a Schedule row. The file holds no
     creative id, so the row's own is the one tag in its text; two different tags leave it empty, and uncounted."""
