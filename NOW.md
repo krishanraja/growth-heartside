@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The goal sentence in docs/NORTH_STAR.md now reads "By 29 March 2027", by Krish's ruling of 26 December. The daily report quotes the same sentence. The number, its weekly steps and the pause are unchanged. (2026-12-26)
 - The documents agree with the code and with Krish's ruling of 25 December: the number's date is 29 March 2027, the number and report jobs compare with the ladder in docs/NORTH_STAR.md, and nothing offers a person checking orders as proof. (2026-12-26)
 - The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. Nothing in the change concerns Heartside, so no code changed. (2026-12-26)
 - The daily report can now tell Control Center whether the present pace reaches this week's step, and how old the sales reading is. The protocol copy is 1.62.0, byte for byte. (2026-12-26)
