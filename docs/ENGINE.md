@@ -294,6 +294,22 @@ orders or generates media on their behalf. Report fingerprints include creative
 status and insight observations, so importing evidence refreshes the learning
 report without replacing a completed day's creative.
 
+## Reading the posts back
+
+`engine/readers.py` keeps each sent post's numbers at 24 hours, 72 hours and 7 days. They feed the winners and stops of
+`factory/loop.py`, the test cards (`engine/test_cards.py`), the forecast, the check-in after a go-live's first results, and
+the report's `post_metrics` where Control Center takes them. See them with `python3 growth.py cards`.
+
+- **How they arrive.** As operator events (`growth.py events import`), counts only:
+  - `posts`: `reading` is `source` (`buffer`), `since`, `observed_at` and `posts`, Buffer's own Post objects with their metrics;
+  - `shop_report`: `report` is the store-wide aggregate `growth.py metrics import` takes;
+  - `till`: `reading` is the payments readback of `docs/briefs/2026-12-26-shop-follow-through.md`, 5a;
+  - `card`: `reading` is `name`, `value`, `as_of` and `source`, for a number only a person can read.
+- **Unread is never zero.** Buffer prints 0 for a post it never measured, so a post with no reach and no views is unread.
+- **Only this engine's channels** count (`HEARTSIDE_BUFFER_CHANNELS`), because the Buffer account is shared. Unset, nothing is read.
+- **Nothing reads by itself yet.** The runner has no Buffer key, which is Krish's to add, and this repository has no client
+  that opens a connection to Buffer. `readers.pull` takes such a client once there is a key.
+
 ## The weekly forecast
 
 `engine/forecast.py` works out what four weeks at the present pace would bring, from the sum in

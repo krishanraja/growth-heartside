@@ -260,3 +260,27 @@ def prediction_counts(prediction, placement):
         return _when(prediction['saved_at']) < _when(placement['posted_at'])
     except (KeyError, TypeError, ValueError):
         return False
+
+
+def main(argv=None):
+    """Print the week's calls from what engine/readers.py kept. It reads the engine's own ledger and writes nothing to it."""
+    import argparse
+    import sys
+    from contextlib import closing
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument('--db', default=str(root / 'local/engine.sqlite3'))
+    args = parser.parse_args(argv)
+    if not Path(args.db).is_file():
+        print('No engine ledger is on this computer, so nothing was read: no winner is named and nothing is stopped.')
+        return 0
+    sys.path.insert(0, str(root))
+    from engine import ledger, readers
+    with closing(ledger.connect(args.db)) as db:
+        print('\n'.join(readers.lines(readers.week(db, dt.datetime.now(dt.timezone.utc)))))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

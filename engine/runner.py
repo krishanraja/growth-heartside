@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from . import ad_audit, ai_answers, assets, dashboard, engine_state, forecast, insights, ledger, media, offers, pause, review, retention, social
+from . import ad_audit, ai_answers, assets, dashboard, engine_state, forecast, insights, ledger, media, offers, pause, readers, review, retention, social, test_cards
 
 # A failed job's reason is printed in the public Actions log, so it is cut down to the engine's own words.
 REDACT = (
@@ -348,6 +348,8 @@ def run_job(root, growth, job, day):
                 write_json(out / 'forecast.json', ahead)
                 pack['items'].insert(0, {'platform': 'other', 'target_name': 'Forecast', 'text': '\n'.join(forecast.lines(ahead)),
                                          'why': 'The sum of 13 November on the newest readings. An unread or old reading makes it unknown.'})
+                # The Order Loop's winners and stops, and its test cards, on the posts and counts read so far.
+                write_json(out / 'order_loop.json', {'week': readers.week(db, now), 'cards': test_cards.read(db, now)})
                 if old := forecast.sales_age(db, now):
                     pack['headline'] = f"{old} {pack['headline']}"
             result = {'data_access': 'Imported aggregate ledger only. Native dashboards and the Shopify connector are session capabilities, not credentials in this runner.'}

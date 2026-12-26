@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import ad_audit, assets, autonomy, forecast, insights, ledger, media, social
+from . import ad_audit, assets, autonomy, forecast, insights, ledger, media, readers, social, test_cards
 
 
 def validate_creative(root, db, creative_id, revision):
@@ -76,8 +76,23 @@ def apply(root, db, events):
             if set(event) != {'event_id', 'type', 'reading'}:
                 raise ValueError('forecast event uses the exact allowlisted schema')
             forecast.record(db, event['reading'])
+        elif event.get('type') == 'posts':
+            # One read of Buffer's sent posts (engine/readers.py): numbers, addresses and creative ids; captions are not kept.
+            if set(event) != {'event_id', 'type', 'reading'}:
+                raise ValueError('posts event uses the exact allowlisted schema')
+            readers.record(db, event['reading'], autonomy.channels())
+        elif event.get('type') == 'shop_report':
+            # Store-wide visits, carts and checkouts, as counts (engine/ledger.py import_report).
+            if set(event) != {'event_id', 'type', 'report'}:
+                raise ValueError('shop report event uses the exact allowlisted schema')
+            ledger.import_report(db, event['report'])
+        elif event.get('type') in ('till', 'card'):
+            # The payments readback, or one number read by hand for a test card (engine/test_cards.py).
+            if set(event) != {'event_id', 'type', 'reading'}:
+                raise ValueError('till and card events use the exact allowlisted schema')
+            (test_cards.record_till if event['type'] == 'till' else test_cards.record)(db, event['reading'])
         else:
-            raise ValueError('operator events record only creative status, aggregate insights, social history, sessions by channel, forecast readings or autonomy records')
+            raise ValueError('operator events record only creative status, aggregate insights, social history, sessions by channel, forecast, post, shop, till and card readings, or autonomy records')
         with db:
             db.execute('INSERT INTO operator_events VALUES(?,?,?)', (event['event_id'], fingerprint, ledger.now()))
         results.append({'event_id': event['event_id'], 'status': 'applied'})

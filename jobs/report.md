@@ -49,7 +49,9 @@ Kind `report`. Part 7 in `PLAYBOOK.md`. Time for Krish: about 15 minutes.
    system must exist where I am shown every week what's working and what's not, but the system automatically
    incorporates what analyzes why things are working better than others").
    - Read the week's `post_check` and `boost` records and the 24 h, 72 h and 7 day readings Codex handed in
-     (`growth.py social status`), and `python3 factory/loop.py`'s candidates, winners and kills.
+     (`growth.py social status`), and `python3 factory/loop.py`'s candidates, winners and kills. `python3 growth.py cards`
+     prints them with the test cards (`engine/test_cards.py`); the job writes both to `order_loop.json`. Unread is never zero:
+     name what was not read. A session whose Buffer tools can read hands in the sent posts as a `posts` event first.
    - Name the three posts that earned the most genuine interest (sends, saves, follows, comments and average
      watch time per 1,000 reached, like with like) and the three that earned the least, each with why, in one
      line, against `docs/HUMOUR.md`'s three parts and the post's opening shot.

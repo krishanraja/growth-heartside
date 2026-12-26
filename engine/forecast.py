@@ -13,7 +13,7 @@ import datetime as dt
 import json
 import math
 
-from . import attribution, engine_state, ledger
+from . import attribution, engine_state, ledger, readers
 
 FRESH_DAYS = 7  # config/revenue-desk.json freshness_days; tests/test_forecast.py holds the two together
 WEEKS = 4       # the North Star number is a trailing four weeks
@@ -62,6 +62,8 @@ def inputs(db, now):
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='forecast_factors'").fetchone():
         for r in db.execute('SELECT * FROM forecast_factors'):
             offer(r['factor'], r['value'], r['as_of'], r['source'])
+    for factor, reading in readers.factors(db).items():
+        offer(factor, *reading)
     sales = attribution.latest(db)
     if sales and sales['organic']['orders']:
         offer('basket', sales['organic']['net_sales'] / sales['organic']['orders'], sales['observed_at'], 'organic orders in the last 28 days')
