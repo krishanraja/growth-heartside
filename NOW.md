@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts. Nothing reads by itself until Krish adds a Buffer key, and the shop is paused. (2026-12-26)
 - The shop has one brief for what happens after a first visit: cart emails, reviews, sharing from the free card, a second gift, and counts that prove the till works. Nothing in it is switched on. (2026-12-26)
 - The playbook and strategy follow heartside's current canon, advertising account numbers are out of the public notes, and no caption can say that a person checks every order, because heartside says that is not what happens. (2026-12-26)
 - The Sunday report opens with a forecast from the sum of 13 November. Every factor but the sales reading is still unread, so the first one will say unknown and name what is missing. (2026-12-26)
