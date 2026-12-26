@@ -371,7 +371,8 @@ terms, being the leader means four things:
 **The moat to test: the share loop.** If each order brings visitors who also
 order (through the digital card, the recipient and sends), growth compounds
 without spend. That is the metric worth owning: new sessions per order that
-come from shares. Today the card has no counted path back to the shop.
+come from shares. Today the card has no counted path
+back to the shop; section 3 of `docs/briefs/2026-12-26-shop-follow-through.md` asks for one.
 
 ## The assumption ledger
 
