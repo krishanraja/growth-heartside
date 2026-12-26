@@ -5,7 +5,8 @@ from pathlib import Path
 import unittest
 
 from engine import engine_state, pause, protocol, review_queue, runner
-from tests.test_protocol import CID, DIRECTIVE, SCHEMA, LoopTests, ReportTests, validate
+from tests import test_protocol
+from tests.test_protocol import CID, DIRECTIVE, SCHEMA, validate
 from tests.test_review_queue import ask, queue
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +44,7 @@ class PauseFileTests(unittest.TestCase):
             self.assertTrue(pause.problem(bad), bad)
 
 
-class PausedReportTests(ReportTests):
+class PausedReportTests(test_protocol.ReportTests):
     """One proposal while paused, the pause said first, and everything else counted behind one hold."""
 
     def setUp(self):
@@ -121,7 +122,7 @@ class PausedReportTests(ReportTests):
 
 
 # Inherited report tests are proved without a pause in tests/test_protocol.py; here only the ones above run.
-for name in [n for n in dir(ReportTests) if n.startswith('test_') and n not in vars(PausedReportTests)]:
+for name in [n for n in dir(test_protocol.ReportTests) if n.startswith('test_') and n not in vars(PausedReportTests)]:
     setattr(PausedReportTests, name, None)
 
 
@@ -144,7 +145,7 @@ class LapsedAskTests(unittest.TestCase):
         self.assertTrue(all(i['answer'] is None for i in items))
 
 
-class PausedLoopTests(LoopTests):
+class PausedLoopTests(test_protocol.LoopTests):
     """The live loop: a paused run spends no model call on new routes and still reports, reads back and finishes."""
 
     def test_a_paused_run_reports_one_proposal_and_never_consults_divergence_engine(self):
@@ -163,7 +164,7 @@ class PausedLoopTests(LoopTests):
         self.assertFalse(self.stand.routes('POST', 'divergent'))
 
 
-for name in [n for n in dir(LoopTests) if n.startswith('test_')]:
+for name in [n for n in dir(test_protocol.LoopTests) if n.startswith('test_')]:
     setattr(PausedLoopTests, name, None)
 
 

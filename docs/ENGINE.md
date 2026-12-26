@@ -341,6 +341,14 @@ A manual run from the Actions tab does the same, as `live` or `synthetic`.
 It renders no media and calls no paid provider. It never posts, sends,
 publishes or spends.
 
+**The autonomy loop (`engine/autonomy.py`), switched off.** A plan or a day's posts arrive in `engine.yml` as an
+operator event of type `autonomy`, pass the batch gate and the creative review, and are kept in the ledger. The daily
+report then shows Krish the plan, the day's batch once the plan is approved, and a check-in every other day. The go-live
+step in `engine.yml` releases a batch he approved: each post once, within 90 minutes of its time, claimed in the ledger
+before the publisher is called and read back after. Its run fails, so that he is told, when a post's outcome is
+unknown or when one was already scheduled before his no; it never unschedules. `python3 growth.py autonomy status`
+says where it stands. `config/autonomy.json` is off, only a stand-in publisher exists, and the pause blocks it.
+
 | Part of the report | What the engine sends |
 |---|---|
 | `net_sales_usd` | Imported Shopify net sales for the London month to date (on the 1st, the month that closed). `measured` only when imported windows cover every day, `stale` when they stop earlier (the window says where), `missing` with a reason otherwise. Overlapping windows are never added together |

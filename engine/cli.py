@@ -7,7 +7,7 @@ from pathlib import Path
 from . import assets, ledger, offers
 
 
-COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent'}
+COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent', 'autonomy'}
 
 
 def add_commands(sub):
@@ -42,6 +42,8 @@ def add_commands(sub):
     rev.add_argument('--template', action='store_true', help='print the review file to fill in: every verdict the floor is owed')
     chk = steps.add_parser('check', help="the floor's still checks on one roll; exit 1 names each failure with Krish's words")
     chk.add_argument('roll'); chk.add_argument('--stage', choices=['prompt', 'review'], default='review')
+    auto = sub.add_parser('autonomy', help='The plan, go-live and check-in loop (engine/autonomy.py): off, and with no live publisher')
+    auto.add_argument('action', choices=['status', 'act'])
     dv = sub.add_parser('divergent', help='Consult divergent-thinker at will through Control Center; prints its JSON, writes nothing to his list (docs/ENGINE.md)')
     dv.add_argument('op', choices=['map', 'provoke', 'challenge', 'diverge', 'score', 'record'])
     dv.add_argument('--problem', help='the problem (every op but record)'); dv.add_argument('--context')
@@ -118,6 +120,9 @@ def run(args, growth):
         result = control_center.probe(growth.BASE, growth.token())
         print(json.dumps(result, indent=2))
         raise SystemExit(0 if result['authenticated'] else 1)
+    if args.cmd == 'autonomy':
+        from . import autonomy
+        raise SystemExit(autonomy.main(root, args.action))
     if args.cmd == 'cc':
         from . import protocol
         raise SystemExit(protocol.main(root, growth, args.action, args.mode, args.code))
