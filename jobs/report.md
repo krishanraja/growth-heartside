@@ -63,6 +63,13 @@ Kind `report`. Part 7 in `PLAYBOOK.md`. Time for Krish: about 15 minutes.
    - Show Krish: the report's headline carries the week's one winner and one loser, and the Control Center run
      proposes it as a `check_in` behind `strategy` ("On track?"), with the strategy changes in `exact_payload`.
    - What needs his browser is read by Codex in a session he can watch, and named as unread until it is.
+4c. **The forecast** (`engine/forecast.py`; the job writes `forecast.json` and puts it first in the report). It is the
+   sum of 13 November (`docs/plans/2026-11-13-order-loop.md`, "The model") on this week's readings, against the step
+   four weeks on.
+   - A factor nobody read, or read more than 7 days ago, makes the answer unknown. Name it; never fill it.
+   - Record a factor you read today as an operator event of type `forecast`: `factor`, `value`, `as_of`, `source`.
+   - When the sales reading itself is more than 7 days old, its age opens the report, after the pause while there is one.
+   - Say which one factor, moved to a figure this engine has already reached once, brings the step closest.
 5. Then:
    - **Scale, iterate, hold or kill**, for each creative family, channel and
      job, with the evidence. Write each test as a test record and name each

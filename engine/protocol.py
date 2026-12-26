@@ -15,7 +15,7 @@ import re
 import sqlite3
 from zoneinfo import ZoneInfo
 
-from . import ai_answers, attribution, autonomy, control_center, credits, divergent as divergent_thinker, drive_library, engine_state, ledger, offers, pause, review_queue
+from . import ai_answers, attribution, autonomy, control_center, credits, divergent as divergent_thinker, drive_library, engine_state, forecast, ledger, offers, pause, review_queue
 from .control_center import CODE, Client, ProtocolError, report_digest, sha256
 
 ENGINE_ID, PRODUCT_SLUG, SLUG, COMMAND = 'growth-heartside', 'heartside', 'heartside', 'directive'
@@ -429,6 +429,7 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     holds += runner_holds(root, now)
     holds += order_holds(db)
     if db is not None:
+        holds += forecast.holds(db, now)
         latest = db.execute('''SELECT status, count(*) AS n FROM (SELECT status, row_number() OVER (PARTITION BY creative_id
           ORDER BY updated_at DESC, rowid DESC) AS rank FROM creatives) WHERE rank=1 GROUP BY status ORDER BY status''').fetchall()
         activity.append('Read the engine ledger: ' + (', '.join(f'{r["n"]} {r["status"]}' for r in latest) or 'no creative revisions recorded') + '.')

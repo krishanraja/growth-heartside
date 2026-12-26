@@ -294,6 +294,14 @@ orders or generates media on their behalf. Report fingerprints include creative
 status and insight observations, so importing evidence refreshes the learning
 report without replacing a completed day's creative.
 
+## The weekly forecast
+
+`engine/forecast.py` works out what four weeks at the present pace would bring, from the sum in
+`docs/plans/2026-11-13-order-loop.md`, and compares it with the step four weeks on. The Sunday report opens its items with
+it and writes `forecast.json`. It reads dollars per order from the attribution reading and orders per visit from the
+imported reports; the other factors arrive as operator events of type `forecast`. One factor unread, or read more than
+7 days ago, makes the answer unknown. A reading that has gone too old is one hold in the daily report.
+
 ## Boost audit
 
 `python3 growth.py ads audit [--traffic FILE] [--boosts FILE] [--json]` checks every imported `boost` record

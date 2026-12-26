@@ -25,6 +25,10 @@ conversion x counted share x basket x Christmas factor. Today's upper bound is a
 | Base (tap rate 0.33%, conversion 1%, $45) | $0 | $0.37 | $2 | $5 | $7 | $8 | $8 |
 | Breakout plus late gift (1%, 2%, $85) | $0 | $7 | $74 | $312 | $562 | $804 | $838 |
 
+*Note, 26 December 2026: this table cannot be worked out again from this file. It prints the tap rate, conversion and
+basket, but not the posts a week, US share, counted share or Christmas factor behind each date. `engine/forecast.py`
+uses the same sum each week with every factor and its source written down.*
+
 $50,000 needs roughly 44,000 to 600,000 views per buy placement; today's average is 56. Only a borrowed
 audience closes that, which is why ruling 11 (creators, by rule) is the lever as large as the gap.
 
