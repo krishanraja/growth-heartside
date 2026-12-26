@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import assets, autonomy, insights, ledger, media, social
+from . import ad_audit, assets, autonomy, insights, ledger, media, social
 
 
 def validate_creative(root, db, creative_id, revision):
@@ -66,8 +66,13 @@ def apply(root, db, events):
             if set(event) != {'event_id', 'type', 'record'}:
                 raise ValueError('autonomy event uses the exact allowlisted schema')
             autonomy.stage(root, db, event['record'])
+        elif event.get('type') == 'traffic':
+            # Sessions by channel and period, counts only, for the boost audit (engine/ad_audit.py).
+            if set(event) != {'event_id', 'type', 'traffic'}:
+                raise ValueError('traffic event uses the exact allowlisted schema')
+            ad_audit.store_traffic(db, event['traffic'])
         else:
-            raise ValueError('operator events record only creative status, aggregate insights, social history or autonomy records')
+            raise ValueError('operator events record only creative status, aggregate insights, social history, sessions by channel or autonomy records')
         with db:
             db.execute('INSERT INTO operator_events VALUES(?,?,?)', (event['event_id'], fingerprint, ledger.now()))
         results.append({'event_id': event['event_id'], 'status': 'applied'})

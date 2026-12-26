@@ -44,18 +44,29 @@ FIELDS = {
               'window_end', 'status', 'spend_usd', 'results', 'organic_before', 'evidence', 'supersedes',
               # Read with the results so the boost audit (engine/ad_audit.py) can check them: the campaign objective,
               # the Shop now button's website URL, and the review board item or Krish's words that approved it.
-              'objective', 'destination_url', 'approval'},
+              'objective', 'destination_url', 'approval',
+              # Meta's learning phase as Ads Manager shows it, and why when the campaign never left it (HS-M06).
+              'learning_phase', 'learning_reason'},
+    # Whether Meta can be believed about the shop: one reading of Events Manager, signed in as Krish (HS-M01 to HS-M05).
+    # Yes or no, and Meta's own word for the match. Never an account, pixel or person's identifier.
+    'measurement': {'kind', 'channel', 'at', 'at_precision', 'source', 'status', 'evidence', 'supersedes',
+                    'pixel_receiving', 'server_events', 'deduplicated', 'match_quality', 'domain_verified'},
 }
 REQUIRED = {'engagement': {'kind', 'test_id', 'stage', 'channel', 'at', 'source'},
             'follower_check': {'kind', 'channel', 'at', 'status', 'source'},
             'monitor': {'kind', 'channel', 'state', 'at', 'source'},
             'post_check': {'kind', 'channel', 'at', 'source', 'post_url', 'status', 'evidence'},
-            'boost': {'kind', 'channel', 'at', 'source', 'post_url', 'platform', 'window_start', 'window_end', 'status', 'evidence'}}
+            'boost': {'kind', 'channel', 'at', 'source', 'post_url', 'platform', 'window_start', 'window_end', 'status', 'evidence'},
+            'measurement': {'kind', 'channel', 'at', 'source', 'status', 'evidence'}}
 CHECK_STATUS = ('verified', 'mismatch', 'unavailable')
 BOOST_PLATFORMS = ('meta', 'tiktok')
 BOOST_OBJECTIVES = ('landing_page_views', 'link_clicks', 'engagement', 'reach', 'video_views', 'sales', 'boost_button', 'other')
 BOOST_RESULTS = ('impressions', 'reach', 'video_views_3s', 'thruplays', 'link_clicks', 'landing_page_views',
-                 'add_to_cart', 'checkouts', 'purchases', 'purchase_value_usd', 'follows', 'shares', 'saves')
+                 'add_to_cart', 'checkouts', 'purchases', 'purchases_click', 'purchases_view', 'purchase_value_usd',
+                 'follows', 'shares', 'saves')
+LEARNING = ('left', 'learning', 'learning_limited')
+MATCH_QUALITY = ('poor', 'ok', 'good', 'great')
+MEASURED = ('pixel_receiving', 'server_events', 'deduplicated', 'domain_verified')
 
 
 def setup(db):
@@ -79,7 +90,7 @@ def text_sha(text):
 
 def validate(record):
     if not isinstance(record, dict) or record.get('kind') not in FIELDS:
-        raise ValueError('a social record is an engagement, follower_check, monitor, post_check or boost record')
+        raise ValueError('a social record is an engagement, follower_check, monitor, post_check, boost or measurement record')
     kind = record['kind']
     if not REQUIRED[kind] <= set(record) or not set(record) <= FIELDS[kind]:
         raise ValueError(f'{kind} uses the exact allowlisted fields: {sorted(FIELDS[kind])}')
@@ -114,6 +125,18 @@ def validate(record):
             raise ValueError('a counted follower check carries a whole count')
         if record['status'] == 'unavailable' and 'count' in record:
             raise ValueError('an unavailable check carries no count')
+    elif kind == 'measurement':
+        seen = [k for k in (*MEASURED, 'match_quality') if k in record]
+        if record['channel'] not in ('facebook', 'instagram'):
+            raise ValueError('a measurement reading is of Meta: channel facebook or instagram')
+        if record['status'] not in ('counted', 'unavailable') or (record['status'] == 'counted') != bool(seen):
+            raise ValueError('a counted measurement carries what Events Manager showed; an unavailable one carries nothing')
+        if any(not isinstance(record[k], bool) for k in MEASURED if k in record):
+            raise ValueError(f'{MEASURED} are true or false; leave out what was not shown')
+        if record.get('match_quality') not in (None, *MATCH_QUALITY):
+            raise ValueError(f"match_quality is Meta's own word: one of {MATCH_QUALITY}")
+        if re.search(r'\d{9,}', flat):
+            raise ValueError('a measurement holds no account, pixel or event identifier')
     elif kind in ('post_check', 'boost'):
         url = record['post_url']
         if not (url.startswith('https://') and any(h in url.split('/')[2] for h in HOSTS[record['channel']])):
@@ -139,6 +162,8 @@ def validate(record):
             approval = record.get('approval')
             if approval is not None and not (isinstance(approval, dict) and isinstance(approval.get('words'), str) and approval['words'].strip()):
                 raise ValueError("approval is shaped like an engagement test's: Krish's exact words, by, date, where and scope")
+            if record.get('learning_phase') not in (None, *LEARNING):
+                raise ValueError(f'learning_phase is one of {LEARNING}, as Ads Manager shows it')
             if record['status'] not in ('counted', 'unavailable'):
                 raise ValueError('a boost reading is counted or unavailable; unavailable is never zero')
             if record['status'] == 'counted':
@@ -155,6 +180,11 @@ def validate(record):
     return record
 
 
+def clicked_purchases(results):
+    """Sales after a click. Meta also claims sales from people who only saw the advert; those are never buying intent."""
+    return results.get('purchases_click', results.get('purchases')) or 0
+
+
 def boost_verdict(boost):
     """What a boost bought, from its own results. Interest is shown by buying intent (add to cart, checkout,
     purchase), never by paid reach: a boost that bought landing visits and no cart is reach without interest."""
@@ -162,7 +192,7 @@ def boost_verdict(boost):
         return {'verdict': 'unmeasured', 'why': 'no reading from Ads Manager yet; Codex reads it in Krish\'s browser'}
     r, spend = boost['results'], boost['spend_usd']
     visits = r.get('landing_page_views') or r.get('link_clicks') or 0
-    intent = (r.get('add_to_cart') or 0) + (r.get('checkouts') or 0) + (r.get('purchases') or 0)
+    intent = (r.get('add_to_cart') or 0) + (r.get('checkouts') or 0) + clicked_purchases(r)
     out = {'spend_usd': spend, 'visits': visits, 'intent_actions': intent,
            'cost_per_visit_usd': round(spend / visits, 2) if visits else None}
     if intent:

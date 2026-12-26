@@ -65,6 +65,18 @@ All must be true in the launch packet.
 6. **AI labelling.** No AI label is switched on or added (floor `no-ai-label`, `AGENTS.md` rule 4). A label Meta sets by itself is left as Meta sets it: removing it is a setting change, which stays with Krish (rule 1).
 7. **A named spend.** Krish says go on the exact packet immediately before launch. The engine never spends (AGENTS.md rule 1).
 
+Gates 8 to 14 ask whether Meta's own numbers can be believed. The boost audit checks them as HS-M01 to HS-M07
+(`engine/ad_audit.py`). Each is unknown until a person signed in to Meta reads it, and unknown again after 7 days.
+
+8. **The Meta pixel receives events** from heartside.io. Gate 4 found it on the page; this one is read in Events Manager.
+9. **Events also arrive from the server**, through Meta's Conversions API.
+10. **One sale is counted once.** Where the browser and the server both report it, Meta treats them as one event.
+11. **Meta can match events to people.** Its event match quality reads good or great.
+12. **heartside.io is a verified domain in Meta.**
+13. **The campaign has left its learning phase**, or the record says why it has not. Read once the boost is running.
+14. **Sales after a click are kept apart from sales Meta claims after a view only.** A view-only sale is never counted as
+    buying intent. Read once the boost has a sale to claim.
+
 ## The test
 
 - **Cap:** $250 in total. It replaces the earlier $90 F12 opening A/B, whose guard-first arm is not a live post.
@@ -147,3 +159,9 @@ Yes, $20 a day, Meta first, the landing-page-views objective, a paid-tagged prod
 with no boost on record (`engine/ad_audit.py`, `docs/audits/2026-11-15-hyperframes-and-claude-ads.md`). A missing
 field is unknown, never a pass, and lowers the audit's evidence coverage; below 60% it shows no score at all. It
 reads records only and prints proposals for Krish's Yes.
+
+For gates 8 to 12 the reader also records one `measurement` a week while a boost is planned or running: `pixel_receiving`,
+`server_events`, `deduplicated` and `domain_verified` (each true or false), and `match_quality` in Meta's own word (`poor`,
+`ok`, `good` or `great`). What was not shown is left out, and no account, pixel or event number is written down. For gates
+13 and 14 the `boost` record gains `learning_phase`, `learning_reason`, `purchases_click` and `purchases_view`. The
+week's sessions by channel go in as an operator event of type `traffic`, which the Sunday job reads.

@@ -8,6 +8,7 @@ Newest first. Record his words with the date, then change the job file and
   - `review/queue.json`: three asks whose moment passed are marked `lapsed` with the reason (`d6-pinterest-lane`, `d11-late-gift`, `sunday-plan-or-target`). A lapsed ask is never his answer; an answer he already gave to one still shows as his.
   - `python3 growth.py batch check` (Step 9): a batch of posts is refused whole unless every post is locked, reviewed, counted and inside five a day on its platform. It refuses all 105 posts of 18 November.
   - The plan, go-live and check-in loop (Step 1, `engine/autonomy.py`), switched off. On sending he chose "Yes, except my network.": one approval of a day's exact batch may release every post in it, each with a receipt. Only a stand-in publisher exists; who writes to Buffer is still his ruling to make.
+  - Seven checks on whether Meta's own numbers can be believed (Step 10, `docs/PAID-BOOSTS.md` gates 8 to 14). None has been read yet, so each reports unknown.
   - His decisions are now read to the last page. Control Center gives 100 at a time, so a long history could have hidden his newest answer.
   - `docs/GET-GOING.md` gains Steps 8 to 16, the plan's work for this engine. No job, schedule or `automations.json` entry changed. Nothing was posted, sent or spent.
 

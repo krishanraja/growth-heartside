@@ -173,12 +173,14 @@ def run(args, growth):
         if args.boosts:
             doc = json.loads(Path(args.boosts).read_text())
             records = [e.get('record', e) for e in (doc if isinstance(doc, list) else doc.get('events', []))]
-            boosts = [social.validate(dict(r)) for r in records if r.get('kind') == 'boost']
+            boosts, readings = ([social.validate(dict(r)) for r in records if r.get('kind') == kind] for kind in ('boost', 'measurement'))
+            stored = None
         else:
             with closing(ledger.connect(root / 'local/engine.sqlite3')) as db:
-                boosts = social.rows(db, 'boost')
-        traffic = json.loads(Path(args.traffic).read_text()) if args.traffic else None
-        report = ad_audit.audit(boosts, traffic, social.when(args.now) if args.now else dt.datetime.now(dt.timezone.utc))
+                boosts, readings, stored = social.rows(db, 'boost'), social.rows(db, 'measurement'), ad_audit.stored_traffic(db)
+        traffic = json.loads(Path(args.traffic).read_text()) if args.traffic else stored
+        report = ad_audit.audit(boosts, traffic, social.when(args.now) if args.now else dt.datetime.now(dt.timezone.utc),
+                                measurement=max(readings, key=lambda r: social.when(r['at']), default=None))
         print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else '\n'.join(ad_audit.lines(report)))
         return
     if args.cmd == 'drive':
