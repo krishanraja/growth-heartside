@@ -17,7 +17,7 @@ Written 2026-10-18 by Control Center. This brief **supersedes `docs/CONTROL-CENT
 | Slug in the path | `heartside` |
 | `engine_id` | `growth-heartside` |
 | `product_slug` | `heartside` |
-| Aim | Organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press. By 2026-12-31 |
+| Aim | Organic posts sell more Heartside gifts than paid ads ever have, and every winning format was found by this engine and approved by Krish in one press. By 2026-12-31 as registered; Krish moved the date to 29 March 2027 on 25 December (`docs/NORTH_STAR.md`) |
 | Objectives | `net_sales_usd`: target 10,000 USD per month (Europe/London, Shopify net sales); `organic_orders`: no target set yet; `organic_net_sales_usd`: net sales attributed to organic posts, trailing 4 weeks (Europe/London), registered on 29 Oct 2026 (Control Center migration `20261112200000`) with a target of 25,000 USD, the North Star's target before Krish raised it to 50,000 USD on 10 Nov (`docs/NORTH_STAR.md`). Since 12 Nov the directive takes this objective's target from this repository's own `north-star-metric` block, read by Control Center's morning North Star refresh, so a change Krish makes there needs no migration (krishanraja/control-center#718); Control Center corrected its stored copy to 50,000 the same day (read back 12 Nov). It is the North Star number Control Center reads from each live report |
 | Cadence | daily |
 | State | Live loop enabled. The first run completed on 2026-10-19; the scheduled 2026-10-23 run succeeded. Use the current protocol and repository workflow for operating details |
@@ -36,7 +36,7 @@ The full spec is `docs/control-center/ENGINE-PROTOCOL.md`, with the report and d
 2. `GET {base}/api/growth/engines/heartside/directive` returns today's `next_action`, your objectives with their targets and latest values, his decisions of the last seven days, and the walls.
 3. Do the work, inside the walls. The rule, word for word: "Nothing sends, posts, spends, deletes or changes a permission without a decision from Krish whose payload_sha256 matches what you are about to do."
 4. `POST {base}/api/growth/engines/heartside/reports` with header `Idempotency-Key: {run_id}`. The body is the report envelope:
-   - `schema_version` (`"1.0.0"` in this original brief; the engine now sends `1.20.0` when the report carries its state, `1.16.0` when the run spent credits, `1.0.0` otherwise), `engine_id`, `product_slug`, `run_id`, `mode`, `observed_at`, `source`, `status`
+   - `schema_version` (`"1.0.0"` in this original brief; the engine now sends `1.62.0` when the report carries the forecast or the hold for an old reading, `1.20.0` when it carries its state, and otherwise the version its other fields need), `engine_id`, `product_slug`, `run_id`, `mode`, `observed_at`, `source`, `status`
    - `objectives[]`, `activity[]`, `proposals[]`, `events[]`, `holds[]`
    - `payload_sha256`: the SHA-256 of the canonical JSON without that field, with keys sorted at every depth and no whitespace
 

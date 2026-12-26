@@ -10,6 +10,7 @@ Newest first. Record his words with the date, then change the job file and
   - The plan, go-live and check-in loop (Step 1, `engine/autonomy.py`), switched off. On sending he chose "Yes, except my network.": one approval of a day's exact batch may release every post in it, each with a receipt. Only a stand-in publisher exists; who writes to Buffer is still his ruling to make.
   - Seven checks on whether Meta's own numbers can be believed (Step 10, `docs/PAID-BOOSTS.md` gates 8 to 14). None has been read yet, so each reports unknown.
   - The Sunday report opens with a forecast (Step 11): what four weeks at this pace would bring, or which readings are missing. No target changed.
+  - The documents were read against the code again: the number's date is 29 March 2027 everywhere, the number and report jobs compare with the ladder in `docs/NORTH_STAR.md`, and no document points to a person checking orders as proof.
   - The daily report carries the forecast and an old sales reading in Control Center's own fields, and `docs/control-center/` is its protocol bundle 1.62.0.
   - A counted route for every post (Step 15): eight discount-free codes, one per gift and platform, instead of 60, and the batch check refuses a "Link in bio" that leads nowhere.
   - Post readings and the ten test cards (Step 14), proved on made-up posts: `python3 growth.py cards` prints the winners, the stops and what is unread. Nothing reads Buffer by itself until Krish adds a key.

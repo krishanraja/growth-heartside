@@ -370,7 +370,9 @@ commit. Creative revisions are kept in `local/engine.sqlite3`.
 any actual work in control-center, only pass me a brief once you have completed
 your work." Implement only in this growth repository. Do not edit, merge,
 migrate or deploy Control Centre. Generate its compatible reports locally and
-hand Krish `docs/CONTROL-CENTRE-BRIEF.md` after finishing growth work. Central
+tell Krish what changed after finishing growth work. The brief this rule first
+named, `docs/CONTROL-CENTRE-BRIEF.md`, was superseded on 18 October by
+`docs/CONTROL-CENTER-BRIEF.md`. Central
 delivery is disabled by default, even if the secret is available. Do not enable
 `HEARTSIDE_ENABLE_CC_DELIVERY` without a later explicit instruction to integrate.
 The engine works independently of that dashboard.
@@ -388,8 +390,9 @@ received, by its id only, and acts on none of his words: a working session on
 this repository takes the instruction up, and his words are never printed,
 logged or committed (`engine/engine_state.py`). It never posts, sends, spends
 or writes engine state. Pack delivery above is unchanged. An approved go-live
-is taken live by the engine's go-live step ("Autonomy" above) once that step is
-built; anything else he approves he still does by hand (rule 1).
+is taken live by the engine's go-live step ("Autonomy" above), which is built
+and switched off, with no live publisher yet. Until it is on, and always for anything
+that is not a go-live, he acts by hand (rule 1).
 
 ## The schedule (New York time)
 
