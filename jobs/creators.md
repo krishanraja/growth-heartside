@@ -3,8 +3,8 @@
 **Off the schedule since 14 November 2026** (Ruling, Krish, 2026-11-14: "I agree with everything else" to the recommendation "stop the daily content pack nobody reads"). This job never falls due and is not part of `growth.py run --job all`. It runs only when a session or Krish names it: `python3 growth.py run --job creators`.
 
 Kind `partners`. Part 5 in `PLAYBOOK.md`. Time for Krish: about 10 minutes.
-The plan is the canon's (`docs/POSITIONING.md` section 6, part 1, and
-`docs/V3-GIFTS-FROM-YOUR-DOG.md` section 8). Krish approved 20 gifted US
+The plan came from two heartside files that are now history, so read the
+current canon the sync prints for the gift and its terms. Krish approved 20 gifted US
 creators: each films their partner opening a gift from their dog, disclosed
 in the post. Nothing is sent, gifted or ordered without Krish's yes for that
 creator.

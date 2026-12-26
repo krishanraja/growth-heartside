@@ -96,8 +96,10 @@ Kind `report`. Part 7 in `PLAYBOOK.md`. Time for Krish: about 15 minutes.
    low-volume results inconclusive. First-party event and purchase-flow
    fixes go back to the Heartside product handoff as evidence and a brief.
 7. End with one call and one counterpoint. Headline: the week in one plain
-   line, for example "Week 2: 11 orders ($604), behind 15 by 1 Nov by 4; the
-   partner reveal is the winner". Check, then post.
+   line, against this week's step on the ladder in `docs/NORTH_STAR.md`, for
+   example "11 orders this week; organic posts are at $604 of this week's $654
+   step, and the partner reveal sold most". While the shop is paused, say that
+   first. Check, then post.
 
 Control Center is the unified reporting destination. `growth.py dashboard`
 prepares numbers and progress packs with reporting windows, coverage and

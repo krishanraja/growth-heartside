@@ -81,7 +81,9 @@ adapts the documents to Heartside's canon and Krish's rules.
 
 The documents were written for a generic UK store selling personalized pet
 accessories, with nothing known about it. Heartside is known. Each change is
-recorded here so no session "fixes" it back:
+recorded here so no session "fixes" it back. `docs/POSITIONING.md` and
+`docs/V3-GIFTS-FROM-YOUR-DOG.md`, named below, were heartside files and are
+now in its history; its current canon is what `python3 growth.py sync` prints:
 
 1. **US, not UK.** Heartside sells to the US only, in US English, with free
    US shipping (`docs/POSITIONING.md`). The documents' UK defaults, UK
@@ -92,8 +94,8 @@ recorded here so no session "fixes" it back:
    Heartside's one idea, a gift from the dog, with the mug as the
    hero object. The gifts are never split into separate campaigns.
 3. **No making or packing footage.** Printful prints and ships every order.
-   Proof comes from the chat on a phone, the real print files and the human
-   check. The documents' "Pack an Order With Me" and engraving shows are out.
+   Proof comes from the chat on a phone, the real print files and the
+   painting the buyer sees before paying, never a person checking orders. The documents' "Pack an Order With Me" and engraving shows are out.
 4. **The product on screen is always the real design.** AI never draws the
    product and never shows AI "customers" (`docs/HANDOFF.md`, rule 4;
    `docs/POSITIONING.md`, section 6). This is stricter than the documents,
@@ -114,9 +116,9 @@ recorded here so no session "fixes" it back:
    publish, send, spend, app install and setting change is a draft in a pack
    for Krish.
 9. **$10,000 in 30 days is a stretch target, never a promise.** The documents
-   say so themselves. Krish's stated goal is $10,000 a month. The canon's
-   first window is about $10,000 by the 10 December order-by date, with the
-   checkpoints in `docs/POSITIONING.md`. The report states real numbers and
+   say so themselves. Krish's stated goal is $10,000 a month. The
+   number this engine is measured on is the ladder in `docs/NORTH_STAR.md`.
+   The report states real numbers and
    what they imply, never a projection dressed as a forecast.
 10. **The public repository holds no customer data.** The documents keep a
     rights ledger, customer content and comment logs in a database. Here
