@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- `python3 growth.py batch check FILE` refuses a batch of posts unless each one is locked, reviewed, has a counted route to an order and stays inside five a day on its platform. It refuses all 105 posts scheduled on 18 November. (2026-12-26)
 - The daily report now reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
 - The North Star file now names the goal of Krish's that this repository serves, says in one line what the repository is there for, and uses plain sentences for both. The number was kept and its date moved from 28 December 2026 to 29 March 2027 by Krish's ruling of 25 December 2026, with new weekly steps from 28 December; the missed date and the last reading stay in `docs/NORTH_STAR.md`. (2026-12-25)
 - The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
