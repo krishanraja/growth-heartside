@@ -125,6 +125,38 @@ def _code(status, body):
                 status, 'server_error' if status >= 500 else 'unexpected_status')
 
 
+DECISIONS_PAGE, DECISIONS_PAGES = 100, 50
+
+
+def decisions_paged(client, since):
+    """Every decision of his after `since`, each once, oldest first, or None when the pages do not end.
+
+    Control Center serves 100 a read. One read of a long history would leave out the newest, which can be a no, so a
+    full page is followed by the next, starting a second early so that a decision sharing that time is never dropped."""
+    def at(value):
+        try:
+            moment = dt.datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+        except ValueError:
+            return None
+        return moment.astimezone(dt.timezone.utc) if moment.tzinfo else None
+    since, out, seen = at(since), [], set()
+    for _ in range(DECISIONS_PAGES):
+        page = client.decisions(since.strftime('%Y-%m-%dT%H:%M:%SZ'))
+        for item in page:
+            key = json.dumps(item, sort_keys=True, default=str)
+            if key not in seen:
+                seen.add(key)
+                out.append(item)
+        if len(page) < DECISIONS_PAGE:
+            return out
+        times = [t for t in (at(d.get('decided_at')) for d in page if isinstance(d, dict)) if t]
+        following = max(times) - dt.timedelta(seconds=1) if times else since
+        if following <= since:
+            return None
+        since = following
+    return None
+
+
 class Client:
     """The engine's protocol calls. One bearer, one engine, no retries of a write."""
 

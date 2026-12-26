@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import assets, insights, ledger, media, social
+from . import assets, autonomy, insights, ledger, media, social
 
 
 def validate_creative(root, db, creative_id, revision):
@@ -61,8 +61,13 @@ def apply(root, db, events):
             if set(event) != {'event_id', 'type', 'record'}:
                 raise ValueError('social event uses the exact allowlisted schema')
             social.record(db, event['event_id'], event['record'], ledger.now())
+        elif event.get('type') == 'autonomy':
+            # A plan or a day's go-lives for the autonomy loop (engine/autonomy.py). Staging proposes and posts nothing.
+            if set(event) != {'event_id', 'type', 'record'}:
+                raise ValueError('autonomy event uses the exact allowlisted schema')
+            autonomy.stage(root, db, event['record'])
         else:
-            raise ValueError('operator events record only creative status, aggregate insights or social history')
+            raise ValueError('operator events record only creative status, aggregate insights, social history or autonomy records')
         with db:
             db.execute('INSERT INTO operator_events VALUES(?,?,?)', (event['event_id'], fingerprint, ledger.now()))
         results.append({'event_id': event['event_id'], 'status': 'applied'})

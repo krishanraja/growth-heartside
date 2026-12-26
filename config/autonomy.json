@@ -1,0 +1,5 @@
+{
+  "schema": "heartside-autonomy/1",
+  "about": "Whether the plan, go-live and check-in loop runs (engine/autonomy.py). Off until Krish has reopened the shop and ruled on who writes to Buffer. Off means: nothing staged is proposed to him and the go-live step does nothing.",
+  "on": false
+}

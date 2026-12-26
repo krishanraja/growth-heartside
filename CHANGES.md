@@ -7,6 +7,8 @@ Newest first. Record his words with the date, then change the job file and
   - `config/pause.json` and `engine/pause.py`: the daily report says the pause first, proposes only the reopening step, which is advice and not an ask, and counts everything else behind one hold. Every scheduled pack's headline opens with the pause. A file that cannot be trusted counts as a pause. An engine he has held in Control Center proposes nothing at all.
   - `review/queue.json`: three asks whose moment passed are marked `lapsed` with the reason (`d6-pinterest-lane`, `d11-late-gift`, `sunday-plan-or-target`). A lapsed ask is never his answer; an answer he already gave to one still shows as his.
   - `python3 growth.py batch check` (Step 9): a batch of posts is refused whole unless every post is locked, reviewed, counted and inside five a day on its platform. It refuses all 105 posts of 18 November.
+  - The plan, go-live and check-in loop (Step 1, `engine/autonomy.py`), switched off. On sending he chose "Yes, except my network.": one approval of a day's exact batch may release every post in it, each with a receipt. Only a stand-in publisher exists; who writes to Buffer is still his ruling to make.
+  - His decisions are now read to the last page. Control Center gives 100 at a time, so a long history could have hidden his newest answer.
   - `docs/GET-GOING.md` gains Steps 8 to 16, the plan's work for this engine. No job, schedule or `automations.json` entry changed. Nothing was posted, sent or spent.
 
 - 2026-11-17: The humour engine on call. Krish asked "does heartside know to consult with the humour engine as and when it needs to double check things?" and, told it only did inside a joke lab run, said "yes".

@@ -72,7 +72,7 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 - **Bar.** The file that goes out is the exact file Krish approved, with its caption and cover, after an independent review and a look inside the app.
 - **Good.** F34, 10 November: "9, file it and lock the structure". Its lock is `factory/locks/F34.json`.
 - **Bad.** The week of 18 November: 105 posts went to the scheduler through a chat connector on one approval (44e9166). Nothing records a lock, review or path check on any of them, and until 26 December no code asked for one.
-- **Check.** Blocks the merge: `python -m unittest tests/test_factory_lock.py` holds an altered line, a wrong product picture and the first five variants of a lock without Krish, and `python -m unittest tests/test_batch_gate.py` proves the batch gate. Run by hand: `python3 growth.py batch check docs/social/2026-11-18-buffer-week.json`, with your own batch file, runs the lock, the finished file's gate, the counted route and the five-a-day limit on every post, and refuses the batch whole.
+- **Check.** Blocks the merge: `python -m unittest tests/test_factory_lock.py` holds an altered line, a wrong product picture and the first five variants of a lock without Krish, `python -m unittest tests/test_batch_gate.py` proves the batch gate, and `python -m unittest tests/test_autonomy.py` proves that one yes releases exactly the batch he saw, once. Run by hand: `python3 growth.py batch check docs/social/2026-11-18-buffer-week.json`, with your own batch file, runs the lock, the finished file's gate, the counted route and the five-a-day limit on every post, and refuses the batch whole.
 - **Judge.** Krish, on [the review board](REVIEW-BOARD.md).
 - **Last result.** 26 December, the batch gate over the week of 18 November: 0 of 105 ready. None names a lock, and 91 have no counted route. The same gate refuses F01, edited the day after its lock.
 - **Raise it.** Before the next batch, run the batch gate and put its result in the approval Krish sees.
@@ -200,7 +200,7 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 | 24 December | The judge was never measured on kept records, and its report could not fail | `python -m unittest tests/test_panel.py` |
 | 24 December | Four of Krish's rules claimed code that did not exist | `python growth.py --self-test` |
 | 20 to 26 December | The shop was paused and the daily run still put asks on Krish's list | `python -m unittest tests/test_pause.py` |
-| 18 November | 105 posts scheduled with no lock, review or path check | `python -m unittest tests/test_batch_gate.py`: `growth.py batch check` refuses that file. A person still runs it, until the go-live step does |
+| 18 November | 105 posts scheduled with no lock, review or path check | `python -m unittest tests/test_batch_gate.py`: `growth.py batch check` refuses that file. A person runs it; the go-live step, still switched off, runs it on every batch |
 | 18 November | Captions said "Link in bio" with no tracked or working link | no check yet |
 | 18 November | Food vanished and heads turned wrongly in finished clips | no check yet: a person watches each clip |
 

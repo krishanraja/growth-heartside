@@ -15,7 +15,7 @@ import re
 import sqlite3
 from zoneinfo import ZoneInfo
 
-from . import ai_answers, attribution, credits, divergent as divergent_thinker, drive_library, engine_state, ledger, offers, pause, review_queue
+from . import ai_answers, attribution, autonomy, control_center, credits, divergent as divergent_thinker, drive_library, engine_state, ledger, offers, pause, review_queue
 from .control_center import CODE, Client, ProtocolError, report_digest, sha256
 
 ENGINE_ID, PRODUCT_SLUG, SLUG, COMMAND = 'growth-heartside', 'heartside', 'heartside', 'directive'
@@ -378,7 +378,8 @@ def latest_decisions(decisions):
 
 
 def build_report(*, root, state, db, now, run_id, mode, directive, recommendations, degraded=(), credits_spent=(),
-                 instruction_seen=False, answers=(), capabilities=None, queue_decisions=None, divergent=None):
+                 instruction_seen=False, answers=(), capabilities=None, queue_decisions=None, divergent=None,
+                 buffer_channels=None):
     """The report envelope, exactly engine-report.schema.json, sealed with its digest.
 
     `credits_spent` is what this run itself spent of the prepaid share (engine/credits.py); the
@@ -389,6 +390,7 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
     could not be read: then the report holds decisions_unread and applies nothing.
     `divergent` is what consulting divergent-thinker gave this run (engine/divergent.py, `recovery`): its one
     recovery plan and its lines, or None when it was not consulted.
+    `buffer_channels` is the list a go-live of posts is approved against (engine/autonomy.py, 1.17.0), or None.
     """
     spent = credits.spent(credits_spent)
     body = (directive or {}).get('directive') or {}
@@ -455,6 +457,12 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
                           'detail': 'His decisions could not be read, so no answer to a review/queue.json ask is applied this run.'})
         else:
             activity.append(review_queue.line(review_queue.to_apply(asks, known)))
+    # The autonomy loop (Step 1): his staged plans, go-lives and check-ins, only while it is on and nothing stops the engine.
+    loop = {} if stopped or not state.get('rules_ok') else autonomy.report(root, db, queue_decisions, now, buffer_channels)
+    proposals += loop.get('proposals', [])
+    holds += [h for h in loop.get('holds', []) if h['reason'] not in {x['reason'] for x in holds}]
+    activity += loop.get('activity', [])
+    events = (events + loop.get('events', []))[:MAX_EVENTS]
     for pid, decision in latest_decisions(body.get('decisions_since')).items():
         current = next((p for p in proposals if p['proposal_id'] == pid), None)
         if current is None:
@@ -500,7 +508,8 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
         current['instruction_acks'] = acks[:engine_state.ACKS_MAX]
     # Raised only for the field that needs it: 1.20.0 for the engine's state, 1.16.0 when this run spent credits.
     staged = any(p.get('stage') for p in proposals)
-    version = (engine_state.VERSION if current else credits.VERSION if spent else '1.10.0' if taken_back
+    listed = buffer_channels if loop.get('proposals') and mode == 'live' and (capabilities or {}).get('buffer_channels') else None
+    version = (engine_state.VERSION if current else '1.17.0' if listed else credits.VERSION if spent else '1.10.0' if taken_back
                else '1.1.0' if staged else '1.0.0')
     report = {'schema_version': version, 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG, 'run_id': run_id, 'mode': mode,
               'observed_at': stamp(now), 'source': {'revision': state['sha'], 'captured_at': stamp(dt.datetime.fromisoformat(state['synced_at'].replace('Z', '+00:00')))},
@@ -512,6 +521,8 @@ def build_report(*, root, state, db, now, run_id, mode, directive, recommendatio
         report['withdrawn'] = taken_back
     if spent:
         report['credits_spent'] = spent
+    if listed:
+        report['buffer_channels'] = listed
     report.update(current)
     report['payload_sha256'] = report_digest(report)
     return report
@@ -688,15 +699,17 @@ def run(root, growth, client, mode, env, recommendations, now=None, clock=None):
         except ProtocolError:
             served = {}
         queue_decisions, asks = None, review_queue.load(root)
-        if (start_at := review_queue.since(asks, now)) is not None:
+        begin = [review_queue.since(asks, now)] + ([stamp(t)] if autonomy.on(root) and (t := autonomy.since(db, now)) else [])
+        if (start_at := min((b for b in begin if b), default=None)) is not None:
             try:  # I-24: his answers to the queue's asks, read before the report; unread holds decisions_unread
-                queue_decisions = client.decisions(start_at)
+                queue_decisions = control_center.decisions_paged(client, start_at)
             except ProtocolError:
                 queue_decisions = None
         phase = 'plan'
         report = build_report(root=root, state=state, db=db, now=now, run_id=local['run_id'], mode=mode,
                               directive=directive, recommendations=recommendations, degraded=degraded, answers=answers,
-                              instruction_seen=seen, capabilities=served, queue_decisions=queue_decisions)
+                              instruction_seen=seen, capabilities=served, queue_decisions=queue_decisions,
+                              buffer_channels=autonomy.channels(env))
         if not report['proposals'] and not pause.current(root):
             # The protocol's step 5: nothing proposed, so at U4 or U5 ask divergent-thinker for recovery plays
             # (engine/divergent.py). Dormant until capabilities serve features.divergent; never fails the run.
@@ -706,7 +719,8 @@ def run(root, growth, client, mode, env, recommendations, now=None, clock=None):
                 report = build_report(root=root, state=state, db=db, now=now, run_id=local['run_id'], mode=mode,
                                       directive=directive, recommendations=recommendations, degraded=degraded,
                                       answers=answers, instruction_seen=seen, capabilities=served,
-                                      queue_decisions=queue_decisions, divergent=consulted)
+                                      queue_decisions=queue_decisions, divergent=consulted,
+                                      buffer_channels=autonomy.channels(env))
         if queue_decisions is not None:
             summary['answers_to_apply'] = [a['id'] for a in review_queue.to_apply(asks, queue_decisions)]
         phase = 'report'

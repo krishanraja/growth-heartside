@@ -49,7 +49,7 @@ One skill outside video: the Audience desk drafts every comment on another accou
 
 ## Autonomy (Ruling, Krish, 2026-10-19)
 
-Krish: "the engine shows me what it is going to do, I approve, it gets up to go-live and asks me to review." This engine is set to run autonomously under Control Center's growth engine protocol (`docs/control-center/ENGINE-PROTOCOL.md`, a byte-for-byte copy of Control Center's bundle whose version and hash are in `docs/control-center/bundle.json`; its "Autonomy" and "Amend" sections arrived in 1.1.0), in steps Krish answers on his one list in Control Center. The loop is not built yet (`docs/GET-GOING.md`, Step 1): today the daily report proposes and reads his decisions, and he still acts by hand. The steps:
+Krish: "the engine shows me what it is going to do, I approve, it gets up to go-live and asks me to review." This engine is set to run autonomously under Control Center's growth engine protocol (`docs/control-center/ENGINE-PROTOCOL.md`, a byte-for-byte copy of Control Center's bundle whose version and hash are in `docs/control-center/bundle.json`; its "Autonomy" and "Amend" sections arrived in 1.1.0), in steps Krish answers on his one list in Control Center. The loop is built and switched off (`engine/autonomy.py`, `config/autonomy.json`; `docs/GET-GOING.md`, Step 1): it is proved against a stand-in, there is no live publisher, and he still acts by hand until he reopens the shop and rules on who writes to Buffer. The steps:
 
 1. **Plan.** Propose what the engine is going to do as `stage: "plan"`, behind a wall (usually `strategy`), with the plan itself in `exact_payload` so he can change it. Wait for his yes.
 2. **Go-live.** Once the plan is approved, build everything up to go-live: the assets, the exact words, the amount. Then propose it as `stage: "go_live"`, with `parent_proposal_id` set to the plan, behind `send`, `post` or `spend`. Nothing goes out yet.
@@ -67,7 +67,7 @@ concept through its go-live step, up to 5 posts a day per platform, without a
 yes per post. A post that departs from its approved mock, design or claims is
 held. A Purge or decline on a concept stops all of its posts. Anything not
 derived from an approved concept keeps its own approval, and the creative bar
-below is unchanged. Until the go-live step exists, posting stays with Krish.
+below is unchanged. Until the go-live step is switched on, posting stays with Krish.
 
 **Codex posts from the Drive library** (Ruling, Krish, 2026-11-03: "Codex will orchestrate and schedule send my posts, you need to build a library of assets in my Google drive.").
 - Creatives are iterated in Drive `Heartside/03a_Social-Production`, one dated session folder each, and are never posted from there. The engine builds and locks posts, then publishes them to Krish's Drive at `Heartside/03b_Social-Schedule` (Ruling, Krish, 2026-11-09: "Folder 3A is where we're iterating on creatives, and folder 3B is where they're ready for production."). 03b was `05_Social-Library` until 9 Nov and kept its folder ID. It holds:
