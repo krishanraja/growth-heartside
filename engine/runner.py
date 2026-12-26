@@ -340,7 +340,8 @@ def run_job(root, growth, job, day):
                 write_json(out / 'social.json', social.status(db))
                 # The boost audit (engine/ad_audit.py): every recorded boost against Krish's boost rulings, with its
                 # evidence coverage; the Sunday report's paid-versus-organic split reads it (jobs/report.md, 4b).
-                write_json(out / 'ads_audit.json', ad_audit.audit(social.rows(db, 'boost')))
+                write_json(out / 'ads_audit.json', ad_audit.audit(social.rows(db, 'boost'), ad_audit.stored_traffic(db),
+                                                                         measurement=(social.rows(db, 'measurement') or [None])[-1]))
             result = {'data_access': 'Imported aggregate ledger only. Native dashboards and the Shopify connector are session capabilities, not credentials in this runner.'}
         elif job == 'radar':
             report = social.status(db)

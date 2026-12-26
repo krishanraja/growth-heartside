@@ -302,7 +302,9 @@ channel and period, read in Shopify analytics), and the Sunday report job writes
 check ends pass, fail, unknown or not applicable, weighted by severity; unknowns lower evidence coverage, never the
 score, and below 60% coverage no score is shown (the method of Claude Ads, re-implemented as code;
 `docs/audits/2026-11-15-hyperframes-and-claude-ads.md`). Diagnostics compare a boost only with Heartside's own other
-boosts. It reads and proposes; it never reaches an ad account.
+boosts. It reads and proposes; it never reaches an ad account. Seven more checks, HS-M01 to HS-M07, ask whether Meta's
+numbers can be believed; each stays unknown until a `measurement` record less than 7 days old answers it
+(`docs/PAID-BOOSTS.md`, gates 8 to 14). The sessions file arrives as an operator event of type `traffic`.
 
 ## Motion templates (HyperFrames)
 
