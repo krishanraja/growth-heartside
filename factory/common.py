@@ -3,7 +3,9 @@
 Assets live outside git (this repository is public and the music is licensed). Point
 HEARTSIDE_ASSETS at a folder holding renders/ (the live store's renders), frames/
 (generated key frames), audio/ (licensed music, SFX and voice reads) and fonts/
-(Fraunces, Karla, Courier Prime, all OFL). It defaults to local/assets/library.
+(Karla, Courier Prime, Anton, all OFL). It defaults to local/assets/library. The display face, Brygada 1918,
+is the one file this repository commits (engine/fonts/, with its licence), so a library built before
+25 Dec 2026 still works and nobody has to rebuild one to import this module.
 """
 import itertools, math, os, re, subprocess, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -31,11 +33,11 @@ BODY = bold(F('Karla.ttf', 44), 500)
 NAME = bold(F('Karla.ttf', 30), 800)
 TITLE = bold(F('Karla.ttf', 40), 800)
 MONO = F('CourierPrime.ttf', 46)
-SUPER = F('Fraunces.ttf', 80)
-try:
-    SUPER.set_variation_by_axes([72, 650, 50, 0])
-except Exception:
-    pass
+# The brand's display face since 25 Dec 2026, read from this repository and never from the library; its one
+# axis is weight, 400 to 700.
+DISPLAY_FONT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'engine', 'fonts', 'Brygada1918-wght.ttf'))
+display = lambda size, wght=650: bold(ImageFont.truetype(DISPLAY_FONT, size), wght)
+SUPER = display(80)
 SMALL = bold(F('Karla.ttf', 32), 700)
 
 

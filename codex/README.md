@@ -133,7 +133,7 @@ write_allow: [codex/out/<id>/*]
 ---
 ## Goal
 What to make, for whom, and the one point it must land. The approved direction: the timeline file, type
-(Fraunces for the big line, Karla for captions, Courier Prime for the dog's words), colors (cream, ink, stamp
+(Brygada 1918 for the big line, Karla for captions, Courier Prime for the dog's words), colors (cream, ink, stamp
 red once), 9:16 at 1080x1920, 30 fps, and the exact input files under codex/inputs/<id>/.
 
 ## Floor

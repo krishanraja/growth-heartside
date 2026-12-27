@@ -49,6 +49,42 @@ class NoteTemplate(unittest.TestCase):
                        'HYPERFRAMES_SKIP_SKILLS', "'telemetry', 'disable'", "'png-sequence'"):
             self.assertIn(switch, source)
 
+    def test_the_note_card_is_measured_from_the_frame_never_typed_in(self):
+        # The card's height follows its line and its type, so a fixed box lies as soon as either changes: Brygada
+        # 1918 sets some notes on one more line than the face before it, and the old record stopped 114 px short.
+        import importlib.util
+        if not importlib.util.find_spec('PIL'):
+            self.skipTest('Pillow is required to read a frame')
+        import tempfile
+        from PIL import Image, ImageDraw, ImageFilter
+        import hf
+        from engine.creative_ui import CRITICAL, inside
+        with tempfile.TemporaryDirectory() as folder:
+            def frame(name, card):
+                im = Image.new('RGB', (1080, 1920), hf.GROUND)
+                if card:
+                    shadow = Image.new('L', im.size, 0)
+                    ImageDraw.Draw(shadow).rectangle((card[0], card[1] + 18, card[2], card[3] + 18), fill=60)
+                    im.paste((200, 190, 175), mask=shadow.filter(ImageFilter.GaussianBlur(20)))   # darker than the cream
+                    draw = ImageDraw.Draw(im)
+                    draw.rectangle(card, fill=hf.PAPER)
+                    draw.rectangle((card[0] + 44, card[1] + 44, card[2] - 120, card[1] + 110), fill=(36, 32, 27))   # ink
+                path = str(Path(folder) / name)
+                im.save(path)
+                return path
+            five, six = (150, 391, 819, 1013), (150, 391, 821, 1093)
+            self.assertEqual(hf.paper_box(frame('five.png', five)), [150, 391, 820, 1014])
+            self.assertTrue(inside(hf.paper_box(frame('five.png', five)), CRITICAL))
+            self.assertEqual(hf.paper_box(frame('six.png', six)), [150, 391, 822, 1094])
+            self.assertFalse(inside(hf.paper_box(frame('six.png', six)), CRITICAL))   # two pixels past the box: held
+            with self.assertRaises(SystemExit):
+                hf.paper_box(frame('bare.png', None))
+        source = (ROOT / 'factory/hf.py').read_text()
+        self.assertIn("label_box = paper_box(os.path.join(frames, pngs[round(note_s * FPS) - 1]))", source)
+        self.assertIn('if not inside(label_box, CRITICAL) and not preview:', source)
+        self.assertNotIn('[150, 380, 820, 980]', source)
+        self.assertEqual(len(hf.TEMPLATES['note']), 4)   # no label box is carried with the template any more
+
 
 if __name__ == '__main__':
     unittest.main()

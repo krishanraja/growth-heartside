@@ -1,6 +1,7 @@
 """Render the current product renders into a reviewable pack. No AI calls or spend."""
 import datetime as dt
 from functools import lru_cache
+import itertools
 import json
 from pathlib import Path
 import shutil
@@ -13,7 +14,7 @@ from zoneinfo import ZoneInfo
 from . import assets, ledger, sound, offers, creative_ui
 
 
-VERSION = 10   # 12 Nov corpus profile: geometry, export preset and layout manifests
+VERSION = 11   # 25 Dec: the approved Brygada 1918 card look; packs cached under 10 rebuild instead of mixing looks
 REQUIRED_ROLES = {'reel', 'cover', 'story_1', 'story_2', 'story_3', 'pin_1', 'pin_2', 'subtitles', 'soundtrack', 'facebook_reel', 'tiktok_reel', 'carousel_1', 'carousel_2', 'carousel_3',
                   'reel_layout', 'facebook_reel_layout', 'tiktok_reel_layout'}
 PUSH = 1.02   # the slow push-in on each card scales its words too, so their recorded boxes include it
@@ -69,15 +70,94 @@ def verify(root, production, pack=None):
         return ['production files or their checksums could not be verified']
 
 
-def wrap_text(draw, text, font, width):
+# The card look Krish approved from rendered pictures on 25 Dec 2026 ("The rest you can upgrade"): Brygada 1918
+# at weight 700, the headline in ink, the line under it in burgundy, the dog mark, the real gift below.
+INK, BURGUNDY, CREAM = '#121010', '#9E1A45', '#FBF6F1'
+WEIGHT = 700                 # Brygada 1918's heaviest weight
+HEAD_TRACK, TEXT_TRACK = -.022, -.005   # letter spacing in em, as pictured
+# The picture set its word spacing once on a 16 px page, so the browser carried -1.44 px to every size: the gaps
+# between words are the font's own, a hair tighter. Tighter than that and short words touch.
+WORD_SPACE = -1.44
+LEADING = .95                # headline line step, of its size
+ASCENT, DESCENT = .761, .255   # where the tallest letter's top and the longest tail sit from the baseline, of the size
+FEED_MARGIN, FEED_MARK = 70, 132   # creative_ui.FEED_INSET; the mark's side at 1080 wide
+# Where a gift sits in its own picture, top to bottom, as fractions of the picture's height. A feed card fills its
+# width with the picture and lets the bottom run off, as approved; where that would cut the gift itself, the card
+# shows the band of the picture that holds the whole gift instead, still across the full width, and only when
+# that band is taller than the room under the words is the picture drawn smaller. Read on the store's six mug
+# pictures (heartside design/launch-reel-2026-11-02/inputs): the rim starts 18.6% of the way down, the base's
+# shadow ends by 86%, and everything outside the band is plain backdrop. A picture framed differently is caught
+# by `plain` and shown whole, never cropped. The portraits and the blanket fill their pictures and may run off.
+FEED_KEEP = {'mug_black': (.175, .86), 'mug_pink': (.175, .86)}
+FEED_SHOWN = .55             # any other picture still shows at least this much of its height
+
+
+@lru_cache(maxsize=256)
+def face(path, size, weight=WEIGHT):
+    """The font at one size and weight. A font with no weight axis (the tests' stand-in) draws as it is."""
+    from PIL import ImageFont
+    font = ImageFont.truetype(str(path), size)
+    try:
+        font.set_variation_by_axes([weight])
+    except OSError:
+        pass
+    return font
+
+
+@lru_cache(maxsize=1)
+def shaping():
+    """Letter-spaced type carries no ligatures, as the browser drew the approved picture. Needs Pillow's raqm."""
+    from PIL import features
+    return {'features': ['-liga', '-clig']} if features.check('raqm') else {}
+
+
+@lru_cache(maxsize=8192)
+def _advance(font, pair):
+    """How far the first letter of `pair` moves the pen before the second, with the font's own kerning."""
+    if len(pair) == 1:
+        return font.getlength(pair, **shaping())
+    return font.getlength(pair, **shaping()) - font.getlength(pair[1], **shaping())
+
+
+def measure(text, font, tracking=0, word_space=0):
+    """The width `tracked` draws `text` at, pen to pen, without the spacing after its last letter."""
+    return sum(_advance(font, text[i:i + 2]) + (tracking * font.size if i + 1 < len(text) else 0)
+               + (word_space if text[i] == ' ' else 0) for i in range(len(text)))
+
+
+def tracked(draw, xy, text, font, fill=None, tracking=0, word_space=0):
+    """Draw one line from its left end on its baseline, letter by letter, so it can carry letter and word spacing
+    (Pillow has neither). Returns a box that holds all its ink, each letter counted from its pen position or from
+    its ink where that overhangs. With no `draw` it only measures."""
+    x, y = xy
+    box = None
+    for i, letter in enumerate(text):
+        if not letter.isspace():
+            if draw is not None:
+                draw.text((x, y), letter, font=font, fill=fill, anchor='ls', **shaping())
+            l, t, r, b = font.getbbox(letter, anchor='ls', **shaping())
+            if r > l and b > t:
+                box = (x + l, y + t, x + r, y + b) if box is None else (
+                    min(box[0], x + l), min(box[1], y + t), max(box[2], x + r), max(box[3], y + b))
+        x += _advance(font, text[i:i + 2]) + tracking * font.size + (word_space if letter == ' ' else 0)
+    return box
+
+
+def ink_width(text, font, tracking=0, word_space=0):
+    """The room a line needs from the left edge it is set against: its ink, plus any gap its first letter leaves."""
+    box = tracked(None, (0, 0), text, font, None, tracking, word_space)
+    return max(measure(text, font, tracking, word_space), box[2] - min(box[0], 0) if box else 0)
+
+
+def wrap_text(text, font, width, tracking=0, word_space=0):
     result = []
     for paragraph in text.split('\n'):
         line = ''
         for word in paragraph.split():
-            if draw.textlength(word, font=font) > width:
+            if ink_width(word, font, tracking, word_space) > width:
                 raise ValueError('a word does not fit the image safe zone')
             attempt = (line + ' ' + word).strip()
-            if line and draw.textlength(attempt, font=font) > width:
+            if line and ink_width(attempt, font, tracking, word_space) > width:
                 result.append(line); line = word
             else:
                 line = attempt
@@ -85,25 +165,47 @@ def wrap_text(draw, text, font, width):
     return result
 
 
-def block(draw, text, box, font_path, size, minimum, color):
-    """Draw wrapped copy inside `box`; returns the box the words actually occupy (None for no words)."""
-    from PIL import ImageFont
-    left, top, right, bottom = box
-    if not (text or '').strip():
-        return None
-    for current in range(size, minimum - 1, -2):
-        font = ImageFont.truetype(str(font_path), current)
+def balanced(lines, font, width, tracking=0, word_space=0):
+    """The same words at the same size on the same number of lines, broken again so the widest line is as short as
+    it can be and the block never ends on one stray word (Krish, 2 Nov: a lone word on its own line "looks
+    shitty"). Greedy wrapping fills each line before it starts the next, which leaves stubs like "red." alone."""
+    words, rows = ' '.join(lines).split(), len(lines)
+    if rows < 2 or len(words) <= rows or any(not line for line in lines):
+        return lines
+    best = None
+    for cuts in itertools.combinations(range(1, len(words)), rows - 1):
+        edges = (0, *cuts, len(words))
+        attempt = [' '.join(words[edges[i]:edges[i + 1]]) for i in range(rows)]
+        widths = [ink_width(line, font, tracking, word_space) for line in attempt]
+        if max(widths) > width:
+            continue
+        score = (len(words) > 2 and edges[-1] - edges[-2] == 1, max(widths), max(widths) - min(widths))
+        if best is None or score < best[0]:
+            best = (score, attempt)
+    return best[1] if best else lines
+
+
+def fit_lines(text, font_path, sizes, width, most, tracking, word_space, height=None, leading=LEADING):
+    """The largest size in `sizes` at which `text` wraps into at most `most` lines of `width` (and, given a
+    `height`, into that too): (font, lines). The words are never cut to fit."""
+    for size in sizes:
+        font = face(font_path, size)
         try:
-            lines = wrap_text(draw, text, font, right - left)
+            lines = wrap_text(text, font, width, tracking, word_space)
         except ValueError:
             continue
-        line_height = int(current * 1.25)
-        if line_height * len(lines) <= bottom - top:
-            for i, line in enumerate(lines):
-                draw.text((left, top + i * line_height), line, fill=color, font=font, stroke_width=0)
-            width = max(draw.textlength(line, font=font) for line in lines)
-            return (left, top, left + width, top + line_height * len(lines))
+        if len(lines) <= most and (height is None or (ASCENT + DESCENT + leading * (len(lines) - 1)) * size <= height):
+            return font, lines
     raise ValueError('copy does not fit without making the text too small')
+
+
+def lines_at(draw, lines, left, baseline, step, font, fill, tracking, word_space):
+    """Draw wrapped lines down from the first baseline with their ink on or right of `left` (a letter that
+    overhangs its own left edge moves the block, never past the margin); returns the box that holds their ink."""
+    over = min(tracked(None, (0, 0), line, font, None, tracking, word_space)[0] for line in lines)
+    left += max(0, -over)
+    boxes = [tracked(draw, (left, baseline + i * step), line, font, fill, tracking, word_space) for i, line in enumerate(lines)]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def pushed(box, size, zoom=PUSH):
@@ -112,54 +214,158 @@ def pushed(box, size, zoom=PUSH):
     return (cx - (cx - box[0]) * zoom, cy - (cy - box[1]) * zoom, cx + (box[2] - cx) * zoom, cy + (box[3] - cy) * zoom)
 
 
+def scene_picture(path, roles):
+    """The scene's real render: one picture, or two side by side, each whole and unaltered."""
+    from PIL import Image, ImageOps
+    if len(roles) == 1:
+        return Image.open(path(roles[0])).convert('RGB')
+    photo = Image.new('RGB', (1400, 700), CREAM)
+    for index, role in enumerate(roles):
+        picture = ImageOps.contain(Image.open(path(role)).convert('RGB'), (690, 690), Image.Resampling.LANCZOS)
+        photo.paste(picture, (index * 700 + (700 - picture.width) // 2, (700 - picture.height) // 2))
+    return photo
+
+
+def backdrop(picture):
+    """The picture's own backdrop colour when its whole border is one flat tone (a studio shot of a mug), else None."""
+    from PIL import Image, ImageStat
+    w, h = picture.size
+    edge = Image.new('RGB', (2 * (w + h), 8))
+    edge.paste(picture.crop((0, 0, w, 8)), (0, 0))
+    edge.paste(picture.crop((0, h - 8, w, h)), (w, 0))
+    edge.paste(picture.crop((0, 0, 8, h)).transpose(Image.Transpose.ROTATE_90), (2 * w, 0))
+    edge.paste(picture.crop((w - 8, 0, w, h)).transpose(Image.Transpose.ROTATE_90), (2 * w + h, 0))
+    stat = ImageStat.Stat(edge)
+    return tuple(stat.median) if max(stat.stddev) < 6 else None
+
+
+def plain(picture, first, last):
+    """True when the rows of a picture from `first` to `last` (fractions of its height) hold only backdrop: each
+    row is one tone from side to side (a wall, a floor, the tail of a soft shadow), so cropping them cuts nothing."""
+    from PIL import Image, ImageChops
+    strip = picture.crop((0, round(first * picture.height), picture.width, round(last * picture.height)))
+    if strip.height < 4:
+        return True
+    strip = strip.resize((max(1, strip.width // 4), max(1, strip.height // 4)), Image.Resampling.BOX)   # averages the grain away
+    rows = strip.resize((1, strip.height), Image.Resampling.BOX).resize(strip.size, Image.Resampling.NEAREST)
+    return max(high for _, high in ImageChops.difference(strip, rows).getextrema()) < 32
+
+
 def card(root, source_assets, scene, size, layout='recognition', record=None, hook=False):
     from PIL import Image, ImageDraw, ImageOps
     width, height = size
     scale = width / 1080
-    out = Image.new('RGB', size, '#FBF6F1')
+    px = lambda value: round(value * scale)
+    out = Image.new('RGB', size, CREAM)
     draw = ImageDraw.Draw(out)
     path = lambda role: assets.local_path(root, source_assets[role]['path'])
     logo = Image.open(path('logo')).convert('RGBA')
-    vertical = size == (1080, 1920)
-    if vertical:
+    display, body = path('display_font'), path('body_font')
+    roles = scene['asset'] if isinstance(scene['asset'], list) else [scene['asset']]
+    photo = scene_picture(path, roles)
+    headline, text = (scene.get('headline') or '').strip(), (scene.get('text') or '').strip()
+    space = WORD_SPACE * scale
+    marks = []
+    if size == (1080, 1920):
         # Corpus profile: a small mark in the logo region, the hook in the hook region, the real
         # product and the words inside the critical box; right edges leave room for the push-in.
         left, right = creative_ui.HOOK[0], 810
         logo_xy, headline_box = (creative_ui.LOGO[0] + 12, creative_ui.LOGO[1] + 14), (left, 440, right, 680)   # the mark stays in its region at full push-in
-        picture_box = (left + 20, None, right - 20, 924)   # starts under the headline it follows
-        text_box = (creative_ui.SUBTITLES[0], creative_ui.SUBTITLES[1], right, creative_ui.SUBTITLES[3])
+        picture_box = (left + 20, headline_box[1], right - 20, 924)   # starts under the headline it follows
+        text_box = (left, creative_ui.SUBTITLES[1], right, creative_ui.SUBTITLES[3])   # in the subtitle band, on the headline's left edge
+        logo = logo.resize((56, 56), Image.Resampling.LANCZOS)
+        out.paste(logo, logo_xy, logo)
+        marks.append(('logo', (logo_xy[0], logo_xy[1], logo_xy[0] + logo.width, logo_xy[1] + logo.height), None))
+        if headline:
+            # Two lines, 74 down to 66 px; only a headline too long for that takes three. The size stops at 74 so
+            # the gift under it is never smaller than it was before this look: at 74 the picture starts at y 614,
+            # and at 616 or above a 4:5 gift is at least 246 px wide in this 670 px column, where it stays whole.
+            top, room = headline_box[1] + 12, headline_box[2] - headline_box[0]   # 12 px clear of the mark above
+            try:
+                font, lines = fit_lines(headline, display, range(74, 64, -2), room, 2, HEAD_TRACK, space)
+            except ValueError:
+                font, lines = fit_lines(headline, display, range(78, 64, -2), room, 3, HEAD_TRACK, space, height=headline_box[3] - top)
+            lines = balanced(lines, font, room, HEAD_TRACK, space)   # never "Your dog loves you / too."
+            drawn = lines_at(draw, lines, headline_box[0], top + round(ASCENT * font.size), round(LEADING * font.size),
+                             font, INK, HEAD_TRACK, space)
+            marks.append(('hook' if hook else 'title', drawn, headline))
+            picture_box = (picture_box[0], round(top + round(LEADING * font.size) * (len(lines) - 1)
+                                                 + (ASCENT + DESCENT) * font.size) + 16, picture_box[2], picture_box[3])
+        photo = ImageOps.contain(photo, (picture_box[2] - picture_box[0], picture_box[3] - picture_box[1]), Image.Resampling.LANCZOS)
+        at = ((picture_box[0] + picture_box[2] - photo.width) // 2, (picture_box[1] + picture_box[3] - photo.height) // 2)
+        out.paste(photo, at)
+        marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
+        if text:   # up to three lines of 54 px at a 62 px step, inside the subtitle band
+            font, lines = fit_lines(text, body, (54,), text_box[2] - text_box[0], 3, TEXT_TRACK, space)
+            lines = balanced(lines, font, text_box[2] - text_box[0], TEXT_TRACK, space)
+            drawn = lines_at(draw, lines, text_box[0], text_box[1] + round(ASCENT * font.size), 62, font, BURGUNDY, TEXT_TRACK, space)
+            marks.append(('text', drawn, text))
     else:
-        # Feed/Pin compositions have their own geometry, not a Reels rail overlay.
-        left, right = int(width * .1), int(width * .9)
-        logo_xy = (left, int(height * .06))
-        headline_box = (left, int(height * .16), right, int(height * .32))
-        picture_box = (left, int(height * .34), right, int(height * .72))
-        text_box = (left, int(height * .76), right, int(height * .94))
-    logo.thumbnail((int(200 * scale), int(56 * scale)) if vertical else (int(230 * scale), int(70 * scale)), Image.Resampling.LANCZOS)
-    out.paste(logo, logo_xy, logo)
-    marks = [('logo', (logo_xy[0], logo_xy[1], logo_xy[0] + logo.width, logo_xy[1] + logo.height), None)]
-    drawn = block(draw, scene['headline'], headline_box, path('display_font'), int(64 * scale), int(64 * scale), '#121010')
-    if drawn:
-        marks.append(('hook' if hook else 'title', drawn, scene['headline']))
-    if picture_box[1] is None:
-        picture_box = (picture_box[0], int(drawn[3]) + 16 if drawn else headline_box[1], picture_box[2], picture_box[3])
-    roles = scene['asset'] if isinstance(scene['asset'], list) else [scene['asset']]
-    if len(roles) == 1:
-        photo = Image.open(path(roles[0])).convert('RGB')
-    else:
-        # Two real renders side by side, each whole and unaltered.
-        photo = Image.new('RGB', (1400, 700), '#FBF6F1')
-        for index, role in enumerate(roles):
-            picture = ImageOps.contain(Image.open(path(role)).convert('RGB'), (690, 690), Image.Resampling.LANCZOS)
-            photo.paste(picture, (index * 700 + (700 - picture.width) // 2, (700 - picture.height) // 2))
-    box = picture_box
-    photo = ImageOps.contain(photo, (box[2] - box[0], box[3] - box[1]), Image.Resampling.LANCZOS)
-    at = ((box[0] + box[2] - photo.width) // 2, (box[1] + box[3] - photo.height) // 2)
-    out.paste(photo, at)
-    marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
-    drawn = block(draw, scene['text'], text_box, path('body_font'), int(54 * scale), int(48 * scale), '#121010')
-    if drawn:
-        marks.append(('text', drawn, scene['text']))
+        # Feed cards and pins, as approved: the headline top left, the line under it in burgundy, the mark top
+        # right, and the picture across the full width below the words. Measures are given at 1080 wide.
+        margin = FEED_MARGIN   # the checker's margin is in pixels, so it does not shrink with a narrower card
+        side = px(FEED_MARK)
+        logo = logo.resize((side, side), Image.Resampling.LANCZOS)
+        logo_xy = (width - margin - side, margin)
+        out.paste(logo, logo_xy, logo)
+        marks.append(('logo', (logo_xy[0], logo_xy[1], logo_xy[0] + side, logo_xy[1] + side), None))
+        under = margin   # the lowest ink so far, and the gap the next thing keeps below it
+        gap = 0
+        if headline:   # up to two lines that stop short of the mark, 134 down to 72 px
+            room = logo_xy[0] - px(18) - margin
+            font, lines = fit_lines(headline, display, [px(v) for v in range(134, 70, -2)], room, 2, HEAD_TRACK, space)
+            if len(lines[-1].split()) == 1:   # the approved breaks stay; only a line that would end on one stray word is broken again
+                lines = balanced(lines, font, room, HEAD_TRACK, space)
+            baseline, step = margin + round(ASCENT * font.size), round(LEADING * font.size)
+            marks.append(('hook' if hook else 'title', lines_at(draw, lines, margin, baseline, step, font, INK, HEAD_TRACK, space), headline))
+            under, gap = baseline + step * (len(lines) - 1) + DESCENT * font.size, px(7)
+        if text:   # one line from 68 (as pictured) down to 56 px, or two lines at 54 px
+            inset, room = margin + px(3), width - 2 * margin - px(3)
+            try:
+                font, lines = fit_lines(text, body, [px(v) for v in range(68, 54, -2)], room, 1, TEXT_TRACK, space)
+            except ValueError:
+                font, lines = fit_lines(text, body, (px(54),), room, 2, TEXT_TRACK, space)
+                lines = balanced(lines, font, room, TEXT_TRACK, space)
+            baseline, step = round(under + gap + .732 * font.size), round(58 / 54 * font.size)
+            marks.append(('text', lines_at(draw, lines, inset, baseline, step, font, BURGUNDY, TEXT_TRACK, space), text))
+            under = baseline + step * (len(lines) - 1) + DESCENT * font.size
+        top = round(under + px(36))
+        full, room = round(photo.height * width / photo.width), height - top
+        span = FEED_KEEP.get(roles[0]) if len(roles) == 1 else None
+        if span and not (plain(photo, 0, span[0]) and plain(photo, span[1], 1)):
+            span, whole = None, True   # this picture's gift is not inside the recorded band: never crop it
+        else:
+            whole = bool(span)
+        if span and (span[1] - span[0]) * full <= room:
+            # The band that holds the whole gift, centred on it: the picture's own backdrop is cropped above and below.
+            start = min(max(round((span[0] + span[1]) * full / 2 - room / 2), 0), max(full - room, 0))
+        elif len(roles) == 1 and not whole and room >= FEED_SHOWN * full:
+            start = 0   # from the picture's own top edge; only the bottom runs off the card
+        else:
+            start = None
+        if start is not None:
+            # The whole width, scaled evenly, as approved.
+            photo = photo.resize((width, full), Image.Resampling.LANCZOS).crop((0, start, width, min(full, start + room)))
+            at = (0, top)
+        else:
+            # Smaller than the full width: two renders side by side, or a gift whose band is taller than the room
+            # under the words. A studio picture on one flat backdrop gets that colour to the card's edges, so it
+            # still reads as one full-width picture (as the films' end shots lay a plain render out); its gift is
+            # drawn as large as the room holds its band. Anything else is shown whole inside the margins.
+            tone = backdrop(photo) if len(roles) == 1 else None
+            area = (0, top, width, height) if tone else (margin, top, width - margin, height - margin)
+            if tone:
+                draw.rectangle(area, fill=tone)
+            if tone and span:
+                tall = round(room / (span[1] - span[0]))
+                photo = photo.resize((round(photo.width * tall / photo.height), tall), Image.Resampling.LANCZOS)
+                photo = photo.crop((0, round(span[0] * tall), photo.width, round(span[0] * tall) + room))
+                at = ((width - photo.width) // 2, top)
+            else:
+                photo = ImageOps.contain(photo, (area[2] - area[0], area[3] - area[1]), Image.Resampling.LANCZOS)
+                at = ((area[0] + area[2] - photo.width) // 2, (area[1] + area[3] - photo.height) // 2)
+        out.paste(photo, at)
+        marks.append(('product', (at[0], at[1], at[0] + photo.width, at[1] + photo.height), None))
     if record is not None:
         record.extend(marks)
     # Krish, 2 Nov: no Example badges. Product pixels remain unaltered.

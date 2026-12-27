@@ -214,7 +214,7 @@ def search(spec, work):
               search_px=62, hist_px=50, hist_lh=62, label_px=34, res_px=(120, 76), bottom=H - 60))
     L, Rt = G['left'], G['right']; BAR = G['bar']; bh = BAR[3] - BAR[1]; cy = (BAR[1] + BAR[3]) // 2
     SEARCH = bold(F('Karla.ttf', G['search_px']), 700); HIST = bold(F('Karla.ttf', G['hist_px']), 500)
-    RES = F('Fraunces.ttf', G['res_px'][0]); RES.set_variation_by_axes([72, 650, 50, 0])
+    RES = display(G['res_px'][0])   # the committed Brygada 1918 at weight 650 (common.DISPLAY_FONT)
     RESL = bold(F('Karla.ttf', G['res_px'][1]), 800)
     m = mug(spec['breed']); AVA = avatar(m['file'], tuple(m['face']), size=G['ava_px'])
     TX = L + int(bh * 0.95); TW = Rt - 70 - TX   # the bar never grows

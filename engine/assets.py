@@ -1,4 +1,4 @@
-"""Cache brand files from exactly the synced product commit and the approved live product renders."""
+"""Cache this repository's brand files and the approved live product renders, bound to the synced product commit."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,11 +8,17 @@ import urllib.request
 from urllib.parse import urlparse
 
 
-SOURCES = {
-    'logo': 'assets/heartside-logo.png',
-    'display_font': 'tools/fonts/HS-Fraunces-SemiBold.ttf',
-    'body_font': 'tools/fonts/DMSans-Regular.ttf',
+# Brand files kept in this repository, so the look of a card never waits on a heartside merge: the official dog
+# mark and Brygada 1918, the face Krish approved for the cards from rendered pictures on 25 Dec 2026 ("The rest you
+# can upgrade"). Brygada 1918 is variable on weight only (400 to 700); its licence sits beside it.
+REPO_SOURCES = {
+    'logo': ('docs/brand/official/heartside-icon-master.png', 'Heartside official icon, used unaltered'),
+    'display_font': ('engine/fonts/Brygada1918-wght.ttf', 'SIL OFL 1.1 (engine/fonts/OFL-Brygada1918.txt)'),
+    'body_font': ('engine/fonts/Brygada1918-wght.ttf', 'SIL OFL 1.1 (engine/fonts/OFL-Brygada1918.txt)'),
 }
+# Brand files read from heartside at the synced product commit. None today; the route stays for the next one.
+SOURCES = {}
+HOME = Path(__file__).resolve().parents[1]
 
 # The current product renders, read from the live store's own gallery (heartside
 # docs/SYNC.md: live Shopify product records are the current product truth).
@@ -23,11 +29,15 @@ SOURCES = {
 # portrait finishes show the same example black Labrador, so a film that moves
 # between them keeps one dog; the portrait finishes are Printful's own photos,
 # held up by its model, with the painting composited in. The two mugs show the
-# store's lead example dog. Each is shown whole, its pixels unaltered and with
+# store's lead example dog. Each keeps its pixels unaltered, scaled evenly, with
 # no badge or label (Krish, 2 Nov: "We never need EXAMPLE badges anywhere"),
-# and never as a customer's dog. Blank templates and checkout tiles are never
-# used. A role whose image leaves the gallery stops the render instead of
-# falling back to anything else; the runner records why (engine/runner.py).
+# and never as a customer's dog. On a vertical card it is shown whole. On a
+# feed card or a pin it fills the width under the words and may run off the
+# bottom edge, as on the card Krish approved on 25 Dec 2026; a role whose
+# gift that would cut keeps the whole gift in view (media.FEED_KEEP). Blank
+# templates and checkout tiles are never used. A role whose image leaves the
+# gallery stops the render instead of falling back to anything else; the
+# runner records why (engine/runner.py).
 PRODUCT_IMAGES = {
     'blanket': ('blanket', 'home-4x5', 'A word-free sherpa blanket on a sofa, painted with an example black Labrador.'),
     'portrait_black': ('portrait', 'portrait-black', 'A portrait in a black frame, painted with an example black Labrador.'),
@@ -88,6 +98,15 @@ def prepare(root, sha, checkout=None, store=None):
     previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     records = {}
     folder.mkdir(parents=True, exist_ok=True)
+    for role, (source, rights) in REPO_SOURCES.items():
+        destination = folder / (role + Path(source).suffix)
+        content = (HOME / source).read_bytes()
+        if not (destination.exists() and destination.read_bytes() == content):
+            temporary = destination.with_suffix(destination.suffix + '.tmp')
+            temporary.write_bytes(content)
+            temporary.replace(destination)
+        records[role] = {'path': str(destination.relative_to(root)), 'sha256': sha256(destination),
+                         'source': source, 'rights': rights}
     for role, source in SOURCES.items():
         destination = folder / (role + Path(source).suffix)
         old = previous.get('assets', {}).get(role, {})

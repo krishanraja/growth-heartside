@@ -5,8 +5,10 @@
   factory/bank/renders.json, resolved and checked by factory/hf.py, which fills the variables below. This file
   carries no copy of its own: the defaults are placeholders that fail the copy check if they ever reach a render.
 
-  Geometry (engine/creative_ui.py, 12 Nov corpus): the note's words sit in one fixed box, [150, 380, 820, 980],
-  inside the critical box (x 120 to 820, y 330 to 1180), and so does the product at every frame of its push-in.
+  Geometry (engine/creative_ui.py, 12 Nov corpus): the note's card starts at one fixed place and its height follows
+  the line (five lines end near y 1014, six near 1094). factory/hf.py measures the card on the last note frame,
+  records that box and stops a card that leaves the critical box (x 120 to 820, y 330 to 1180); the product stays
+  inside it at every frame of its push-in.
   The product is drawn unfiltered (AGENTS.md rule 4: pixels unaltered, it may move); only the backdrop behind it,
   a separate pre-blurred file, is softened.
 -->
@@ -23,7 +25,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Brygada 1918"; src: url("assets/fonts/Brygada1918.ttf"); font-weight: 400 700; }
       :root { --cream: #f6f1e7; --paper: #fffdf8; --ink: #24201b; --stamp: #b8322a; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
@@ -38,7 +40,7 @@
         transform: rotate(-1.6deg); transform-origin: 330px 240px;
       }
       #words {
-        font-family: "Fraunces", serif; font-weight: 420; font-size: 66px; line-height: 1.22;
+        font-family: "Brygada 1918", serif; font-weight: 500; font-size: 66px; line-height: 1.22;
         color: var(--ink); letter-spacing: -0.01em;
       }
       .w { display: inline-block; white-space: pre; opacity: 0; }
