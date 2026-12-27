@@ -4,6 +4,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-27
+
+- stamped at `017e825`: the 26 Dec commits (pause reader, batch check, autonomy loop, readers, codes, forecast, protocol 1.62.0, goal date 29 March 2027) were already closed out in NOW.md by their sessions; the audit passed, so only `head`, `as_of` and the heading date moved.
+
 ## 2026-12-26
 
 - reconciled at `6429da5`: fixed the audit (`where_too_many`) by merging three 25 Dec North Star bullets into one and rolling six older bullets out of "Where it is right now" into this log.
