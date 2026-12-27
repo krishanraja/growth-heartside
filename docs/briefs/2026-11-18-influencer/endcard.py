@@ -1,7 +1,7 @@
 """The end card for Heartside's films.
 
 Krish, 18 Nov: "the final frame just needs to be a lot more premium and have the heartside icon on it with a
-'your dog's gifts for you, link in bio' type CTA". Krish, 25 Dec, on the rendered picture of this layout: "The
+'your dog's gifts for you, link in bio' type CTA". Krish, 25 Dec, on a rendered picture of this look: "The
 rest you can upgrade".
 
 The film's own painted picture across the full width, pixels untouched (one even scale, a crop and a 1.00 to
@@ -9,15 +9,12 @@ The film's own painted picture across the full width, pixels untouched (one even
 slab: the headline and "Link in bio" in Brygada 1918, and the official icon unaltered (scaled only). The words
 and the mark never move or scale; only the picture pushes in.
 
-Two layouts:
-  safe      the default. The picture he approved, with the slab lifted so the headline, "Link in bio" and the
-            mark all sit inside the critical box (120, 330, 820, 1180), clear of the app's buttons and caption.
-  pictured  exactly the picture he approved. Its words and mark sit at y 1180 to 1602, below the critical box,
-            where the apps draw over them. Kept so the two can be shown side by side; not for a release until
-            he chooses it.
-(The card this replaces claimed the critical box too, but drew its words at y 1214 and 1322, below it.)
+The headline, "Link in bio" and the mark all sit inside the critical box (120, 330, 820, 1180), clear of the app's
+buttons and caption. The picture he approved on 25 Dec had them below it, where the apps draw over them. Shown the
+version with its words moved clear, he chose that one (27 Dec: "yes to both, the moved end card and CTRL homepage"),
+so it is the only layout. (The card before both claimed the critical box too, but drew its words at y 1214 and 1322.)
 
-usage: python endcard.py [--pictured] <film id> [<film id> ...]
+usage: python endcard.py <film id> [<film id> ...]
 Reads local/media/studio/<id>/build.json and writes <id>_vo_card.mp4 beside <id>_vo.mp4. Its `end` holds:
   render    the store's painted render the film ends on (cut.py writes it)
   hold      the seconds that render is held (cut.py writes it)
@@ -51,61 +48,55 @@ CRITICAL = (120, 330, 820, 1180)   # engine/creative_ui.py
 HEAD = ("Your dog’s", "gift for you.")
 CTA = 'Link in bio'
 PUSH = 0.04                 # the picture's push-in over the hold
-LAYOUTS = {
-    # split: where the picture ends and the slab begins. aim: where the dog's face is put, if the picture reaches.
-    'safe': {'split': 750, 'zoom': 1160 / 1080, 'aim': (540, 350), 'head': (128, 120, 895, 1020), 'cta': (54, 123, 1126),
-             'mark': (696, 1054, 124)},
-    'pictured': {'split': 1130, 'zoom': 1160 / 1080, 'aim': (540, 265), 'head': (148, 80, 1290, 1435), 'cta': (60, 84, 1543),
-                 'mark': (846, 1452, 150)},
-}
+SPLIT = 750                 # where the picture ends and the slab begins
+ZOOM = 1160 / 1080          # how much wider than the frame the picture is drawn
+AIM = (540, 350)            # where the dog's face is put, if the picture reaches
+HEAD_AT = (128, 120, 895, 1020)   # size, left edge, the two baselines
+CTA_AT = (54, 123, 1126)    # size, left edge, baseline
+MARK_AT = (696, 1054, 124)  # left, top, side
 
 
-def placed(size, focus, layout, push=0.0):
+def placed(size, focus, push=0.0):
     """Where the picture goes: (scaled size, offset). It covers the area above the slab at one even scale, with
-    the dog's face as near the layout's aim as the picture reaches, and the face inside the critical box."""
+    the dog's face as near AIM as the picture reaches, and the face inside the critical box."""
     if (not isinstance(focus, (list, tuple)) or len(focus) != 2
             or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1 for v in focus)):
         raise ValueError("the end card needs end.focus, [x, y] as fractions of its picture, for where the dog's face is; it never guesses")
-    L = LAYOUTS[layout]
-    cover = max(W / size[0], L['split'] / size[1])
-    box = (CRITICAL[0], CRITICAL[1], CRITICAL[2], min(CRITICAL[3], L['split']))
-    for step in range(0, 26):   # as pictured first; a closer crop, up to a quarter, only to bring the face into the box
-        scale = cover * (L['zoom'] + step / 100) * (1 + push)
+    cover = max(W / size[0], SPLIT / size[1])
+    box = (CRITICAL[0], CRITICAL[1], CRITICAL[2], SPLIT)
+    for step in range(0, 26):   # the set crop first; a closer one, up to a quarter, only to bring the face into the box
+        scale = cover * (ZOOM + step / 100) * (1 + push)
         w, h = round(size[0] * scale), round(size[1] * scale)
-        x = min(0, max(W - w, round(L['aim'][0] - focus[0] * w)))
-        y = min(0, max(L['split'] - h, round(L['aim'][1] - focus[1] * h)))
+        x = min(0, max(W - w, round(AIM[0] - focus[0] * w)))
+        y = min(0, max(SPLIT - h, round(AIM[1] - focus[1] * h)))
         fx, fy = x + focus[0] * w, y + focus[1] * h
         if box[0] <= fx <= box[2] and box[1] <= fy <= box[3]:
             return (w, h), (x, y)
-        if layout == 'pictured':
-            return (w, h), (x, y)   # the approved picture as it is: its face sits above the box
     raise ValueError(f"the dog's face cannot be brought inside the critical box {box} with this picture: choose another")
 
 
-def words(layout='safe'):
+def words():
     """The words and the mark on a clear layer, and the box each occupies: (layer, {'title', 'text', 'logo'})."""
-    L = LAYOUTS[layout]
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    size, left, *baselines = L['head']
+    size, left, *baselines = HEAD_AT
     font = media.face(FONT, size)
     boxes = [media.tracked(draw, (left, b), line, font, CREAM, media.HEAD_TRACK, media.WORD_SPACE) for line, b in zip(HEAD, baselines)]
     title = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
-    size, left, baseline = L['cta']
+    size, left, baseline = CTA_AT
     text = media.tracked(draw, (left, baseline), CTA, media.face(FONT, size, 600), CREAM, media.TEXT_TRACK, media.WORD_SPACE)
-    x, y, side = L['mark']
+    x, y, side = MARK_AT
     layer.paste(Image.open(ICON).convert('RGB').resize((side, side), Image.LANCZOS), (x, y))
     return layer, {'title': title, 'text': text, 'logo': (x, y, x + side, y + side)}
 
 
-def frame(src, focus, layout='safe', push=0.0, show=1.0, over=None):
+def frame(src, focus, push=0.0, show=1.0, over=None):
     """One frame: the picture at its push-in, the flat slab, then the words and mark at `show` (0 to 1)."""
-    L = LAYOUTS[layout]
-    (w, h), at = placed(src.size, focus, layout, push)
+    (w, h), at = placed(src.size, focus, push)
     out = Image.new('RGB', (W, H), BG)
-    out.paste(src.resize((w, h), Image.LANCZOS).crop((-at[0], -at[1], W - at[0], L['split'] - at[1])), (0, 0))
+    out.paste(src.resize((w, h), Image.LANCZOS).crop((-at[0], -at[1], W - at[0], SPLIT - at[1])), (0, 0))
     if show > 0:
-        layer = over or words(layout)[0]
+        layer = over or words()[0]
         if show < 1:
             layer = layer.copy()
             layer.putalpha(layer.getchannel('A').point(lambda v: int(v * show)))
@@ -113,15 +104,15 @@ def frame(src, focus, layout='safe', push=0.0, show=1.0, over=None):
     return out
 
 
-def frames(picture, hold, focus, layout='safe'):
+def frames(picture, hold, focus):
     """The card's frames over `hold` seconds: the picture pushes in from 1.00 to 1.04, the words and the mark
     fade up in its first second and then stay exactly where they are."""
     src = Image.open(picture).convert('RGB')
-    over = words(layout)[0]
+    over = words()[0]
     n = round(hold * FPS)
     for k in range(n):
         show = min(1.0, max(0.0, (k / FPS - 0.15) / 0.5))
-        yield frame(src, focus, layout, PUSH * k / max(n - 1, 1), show, over)
+        yield frame(src, focus, PUSH * k / max(n - 1, 1), show, over)
 
 
 def seconds(path, stream=None):
@@ -147,19 +138,19 @@ def plan(end, duration, sound):
     return end.get('painting') or end['render'], end.get('focus'), round(duration, 3), card
 
 
-def build(fid, layout='safe'):
+def build(fid):
     d = ROOT / 'local/media/studio' / fid
     b = json.loads((d / 'build.json').read_text(encoding='utf-8'))
     vo = d / f'{fid}_vo.mp4'
     picture, focus, body, hold = plan(b['end'], seconds(vo, 'v:0'), seconds(vo, 'a:0'))
-    placed(Image.open(ROOT / picture).size, focus, layout)   # refuse before encoding anything
+    placed(Image.open(ROOT / picture).size, focus)   # refuse before encoding anything
     end = d / 'work' / 'end-premium.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
                           '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264',
                           '-preset', 'medium', '-crf', '10', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                           '-colorspace', 'bt709', str(end)], stdin=subprocess.PIPE)
     last = None
-    for fr in frames(ROOT / picture, hold, focus, layout):
+    for fr in frames(ROOT / picture, hold, focus):
         p.stdin.write(fr.tobytes())
         last = fr
     p.stdin.close()
@@ -176,7 +167,5 @@ def build(fid, layout='safe'):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
-    chosen = 'pictured' if '--pictured' in args else 'safe'
-    for fid in (a for a in args if a != '--pictured'):
-        build(fid, chosen)
+    for fid in sys.argv[1:]:
+        build(fid)

@@ -3,6 +3,11 @@
 Newest first. Record his words with the date, then change the job file and
 `automations.json` together.
 
+- 2026-12-27: The films' end card is settled. Krish was asked whether the end card should use the version with its words moved clear of the app buttons, and said "yes to both, the moved end card and CTRL homepage". (The CTRL homepage is another project's.) Heartside is still paused, so this is renderer code only.
+  - `docs/briefs/2026-11-18-influencer/endcard.py` draws that version and no other. The version with its words lower down, where the apps draw over them, and its `--pictured` switch are gone, so nobody can make it by mistake. The card it draws is the picture he chose, pixel for pixel.
+  - Still his to answer: whether the card may close on the film's painting, or must show the finished gift. He has not answered that, so nothing in the code or the rules assumes an answer.
+  - No job, schedule or `automations.json` entry changed. Nothing was generated, posted or spent.
+
 - 2026-12-26: The code reads the pause. Krish asked for the growth engines' build plan in full ("Build the full plan for everything, all of it."), and for held and paused engines chose "Readiness behind the holds." His pause of 20 December ("Heartside site is paused till further notice") stands exactly as it was; until today only the documents carried it, so the daily run still put asks on his list.
   - `config/pause.json` and `engine/pause.py`: the daily report says the pause first, proposes only the reopening step, which is advice and not an ask, and counts everything else behind one hold. Every scheduled pack's headline opens with the pause. A file that cannot be trusted counts as a pause. An engine he has held in Control Center proposes nothing at all.
   - `review/queue.json`: three asks whose moment passed are marked `lapsed` with the reason (`d6-pinterest-lane`, `d11-late-gift`, `sunday-plan-or-target`). A lapsed ask is never his answer; an answer he already gave to one still shows as his.
@@ -20,7 +25,7 @@ Newest first. Record his words with the date, then change the job file and
   - `docs/GET-GOING.md` gains Steps 8 to 16, the plan's work for this engine. No job, schedule or `automations.json` entry changed. Nothing was posted, sent or spent.
 
 - 2026-12-25: The cards' new look. Krish approved a feed card and an end card from rendered pictures in Brygada 1918 with the words "The rest you can upgrade". Heartside was paused on 20 December ("Heartside site is paused till further notice"), so this is renderer code only.
-  - `engine/media.py` draws feed cards, carousel slides, pins and story cards in Brygada 1918 (`engine/fonts/`, SIL OFL 1.1) with the official icon; the renderer version is 11. `docs/briefs/2026-11-18-influencer/endcard.py` draws the approved end card, by default with its words lifted into the safe area; the layout exactly as pictured stays as `--pictured` until he chooses.
+  - `engine/media.py` draws feed cards, carousel slides, pins and story cards in Brygada 1918 (`engine/fonts/`, SIL OFL 1.1) with the official icon; the renderer version is 11. `docs/briefs/2026-11-18-influencer/endcard.py` draws the end card with its words lifted into the safe area, because the picture he approved had them below it (he chose the lifted version on 27 December, above).
   - The reel factory's display font is Brygada 1918, read from `engine/fonts/` in this repository and not from the asset library, so a library built earlier needs no rebuild. `font-rule.json` no longer lists Fraunces or DM Sans.
   - The end card follows the film's own held shot of the whole gift for 3 to 4 seconds and never takes its place, whether it shows the store's render or a painting; the film's sound has to run through the card.
   - No job, schedule or `automations.json` entry changed. Nothing was generated, posted or spent.

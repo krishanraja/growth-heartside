@@ -31,7 +31,8 @@ python docs/briefs/<round>/assembly/cut.py gate <id>      # re-run every gate on
   If a label covers the dog's face, recrop the shot with `--frame` and leave the label where it is.
 - A take can be a path to a bank clip (`s1=<STUDIO>/kling3/b2-rv-06.mp4`), so bank footage cuts without renaming.
 - The end card is the store's own render or a painted product, pixels unaltered, held 3 to 4 seconds, on the branded
-  card Krish ruled on 18 Nov, in the layout he approved on 25 Dec (floor `premium-end-card`;
+  card Krish ruled on 18 Nov, in the look he approved on 25 Dec and the version he chose on 27 Dec, its words clear of
+  the app's buttons (floor `premium-end-card`;
   `docs/briefs/2026-11-18-influencer/endcard.py` draws it and needs `end.focus` in the film's `build.json`, where the
   dog's face is in the picture; it never guesses). The card crops its picture, a render as much as a painting, so it
   never counts as the gift: the film holds the real gift, whole, for 3 seconds before it, the card follows for 3 to 4
