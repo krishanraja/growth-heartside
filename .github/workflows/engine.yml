@@ -147,6 +147,12 @@ jobs:
               out.write('\nDownload heartside-state, restore state.tgz, then open local/automation/runs/<date>/daily-pack/review.zip.\n')
           sys.exit(1 if failed else 0)
           PY
+      - name: Go-live step (off; no live publisher)
+        # engine/autonomy.py. It runs here because this workflow is the one writer of the ledger that holds each claim, and
+        # the checkpoint below keeps it. config/autonomy.json is off, the shop is paused and no publisher is built, so it
+        # reads the ledger and releases nothing. It holds no token; a live publisher waits for Krish's ruling.
+        if: ${{ github.event_name != 'push' && steps.engine.outcome == 'success' }}
+        run: python3 growth.py autonomy act
       - name: Create a consistent recovery checkpoint
         if: always() && (steps.engine.outcome == 'success' || steps.engine.outcome == 'failure' || steps.evidence.outcome == 'failure')
         run: python3 growth.py snapshot export local/checkpoint/state.tgz

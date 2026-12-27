@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from . import ad_audit, ai_answers, assets, dashboard, insights, ledger, media, offers, review, retention, social
+from . import ad_audit, ai_answers, assets, dashboard, engine_state, forecast, insights, ledger, media, offers, pause, readers, review, retention, social, test_cards
 
 # A failed job's reason is printed in the public Actions log, so it is cut down to the engine's own words.
 REDACT = (
@@ -340,7 +340,18 @@ def run_job(root, growth, job, day):
                 write_json(out / 'social.json', social.status(db))
                 # The boost audit (engine/ad_audit.py): every recorded boost against Krish's boost rulings, with its
                 # evidence coverage; the Sunday report's paid-versus-organic split reads it (jobs/report.md, 4b).
-                write_json(out / 'ads_audit.json', ad_audit.audit(social.rows(db, 'boost')))
+                write_json(out / 'ads_audit.json', ad_audit.audit(social.rows(db, 'boost'), ad_audit.stored_traffic(db),
+                                                                         measurement=(social.rows(db, 'measurement') or [None])[-1]))
+                # The forecast (engine/forecast.py; jobs/report.md, 4c): the four weeks this pace brings, or what is unread.
+                now = dt.datetime.now(dt.timezone.utc)
+                ahead = forecast.forecast(forecast.inputs(db, now), now, engine_state.north_star(root))
+                write_json(out / 'forecast.json', ahead)
+                pack['items'].insert(0, {'platform': 'other', 'target_name': 'Forecast', 'text': '\n'.join(forecast.lines(ahead)),
+                                         'why': 'The sum of 13 November on the newest readings. An unread or old reading makes it unknown.'})
+                # The Order Loop's winners and stops, and its test cards, on the posts and counts read so far.
+                write_json(out / 'order_loop.json', {'week': readers.week(db, now), 'cards': test_cards.read(db, now)})
+                if old := forecast.sales_age(db, now):
+                    pack['headline'] = f"{old} {pack['headline']}"
             result = {'data_access': 'Imported aggregate ledger only. Native dashboards and the Shopify connector are session capabilities, not credentials in this runner.'}
         elif job == 'radar':
             report = social.status(db)
@@ -363,6 +374,8 @@ def run_job(root, growth, job, day):
             result = {'outreach_sent': 0, 'verified_creator_profiles': 0, 'research_access': 'not_available_to_hosted_runner'}
         else:
             raise ValueError('unknown scheduled job')
+        if stopped := pause.current(root):  # AGENTS.md: "say the pause first in every report"
+            pack['headline'] = pause.headline(stopped, pack['headline'])
         errors = growth.check_pack(pack, state.get('price_points', []), state=state)
         if pack.get('production'):
             errors += media.verify(root, pack['production'], pack)

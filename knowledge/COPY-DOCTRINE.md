@@ -29,11 +29,11 @@ writing a word. Use the most direct lead the viewer can accept.
 
 | Surface | Usual awareness | Lead types that fit | Heartside examples (PLAYBOOK hooks and formats) |
 |---|---|---|---|
-| Cold Reels, TikTok, Shorts (non-followers scrolling) | Unaware, or problem-aware gift seekers | Story, Proclamation; Problem-Solution for gift seekers | "This year, the dog's buying." (Proclamation). "The gift for someone who says they need nothing." (Problem-Solution) |
+| Cold Reels, TikTok, Shorts (non-followers scrolling) | Unaware, or problem-aware gift seekers | Story, Proclamation; Problem-Solution for gift seekers | "Your dog loves you too." (Proclamation). "The gift for someone who says they need nothing." (Problem-Solution) |
 | Pinterest and Google search | Problem- or solution-aware (searching for a gift) | Problem-Solution, Promise | Gift guides by person; "a gift from the dog" pins that answer the search phrase |
 | Creator posts (borrowed reach) | Unaware, with the creator's trust | Story | A partner opens a gift from their dog, disclosed |
 | Comment replies (radar) | Whatever the comment shows | Answer the question asked (Collier: enter the conversation already happening) | Shipping, "what if I don't know what to write", a dog's name |
-| Store pages and the chat entry | Solution- or product-aware | Promise, then proof, then the offer | The chat with Buddy on a phone, the human check |
+| Store pages and the chat entry | Solution- or product-aware | Promise, then proof, then the offer | The photo becoming the painting on a phone, seen before paying |
 | Stories to followers, email to subscribers, returning buyers | Product- or most aware | Offer | The gift range, free US shipping, an order-by date only once Krish confirms it |
 
 Never show an Offer lead to cold viewers who do not yet know what a gift
@@ -57,8 +57,8 @@ Internal working line, not copy:
 > For someone whose dog is family, Heartside is a gift from the dog: a short
 > message in the dog's own voice to the person it loves ("I took your side of
 > the bed to keep it warm."), in that dog's own personality, drawn from the buyer's own answers in a 90-second
-> chat with Buddy, signed "Love, [dog]" with a paw, and checked by a person
-> before it prints.
+> chat with Buddy, signed "Love, [dog]" with a paw, with a painting of that dog
+> the buyer sees before paying.
 
 - **Proposition:** the person feels the dog chose this for them.
 - **Uniqueness:** the words come from the buyer's own answers (PLAYBOOK, "The
@@ -80,7 +80,7 @@ test, never claims of results.
 |---|---|---|---|---|
 | The chat: chips, "Not sure", 90 seconds | Nobody has to know what to write | It takes almost no effort | Canon V3 section 4; the chat on a phone screen | Say "90 seconds" only while the canon does |
 | Words from the buyer's answers, "Love, [dog]" and a paw | The gift says what only this household knows | The person feels seen by the dog | Canon V3 section 4; the real design on screen | Never quote a buyer's typed words |
-| "Change a word"; a person checks every order | Mistakes are caught before printing | Safe to try | Canon (HANDOFF rule 9, V3 4.3 and 4.4) | Use the canon's wording, including any misprint promise exactly as stated |
+| The painting is seen on the gift before paying; a wrong gift is refunded or remade | Mistakes are caught or put right | Safe to try | heartside `docs/SELLING.md` | Use the canon's wording for the refund or remake promise. Never say a person checks every order |
 | Printful makes each one to order for US buyers | It is made for this person | A one-off gift | Canon; the live store | Free US shipping only as the live store shows it today |
 | The mug | The words at the first coffee | A small daily reminder | Canon V3 sections 3 and 8; approved mug photos | Price from the live store today |
 | The blanket | The words on the couch | Comfort tied to the dog's spot | Canon V3 section 3 | Needs approved real photography before media shows it |
@@ -91,8 +91,8 @@ test, never claims of results.
 - **Dream outcome:** the person they love opens it and feels loved by the
   dog. Show a scene, or a disclosed creator's real reaction, never an
   invented one.
-- **Likelihood:** the real design, the real print files, "Change a word", the
-  human check. Heartside's strongest proof today.
+- **Likelihood:** the real design, and the painting seen before paying.
+  Heartside's strongest proof today.
 - **Time delay:** an order-by date only once Krish has confirmed it for that
   product. Until then, say nothing about timing.
 - **Effort:** the 90-second chat, chips, "Not sure" still makes a warm gift.
@@ -130,7 +130,7 @@ Use the highest rung that exists, next to the claim it supports:
    on mockups, real product photos once Krish's samples arrive.
 3. Comparable cases: disclosed creators and permissioned buyers only.
 4. Aggregate data: counts read today, source named, themes never quotes.
-5. Process: the human check, made to order by Printful, "Change a word".
+5. Process: made to order by Printful, the painting seen before paying.
 6. Testimonials, ratings, reviews, counts: none until real and permissioned.
    Never invented; `check` refuses invented proof.
 
@@ -147,7 +147,7 @@ Find the weakest link before rewriting. Fix one link, change one thing.
 | Reach but few profile visits or link taps | Desire or action | Show the gift and the chat sooner; one call to action |
 | Link taps but few chat starts | Action | One clear "Start with your dog"; check the in-app browser |
 | Chat starts but few finishes | Effort | Name the stalling step in a brief for a heartside session |
-| Finishes but few carts | Value, belief or difference | Stronger demonstration; the human check; clearer gift choice |
+| Finishes but few carts | Value, belief or difference | Stronger demonstration; clearer gift choice |
 | Carts but few orders | Safety or action | Every cost shown before checkout; a store brief |
 | Small baskets | Value (offer architecture) | Report the multi-gift share; propose a copy test |
 | No reason to act now | Timing | Nothing, until Krish confirms an order-by date |

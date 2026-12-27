@@ -50,7 +50,7 @@ CONTROL = re.compile(r'[\x00-\x1f\x7f]')
 # Krish's own words, quoted in this repository's docs. Each is reported only
 # while it is still in its file, whitespace aside. (quote, since, file)
 OBSESSIONS = (
-    ('By 31 December 2026, organic posts sell more Heartside gifts than paid ads ever have, and every winning format '
+    ('By 29 March 2027, organic posts sell more Heartside gifts than paid ads ever have, and every winning format '
      'was found by this engine and approved by Krish in one press.', '2026-10-18', 'docs/NORTH_STAR.md'),
     ('I want to build an autonomous browser based growth engine that can be run from anywhere (codex or cowork), '
      'solely focused on getting this business to 10k a month with minimal paid CAC', '2026-10-14', 'AGENTS.md'),

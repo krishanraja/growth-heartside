@@ -3,6 +3,22 @@
 Newest first. Record his words with the date, then change the job file and
 `automations.json` together.
 
+- 2026-12-26: The code reads the pause. Krish asked for the growth engines' build plan in full ("Build the full plan for everything, all of it."), and for held and paused engines chose "Readiness behind the holds." His pause of 20 December ("Heartside site is paused till further notice") stands exactly as it was; until today only the documents carried it, so the daily run still put asks on his list.
+  - `config/pause.json` and `engine/pause.py`: the daily report says the pause first, proposes only the reopening step, which is advice and not an ask, and counts everything else behind one hold. Every scheduled pack's headline opens with the pause. A file that cannot be trusted counts as a pause. An engine he has held in Control Center proposes nothing at all.
+  - `review/queue.json`: three asks whose moment passed are marked `lapsed` with the reason (`d6-pinterest-lane`, `d11-late-gift`, `sunday-plan-or-target`). A lapsed ask is never his answer; an answer he already gave to one still shows as his.
+  - `python3 growth.py batch check` (Step 9): a batch of posts is refused whole unless every post is locked, reviewed, counted and inside five a day on its platform. It refuses all 105 posts of 18 November.
+  - The plan, go-live and check-in loop (Step 1, `engine/autonomy.py`), switched off. On sending he chose "Yes, except my network.": one approval of a day's exact batch may release every post in it, each with a receipt. Only a stand-in publisher exists; who writes to Buffer is still his ruling to make.
+  - Seven checks on whether Meta's own numbers can be believed (Step 10, `docs/PAID-BOOSTS.md` gates 8 to 14). None has been read yet, so each reports unknown.
+  - The Sunday report opens with a forecast (Step 11): what four weeks at this pace would bring, or which readings are missing. No target changed.
+  - The documents were read against the code again: the number's date is 29 March 2027 everywhere, the number and report jobs compare with the ladder in `docs/NORTH_STAR.md`, and no document points to a person checking orders as proof.
+  - The daily report carries the forecast and an old sales reading in Control Center's own fields, and `docs/control-center/` is its protocol bundle 1.62.0.
+  - A counted route for every post (Step 15): eight discount-free codes, one per gift and platform, instead of 60, and the batch check refuses a "Link in bio" that leads nowhere.
+  - Post readings and the ten test cards (Step 14), proved on made-up posts: `python3 growth.py cards` prints the winners, the stops and what is unread. Nothing reads Buffer by itself until Krish adds a key.
+  - A brief for the shop (Step 13): cart emails, reviews, sharing, a second gift and proof the till works, all switched off, with no new discount.
+  - Corrections (Step 12): the playbook and strategy follow heartside's current canon; advertising account numbers are out of the public notes; no caption may say that a person checks every order, because heartside's sell sheet says that is not what happens.
+  - His decisions are now read to the last page. Control Center gives 100 at a time, so a long history could have hidden his newest answer.
+  - `docs/GET-GOING.md` gains Steps 8 to 16, the plan's work for this engine. No job, schedule or `automations.json` entry changed. Nothing was posted, sent or spent.
+
 - 2026-12-25: The cards' new look. Krish approved a feed card and an end card from rendered pictures in Brygada 1918 with the words "The rest you can upgrade". Heartside was paused on 20 December ("Heartside site is paused till further notice"), so this is renderer code only.
   - `engine/media.py` draws feed cards, carousel slides, pins and story cards in Brygada 1918 (`engine/fonts/`, SIL OFL 1.1) with the official icon; the renderer version is 11. `docs/briefs/2026-11-18-influencer/endcard.py` draws the approved end card, by default with its words lifted into the safe area; the layout exactly as pictured stays as `--pictured` until he chooses.
   - The reel factory's display font is Brygada 1918, read from `engine/fonts/` in this repository and not from the asset library, so a library built earlier needs no rebuild. `font-rule.json` no longer lists Fraunces or DM Sans.

@@ -1,0 +1,16 @@
+{
+  "schema": "heartside-pause/1",
+  "about": "Whether Krish has paused Heartside. engine/pause.py reads it and every report obeys it. Only his own words end a pause: set paused to false and record them under reopened, as {\"on\": \"YYYY-MM-DD\", \"words\": \"...\"}.",
+  "paused": true,
+  "words": "Heartside site is paused till further notice",
+  "ruled_on": "2026-12-20",
+  "reopen": {
+    "id": "heartside:pause:reopen",
+    "title": "When Krish reopens the Heartside shop, check that it is really selling before anything else starts",
+    "why": "The shop is locked, so nothing this engine makes can sell. Only Krish can reopen it, and this asks him for nothing until he does.",
+    "next_action": "On the day he reopens it, start the sync by hand, confirm it reads the live catalog, then put its hourly schedule back.",
+    "closes_when": "A sync has read the live catalog after Krish reopened the shop, and his words are recorded in config/pause.json.",
+    "close_event": "shop_reopened"
+  },
+  "reopened": null
+}

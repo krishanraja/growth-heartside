@@ -47,10 +47,11 @@ Kind `numbers`. Part 7 in `PLAYBOOK.md`. No drafts: one row per place in
    start, exclusive end and timezone. Check covered days and provenance;
    never add overlapping windows or raw daily packs to those totals.
    Other source observations remain in the earlier numbers packs
-   (`python3 growth.py read --days 31 --kind numbers`). Compare with the
-   canon's checkpoints (`docs/POSITIONING.md` section 6, read in the sync):
-   orders against 15 by 1 Nov, 80 by 22 Nov and 220 by 10 Dec, and the month
-   against $10,000.
-4. Headline: the one change that matters, in plain words, for example "3
-   orders yesterday ($131), 9 so far against 15 by 1 Nov; top creative
-   IG_EMO_REEL_C02". Check, then post.
+   (`python3 growth.py read --days 31 --kind numbers`). Compare the organic
+   net sales of the last four weeks with this week's step on the ladder in
+   `docs/NORTH_STAR.md`. That ladder is the only measure of being ahead or
+   behind.
+4. Headline: while the shop is paused, say that first, for example "The shop
+   is paused; $0 from organic posts in the last four weeks". Otherwise, the
+   one change that matters, in plain words, for example "3 orders yesterday
+   ($131); organic posts are at $410 of this week's $654 step". Check, then post.

@@ -14,7 +14,8 @@ re-implemented, not its code or its skills:
 
 Every check below is computed from recorded aggregates, so the same records always give the same report, and each
 names the ruling it enforces. Inputs: the `boost` records Codex read in Krish's Ads Manager (engine/social.py) and an
-optional aggregate traffic file (sessions by referrer, read in Shopify analytics). Nothing here reads or writes an ad
+optional aggregate traffic file (sessions by referrer, read in Shopify analytics), and the newest `measurement` record
+(what Events Manager shows, for the seven Meta checks HS-M01 to HS-M07). Nothing here reads or writes an ad
 account, and every action it prints is a proposal for Krish's Yes (AGENTS.md rule 1; docs/PAID-BOOSTS.md).
 """
 import datetime as dt
@@ -24,7 +25,7 @@ import statistics
 from urllib.parse import parse_qs, urlparse
 
 from . import attribution
-from .social import boost_verdict, when
+from .social import boost_verdict, clicked_purchases, when
 
 WEIGHTS = {'critical': 5, 'high': 3, 'medium': 1, 'informational': 0}
 NORMAL_COVERAGE, PROVISIONAL_COVERAGE = 80.0, 60.0
@@ -36,6 +37,8 @@ CAP_USD_PER_DAY = 20
 # a period is a burst when its sessions a day are at least 5 times the channel's rate outside the recorded periods
 # and at least 10 a day.
 BURST_MULTIPLE, BURST_MIN_PER_DAY = 5, 10
+# A reading of Events Manager older than this is unknown again: the revenue desk's freshness (config/revenue-desk.json).
+MEASUREMENT_DAYS = 7
 META_CHANNELS = {'facebook': 'meta', 'instagram': 'meta', 'tiktok': 'tiktok'}
 
 CHECKS = {
@@ -61,6 +64,14 @@ CHECKS = {
     'HS-A01': ('critical', 'Every traffic burst has a boost record',
                '15 Nov audit: Facebook traffic with no boost in the record is "paid or not unknown" until Codex reads '
                'Ads Manager (docs/audits/2026-11-15-interest-vs-paid.md).'),
+    # The seven Meta checks (docs/PAID-BOOSTS.md, gates 8 to 14). Each is unknown until a person signed in reads it.
+    'HS-M01': ('critical', 'The Meta pixel receives events', 'docs/PAID-BOOSTS.md gate 8.'),
+    'HS-M02': ('medium', 'Events also arrive from the server', "docs/PAID-BOOSTS.md gate 9: Meta's Conversions API."),
+    'HS-M03': ('high', 'One sale is counted once', 'docs/PAID-BOOSTS.md gate 10: the browser event and the server event are one event.'),
+    'HS-M04': ('medium', 'Meta can match events to people', "docs/PAID-BOOSTS.md gate 11: Meta's own word is good or great."),
+    'HS-M05': ('medium', 'The site is verified in Meta', 'docs/PAID-BOOSTS.md gate 12.'),
+    'HS-M06': ('medium', 'The campaign left its learning phase, or the record says why not', 'docs/PAID-BOOSTS.md gate 13.'),
+    'HS-M07': ('high', 'Sales after a click kept apart from sales after a view', 'docs/PAID-BOOSTS.md gate 14.'),
 }
 
 
@@ -173,6 +184,70 @@ def check_boost(b, now, meta_unverified, earlier_winner):
     return out
 
 
+def check_campaign(b):
+    """HS-M06 and HS-M07: what Ads Manager says about one Meta boost."""
+    url, r = b['post_url'], b.get('results') or {}
+    if b['platform'] != 'meta':
+        return [finding(c, 'n/a', 'not a Meta boost', subject=url) for c in ('HS-M06', 'HS-M07')]
+    phase, why = b.get('learning_phase'), (b.get('learning_reason') or '').strip()
+    out = [finding('HS-M06', 'unknown' if phase is None else 'pass' if phase == 'left' or why else 'fail',
+                   'learning phase not read' if phase is None else f'learning phase: {phase}' + (f' ({why})' if why else ''),
+                   "Read the campaign's learning phase in Ads Manager, and why if it never left it.", url)]
+    total, click, view = (r.get(k) for k in ('purchases', 'purchases_click', 'purchases_view'))
+    if b.get('status') != 'counted' or (total is None and click is None and view is None):
+        status, seen = 'unknown', 'purchases not read'
+    elif not any((total, click, view)):
+        status, seen = 'n/a', 'Meta claims no sale'
+    elif click is None or view is None:
+        status, seen = 'unknown', f'{total if total is not None else "some"} purchase(s), not split by click and view'
+    elif total is not None and total != click + view:
+        status, seen = 'fail', f'{total} purchase(s) claimed, but {click} after a click and {view} after a view'
+    else:
+        status, seen = 'pass', f'{click} purchase(s) after a click, {view} after a view only'
+    return out + [finding('HS-M07', status, seen, 'Read purchases in Ads Manager split by click and by view.', url)]
+
+
+def check_measurement(m, now):
+    """HS-M01 to HS-M05, from the newest reading of Events Manager. No reading, or one gone stale, is unknown."""
+    read = m if m and m.get('status') == 'counted' and dt.timedelta(0) <= now - when(m['at']) <= dt.timedelta(days=MEASUREMENT_DAYS) else {}
+    if read:
+        seen = f'read {when(m["at"]):%Y-%m-%d}'
+    elif m and m.get('status') == 'counted':
+        seen = f'last read {when(m["at"]):%Y-%m-%d}; a reading counts for {MEASUREMENT_DAYS} days'
+    else:
+        seen = 'Events Manager could not be read' if m else 'Events Manager not read'
+
+    def flag(check, field, yes, no, action):
+        value = read.get(field)
+        said = '' if value is None else (yes if value else no) + '; '
+        return finding(check, 'unknown' if value is None else 'pass' if value else 'fail', said + seen, action)
+    out = [flag('HS-M01', 'pixel_receiving', 'receiving events', 'no events arriving', 'Read in Events Manager whether the pixel is receiving events.'),
+           flag('HS-M02', 'server_events', 'server events arriving', 'browser events only', 'Read in Events Manager whether events also arrive from the server; the shop repository owns the fix.')]
+    if read.get('server_events') is False:
+        out.append(finding('HS-M03', 'n/a', 'only the browser sends events, so none can be counted twice'))
+    else:
+        out.append(flag('HS-M03', 'deduplicated', 'counted once', 'counted twice', 'Read in Events Manager whether the browser and server events are counted once.'))
+    word = read.get('match_quality')
+    out.append(finding('HS-M04', 'unknown' if word is None else 'pass' if word in ('good', 'great') else 'fail',
+                       (f"Meta's word is {word}; " if word else '') + seen, "Read Meta's event match quality in Events Manager."))
+    return out + [flag('HS-M05', 'domain_verified', 'heartside.io verified', 'heartside.io not verified', 'Read in Meta whether heartside.io is a verified domain.')]
+
+
+def store_traffic(db, doc):
+    """Keep one aggregate sessions file in the ledger, so the Sunday job on the hosted runner can read it."""
+    read_traffic(doc)
+    db.execute('CREATE TABLE IF NOT EXISTS ad_traffic(read_at TEXT PRIMARY KEY, body TEXT NOT NULL)')
+    with db:
+        db.execute('INSERT OR REPLACE INTO ad_traffic VALUES(?,?)', (when(doc['read_at']).isoformat(), json.dumps(doc, sort_keys=True)))
+
+
+def stored_traffic(db):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ad_traffic'").fetchone():
+        return None
+    row = db.execute('SELECT body FROM ad_traffic ORDER BY read_at DESC LIMIT 1').fetchone()
+    return json.loads(row['body']) if row else None
+
+
 def read_traffic(doc):
     """An aggregate sessions file: no visitor, order or customer, only counts by channel and period."""
     if not isinstance(doc, dict) or set(doc) - {'source', 'read_at', 'window', 'channels', 'periods'}:
@@ -236,7 +311,7 @@ def diagnostics(boosts):
             continue
         r, spend = b['results'], b['spend_usd']
         visits = r.get('landing_page_views') or r.get('link_clicks')
-        intent = sum(r.get(k) or 0 for k in ('add_to_cart', 'checkouts', 'purchases'))
+        intent = sum(r.get(k) or 0 for k in ('add_to_cart', 'checkouts')) + clicked_purchases(r)
         rows.append({'post_url': b['post_url'], 'creative_id': b.get('creative_id'), 'spend_usd': spend,
                      'spend_per_day_usd': round(spend / days(b['window_start'], b['window_end']), 2),
                      'cost_per_visit_usd': ratio(spend, visits), 'landing_per_click': ratio(r.get('landing_page_views'), r.get('link_clicks')),
@@ -264,7 +339,7 @@ def score(findings):
             'counts': {s: sum(f['status'] == s for f in findings) for s in ('pass', 'fail', 'unknown', 'n/a')}}
 
 
-def audit(boosts, traffic=None, now=None, meta_unverified=None):
+def audit(boosts, traffic=None, now=None, meta_unverified=None, measurement=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     meta_unverified = attribution.META_UNVERIFIED if meta_unverified is None else meta_unverified
     ordered = sorted(boosts, key=lambda b: b['window_start'])
@@ -272,13 +347,14 @@ def audit(boosts, traffic=None, now=None, meta_unverified=None):
     for i, b in enumerate(ordered):
         winner = any(e['platform'] == 'meta' and boost_verdict(e)['verdict'] == 'worth_testing_again'
                      and when(e['window_end']) <= when(b['window_start']) for e in ordered[:i])
-        findings += check_boost(b, now, meta_unverified, winner)
+        findings += check_boost(b, now, meta_unverified, winner) + check_campaign(b)
+    findings += check_measurement(measurement, now)
     if traffic is not None:
         findings += check_traffic(read_traffic(traffic), ordered)
     order = {'critical': 0, 'high': 1, 'medium': 2, 'informational': 3}
     proposals = [{'check': f['check'], 'subject': f.get('subject'), 'severity': f['severity'], 'action': f['action']}
                  for f in sorted(findings, key=lambda f: (f['status'] != 'fail', order[f['severity']])) if f.get('action')]
-    return {'read_at': now.isoformat(), 'boosts': len(ordered), 'score': score(findings), 'findings': findings,
+    return {'read_at': now.isoformat(), 'boosts': len(ordered), 'traffic_read_at': traffic['read_at'] if traffic is not None else None, 'score': score(findings), 'findings': findings,
             'diagnostics': diagnostics(ordered), 'proposals': proposals,
             'policy': {'cap_usd_per_day': CAP_USD_PER_DAY, 'cap_from': CAP_FROM.date().isoformat(),
                        'burst_multiple': BURST_MULTIPLE, 'burst_min_per_day': BURST_MIN_PER_DAY,
@@ -293,7 +369,8 @@ def lines(report):
     head = (f"Boost audit: {report['boosts']} boost(s); evidence coverage {s['evidence_coverage']}% ({s['status']}); "
             + (f"health {s['health_score']}" if s['health_score'] is not None else 'no health score: too little is known')
             + f"; {s['counts']['fail']} fail, {s['counts']['unknown']} unknown, {s['counts']['pass']} pass")
-    out = [head]
+    out = [head, f"  sessions by channel read {report['traffic_read_at']}" if report['traffic_read_at']
+           else '  sessions by channel: not read, so a burst of traffic with no boost on record would go unseen']
     for f in report['findings']:
         if f['status'] != 'n/a':
             out.append(f"  {f['status'].upper():7} {f['check']} {f['name']} ({f['severity']}): {f['observation']}")

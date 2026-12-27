@@ -71,11 +71,11 @@ The marks below were set before the pause, except where they are dated 24 Decemb
 
 - **Bar.** The file that goes out is the exact file Krish approved, with its caption and cover, after an independent review and a look inside the app.
 - **Good.** F34, 10 November: "9, file it and lock the structure". Its lock is `factory/locks/F34.json`.
-- **Bad.** The week of 18 November: 105 posts went to the scheduler through a chat connector on one approval (44e9166). Nothing records a lock, review or path check on any of them, and no code asks for one.
-- **Check.** Blocks the merge: `python -m unittest tests/test_factory_lock.py` holds an altered line, a wrong product picture and the first five variants of a lock without Krish. The check for a finished file, `lock.py gate`, runs only when a person calls it.
+- **Bad.** The week of 18 November: 105 posts went to the scheduler through a chat connector on one approval (44e9166). Nothing records a lock, review or path check on any of them, and until 26 December no code asked for one.
+- **Check.** Blocks the merge: `python -m unittest tests/test_factory_lock.py` holds an altered line, a wrong product picture and the first five variants of a lock without Krish, `python -m unittest tests/test_batch_gate.py` proves the batch gate, and `python -m unittest tests/test_autonomy.py` proves that one yes releases exactly the batch he saw, once. Run by hand: `python3 growth.py batch check docs/social/2026-11-18-buffer-week.json`, with your own batch file, runs the lock, the finished file's gate, the counted route and the five-a-day limit on every post, and refuses the batch whole.
 - **Judge.** Krish, on [the review board](REVIEW-BOARD.md).
-- **Last result.** 18 November: 14 videos and 21 pictures scheduled on three channels. No reading of that week is in this repository.
-- **Raise it.** Before the next batch, run `lock.py gate` and `growth.py paths` on every row and put both results in the approval Krish sees.
+- **Last result.** 26 December, the batch gate over the week of 18 November: 0 of 105 ready. None names a lock, and 91 have no counted route. The same gate refuses F01, edited the day after its lock.
+- **Raise it.** Before the next batch, run the batch gate and put its result in the approval Krish sees.
 - **Stop when.** No row is scheduled without a pass from both.
 
 ### The judge
@@ -199,8 +199,11 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 | 22 December | Two humour tests were skipped, so a broken pin could merge (ea0ae04) | `.github/workflows/check.yml` fails when the package is missing |
 | 24 December | The judge was never measured on kept records, and its report could not fail | `python -m unittest tests/test_panel.py` |
 | 24 December | Four of Krish's rules claimed code that did not exist | `python growth.py --self-test` |
-| 18 November | 105 posts scheduled with no lock, review or path check | no check yet |
-| 18 November | Captions said "Link in bio" with no tracked or working link | no check yet |
+| 20 to 26 December | The shop was paused and the daily run still put asks on Krish's list | `python -m unittest tests/test_pause.py` |
+| 18 November | 105 posts scheduled with no lock, review or path check | `python -m unittest tests/test_batch_gate.py`: `growth.py batch check` refuses that file. A person runs it; the go-live step, still switched off, runs it on every batch |
+| 24 December | The copy check passed "a person checks every portrait", which is not what happens | `python -m unittest tests/test_claims.py` |
+| 5 November to 26 December | Advertising account and pixel numbers sat in a public note | `python growth.py --self-test` |
+| 18 November | Captions said "Link in bio" with no tracked or working link | `python -m unittest tests/test_paths.py`: `growth.py batch check` refuses each one until that profile's link is on record |
 | 18 November | Food vanished and heads turned wrongly in finished clips | no check yet: a person watches each clip |
 
 ## Open
@@ -208,5 +211,4 @@ After Krish answers, in the same commit: his exact words go in `factory/floor.js
 - Reopening the shop. Krish's move: nothing here can sell while it is locked.
 - A tracked link in each profile. Krish's move: a few minutes on his phone, no cost.
 - Today's judge has not been scored on the 28. The next session he starts, on the plan already paid for.
-- The rules still name Biscuit, the retired host, in [the playbook](../PLAYBOOK.md) and [the strategy](../STRATEGY.md); both say so at the top. A session's move, listed in [A1](plans/A1.md), section 7.
-- A check on the path from chat to the scheduler. A session's move once posting restarts: refuse a batch file whose rows lack a lock result or a counted path.
+- F01 was edited on 4 November, the day after its lock (`factory/specs/F01.json`; A1, D15). Krish's move, only if F01 is to go out again: lock the version now in the file.

@@ -7,7 +7,7 @@ from pathlib import Path
 from . import assets, ledger, offers
 
 
-COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent'}
+COMMANDS = {'readiness', 'assets', 'render', 'metrics', 'creatives', 'ledger', 'dashboard', 'reporting-access', 'run', 'snapshot', 'insights', 'provider', 'bundle', 'events', 'library', 'cc', 'attribution', 'examples', 'social', 'drive', 'floor', 'still', 'ads', 'divergent', 'autonomy', 'cards'}
 
 
 def add_commands(sub):
@@ -42,6 +42,10 @@ def add_commands(sub):
     rev.add_argument('--template', action='store_true', help='print the review file to fill in: every verdict the floor is owed')
     chk = steps.add_parser('check', help="the floor's still checks on one roll; exit 1 names each failure with Krish's words")
     chk.add_argument('roll'); chk.add_argument('--stage', choices=['prompt', 'review'], default='review')
+    auto = sub.add_parser('autonomy', help='The plan, go-live and check-in loop (engine/autonomy.py): off, and with no live publisher')
+    auto.add_argument('action', choices=['status', 'act'])
+    cards = sub.add_parser('cards', help='The Order Loop test cards and its winners and stops, from what was read (engine/test_cards.py). Reads only.')
+    cards.add_argument('--json', action='store_true')
     dv = sub.add_parser('divergent', help='Consult divergent-thinker at will through Control Center; prints its JSON, writes nothing to his list (docs/ENGINE.md)')
     dv.add_argument('op', choices=['map', 'provoke', 'challenge', 'diverge', 'score', 'record'])
     dv.add_argument('--problem', help='the problem (every op but record)'); dv.add_argument('--context')
@@ -118,6 +122,9 @@ def run(args, growth):
         result = control_center.probe(growth.BASE, growth.token())
         print(json.dumps(result, indent=2))
         raise SystemExit(0 if result['authenticated'] else 1)
+    if args.cmd == 'autonomy':
+        from . import autonomy
+        raise SystemExit(autonomy.main(root, args.action))
     if args.cmd == 'cc':
         from . import protocol
         raise SystemExit(protocol.main(root, growth, args.action, args.mode, args.code))
@@ -162,18 +169,28 @@ def run(args, growth):
             report = social.status(db)
         print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else '\n'.join(social.lines(report) or ['No social history recorded. Import it: growth.py events import <file>.']))
         return
+    if args.cmd == 'cards':
+        from . import readers, test_cards
+        import datetime as dt
+        now = dt.datetime.now(dt.timezone.utc)
+        with closing(ledger.connect(root / 'local/engine.sqlite3')) as db:
+            week, cards = readers.week(db, now), test_cards.read(db, now)
+        print(json.dumps({'week': week, 'cards': cards}, indent=2) if args.json else '\n'.join(readers.lines(week) + [''] + test_cards.lines(cards)))
+        return
     if args.cmd == 'ads':
         from . import ad_audit, social
         import datetime as dt
         if args.boosts:
             doc = json.loads(Path(args.boosts).read_text())
             records = [e.get('record', e) for e in (doc if isinstance(doc, list) else doc.get('events', []))]
-            boosts = [social.validate(dict(r)) for r in records if r.get('kind') == 'boost']
+            boosts, readings = ([social.validate(dict(r)) for r in records if r.get('kind') == kind] for kind in ('boost', 'measurement'))
+            stored = None
         else:
             with closing(ledger.connect(root / 'local/engine.sqlite3')) as db:
-                boosts = social.rows(db, 'boost')
-        traffic = json.loads(Path(args.traffic).read_text()) if args.traffic else None
-        report = ad_audit.audit(boosts, traffic, social.when(args.now) if args.now else dt.datetime.now(dt.timezone.utc))
+                boosts, readings, stored = social.rows(db, 'boost'), social.rows(db, 'measurement'), ad_audit.stored_traffic(db)
+        traffic = json.loads(Path(args.traffic).read_text()) if args.traffic else stored
+        report = ad_audit.audit(boosts, traffic, social.when(args.now) if args.now else dt.datetime.now(dt.timezone.utc),
+                                measurement=max(readings, key=lambda r: social.when(r['at']), default=None))
         print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else '\n'.join(ad_audit.lines(report)))
         return
     if args.cmd == 'drive':

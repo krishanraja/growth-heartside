@@ -1,10 +1,13 @@
 """The boost audit (engine/ad_audit.py): every check computed from recorded aggregates, measured against what the
 engine already caught before it existed. Synthetic fixtures only: the repository is public, so no real spend,
 post, account or reading appears here."""
+from contextlib import closing
 import datetime as dt
+from pathlib import Path
+import tempfile
 import unittest
 
-from engine import ad_audit, social
+from engine import ad_audit, ledger, operations, social
 
 NOW = dt.datetime(2026, 11, 20, 12, 0, tzinfo=dt.timezone.utc)
 POST = 'https://www.instagram.com/p/SYNTHETIC1/'
@@ -19,10 +22,21 @@ def boost(**extra):
             'approval': {'words': 'Yes', 'by': 'Krish', 'date': '2026-11-16', 'where': 'synthetic', 'scope': 'this boost'},
             'organic_before': {'views': 400, 'shares': 3, 'saves': 1},
             'results': {'impressions': 9000, 'reach': 6000, 'video_views_3s': 2700, 'link_clicks': 90,
-                        'landing_page_views': 70, 'add_to_cart': 2},
+                        'landing_page_views': 70, 'add_to_cart': 2, 'purchases': 0},
+            'learning_phase': 'left', 'evidence': 'synthetic'}
+    body.update(extra)
+    return social.validate({k: v for k, v in body.items() if v is not None})
+
+
+def measurement(**extra):
+    body = {'kind': 'measurement', 'channel': 'facebook', 'at': '2026-11-19T12:00:00Z', 'source': 'synthetic fixture', 'status': 'counted',
+            'pixel_receiving': True, 'server_events': True, 'deduplicated': True, 'match_quality': 'good', 'domain_verified': True,
             'evidence': 'synthetic'}
     body.update(extra)
     return social.validate({k: v for k, v in body.items() if v is not None})
+
+
+META = ['HS-M01', 'HS-M02', 'HS-M03', 'HS-M04', 'HS-M05', 'HS-M06', 'HS-M07']
 
 
 def by_check(report, check):
@@ -31,10 +45,12 @@ def by_check(report, check):
 
 class BoostAudit(unittest.TestCase):
     def test_a_clean_boost_passes_every_check_with_normal_coverage(self):
-        report = ad_audit.audit([boost()], now=NOW, meta_unverified=False)
+        report = ad_audit.audit([boost()], now=NOW, meta_unverified=False, measurement=measurement())
         statuses = {f['check']: f['status'] for f in report['findings']}
         self.assertEqual(statuses, {'HS-B01': 'pass', 'HS-B02': 'pass', 'HS-B03': 'pass', 'HS-B04': 'pass', 'HS-B05': 'pass',
-                                    'HS-B06': 'pass', 'HS-B07': 'n/a', 'HS-B08': 'pass', 'HS-B09': 'pass'})
+                                    'HS-B06': 'pass', 'HS-B07': 'n/a', 'HS-B08': 'pass', 'HS-B09': 'pass',
+                                    'HS-M01': 'pass', 'HS-M02': 'pass', 'HS-M03': 'pass', 'HS-M04': 'pass', 'HS-M05': 'pass',
+                                    'HS-M06': 'pass', 'HS-M07': 'n/a'})
         self.assertEqual(report['score']['status'], 'normal')
         self.assertEqual(report['score']['health_score'], 100.0)
         self.assertEqual(report['proposals'], [])
@@ -84,7 +100,7 @@ class BoostAudit(unittest.TestCase):
         report = ad_audit.audit([bare], now=NOW, meta_unverified=False)
         self.assertEqual(report['score']['status'], 'insufficient_evidence')
         self.assertIsNone(report['score']['health_score'])
-        self.assertEqual(report['score']['counts']['unknown'], 4)
+        self.assertEqual(report['score']['counts']['unknown'], 9)  # four on the boost, five on Meta itself
 
     def test_paid_hold_is_checked_only_while_a_meta_boost_runs(self):
         running = boost(window_start='2026-11-20T00:00:00Z', window_end='2026-11-21T00:00:00Z', at='2026-11-20T11:00:00Z')
@@ -119,6 +135,51 @@ class BoostAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             ad_audit.read_traffic({'source': 's', 'read_at': '2026-11-20T10:00:00Z', 'window': {'start': '2026-11-01', 'end': '2026-11-20'},
                                    'channels': {'facebook': {'sessions': 5, 'visitor_ids': 2}}, 'periods': []})
+
+    def test_each_meta_check_is_unknown_until_someone_reads_it(self):
+        unread = boost(learning_phase=None, results={'link_clicks': 90, 'landing_page_views': 70, 'add_to_cart': 2})
+        for reading in (None, measurement(at='2026-11-12T11:59:00Z'), measurement(at='2026-11-21T00:00:00Z'),  # none, eight days old, from the future
+                        social.validate({'kind': 'measurement', 'channel': 'facebook', 'at': '2026-11-19T12:00:00Z', 'source': 's',
+                                         'status': 'unavailable', 'evidence': 'the account is locked'})):
+            report = ad_audit.audit([unread], now=NOW, meta_unverified=False, measurement=reading)
+            self.assertEqual([by_check(report, c)[0]['status'] for c in META], ['unknown'] * 7)
+            self.assertTrue(set(META) <= {p['check'] for p in report['proposals']})
+        partly = ad_audit.audit([], now=NOW, measurement=measurement(match_quality=None, domain_verified=None))
+        self.assertEqual([by_check(partly, c)[0]['status'] for c in META[:5]], ['pass', 'pass', 'pass', 'unknown', 'unknown'])
+
+    def test_each_meta_check_fails_on_its_own_defect(self):
+        def status(check, b=None, **m):
+            return by_check(ad_audit.audit([b or boost()], now=NOW, meta_unverified=False, measurement=measurement(**m)), check)[0]['status']
+        self.assertEqual([status('HS-M01', pixel_receiving=False), status('HS-M02', server_events=False), status('HS-M03', deduplicated=False),
+                          status('HS-M04', match_quality='ok'), status('HS-M05', domain_verified=False),
+                          status('HS-M06', boost(learning_phase='learning_limited')),
+                          status('HS-M07', boost(results={'purchases': 3, 'purchases_click': 1, 'purchases_view': 1}))], ['fail'] * 7)
+        self.assertEqual(status('HS-M03', server_events=False), 'n/a')
+        self.assertEqual(status('HS-M06', boost(learning_phase='learning_limited', learning_reason='too few visits a week')), 'pass')
+        self.assertEqual(status('HS-M07', boost(results={'purchases': 3})), 'unknown')
+        self.assertEqual(status('HS-M07', boost(results={'purchases': 3, 'purchases_click': 1, 'purchases_view': 2})), 'pass')
+
+    def test_a_sale_from_someone_who_only_saw_the_advert_is_not_buying_intent(self):
+        viewed = boost(results={'landing_page_views': 100, 'purchases': 2, 'purchases_click': 0, 'purchases_view': 2})
+        self.assertEqual(social.boost_verdict(viewed)['verdict'], 'reach_without_interest')
+
+    def test_a_measurement_holds_no_identifier_and_never_guesses(self):
+        for bad in ({'evidence': 'pixel 123456789012'}, {'pixel_receiving': 'yes'}, {'match_quality': '6.1'}, {'channel': 'tiktok'}, {'status': 'unavailable'}):
+            with self.assertRaises(ValueError, msg=str(bad)):
+                measurement(**bad)
+
+    def test_the_sunday_job_reads_the_stored_sessions_file(self):
+        traffic = {'source': 'synthetic', 'read_at': '2026-11-20T10:00:00Z', 'window': {'start': '2026-10-22', 'end': '2026-11-20'},
+                   'channels': {'facebook': {'sessions': 330}}, 'periods': [{'channel': 'facebook', 'start': '2026-11-18', 'end': '2026-11-19', 'sessions': 300}]}
+        with tempfile.TemporaryDirectory() as d, closing(ledger.connect(Path(d) / 'local/engine.sqlite3')) as db:
+            self.assertIsNone(ad_audit.stored_traffic(db))
+            events = [{'event_id': 'sessions-1', 'type': 'traffic', 'traffic': traffic}, {'event_id': 'meta-1', 'type': 'social', 'record': measurement()}]
+            operations.apply(d, db, events)
+            with self.assertRaises(ValueError):
+                operations.apply(d, db, [{'event_id': 'sessions-2', 'type': 'traffic', 'traffic': {**traffic, 'visitors': []}}])
+            report = ad_audit.audit(social.rows(db, 'boost'), ad_audit.stored_traffic(db), now=NOW, measurement=social.rows(db, 'measurement')[-1])
+        self.assertEqual((by_check(report, 'HS-A01')[0]['status'], by_check(report, 'HS-M01')[0]['status']), ('fail', 'pass'))
+        self.assertIn('ad_audit.stored_traffic(db)', (Path(ad_audit.__file__).parent / 'runner.py').read_text())
 
 
 if __name__ == '__main__':

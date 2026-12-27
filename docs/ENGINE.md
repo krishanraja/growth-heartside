@@ -304,6 +304,35 @@ orders or generates media on their behalf. Report fingerprints include creative
 status and insight observations, so importing evidence refreshes the learning
 report without replacing a completed day's creative.
 
+## Reading the posts back
+
+`engine/readers.py` keeps each sent post's numbers at 24 hours, 72 hours and 7 days. They feed the winners and stops of
+`factory/loop.py`, the test cards (`engine/test_cards.py`), the forecast, the check-in after a go-live's first results, and
+the report's `post_metrics` where Control Center takes them. See them with `python3 growth.py cards`.
+
+- **How they arrive.** As operator events (`growth.py events import`), counts only:
+  - `posts`: `reading` is `source` (`buffer`), `since`, `observed_at` and `posts`, Buffer's own Post objects with their metrics;
+  - `shop_report`: `report` is the store-wide aggregate `growth.py metrics import` takes;
+  - `till`: `reading` is the payments readback of `docs/briefs/2026-12-26-shop-follow-through.md`, 5a;
+  - `card`: `reading` is `name`, `value`, `as_of` and `source`, for a number only a person can read.
+- **Unread is never zero.** Buffer prints 0 for a post it never measured, so a post with no reach and no views is unread.
+- **Only this engine's channels** count (`HEARTSIDE_BUFFER_CHANNELS`), because the Buffer account is shared. Unset, nothing is read.
+- **Nothing reads by itself yet.** The runner has no Buffer key, which is Krish's to add, and this repository has no client
+  that opens a connection to Buffer. `readers.pull` takes such a client once there is a key.
+
+## The weekly forecast
+
+`engine/forecast.py` works out what four weeks at the present pace would bring, from the sum in
+`docs/plans/2026-11-13-order-loop.md`, and compares it with the step four weeks on. The Sunday report opens its items with
+it and writes `forecast.json`. It reads dollars per order from the attribution reading and orders per visit from the
+imported reports; the other factors arrive as operator events of type `forecast`. One factor unread, or read more than
+7 days ago, makes the answer unknown. A reading that has gone too old is one hold in the daily report.
+
+Where Control Center serves `features.forecast` and `features.reading_stale` (protocol 1.62.0), the daily report also puts
+the forecast on `organic_net_sales_usd`: this week's step, the newest four weeks of sales, and whether the present pace
+reaches the step. Any number not read is null and the answer is unknown. Its words name no amount of money. Sales read more
+than 7 days ago, or never, become the hold `reading_stale`, which sits after the pause hold and never replaces it.
+
 ## Boost audit
 
 `python3 growth.py ads audit [--traffic FILE] [--boosts FILE] [--json]` checks every imported `boost` record
@@ -312,7 +341,9 @@ channel and period, read in Shopify analytics), and the Sunday report job writes
 check ends pass, fail, unknown or not applicable, weighted by severity; unknowns lower evidence coverage, never the
 score, and below 60% coverage no score is shown (the method of Claude Ads, re-implemented as code;
 `docs/audits/2026-11-15-hyperframes-and-claude-ads.md`). Diagnostics compare a boost only with Heartside's own other
-boosts. It reads and proposes; it never reaches an ad account.
+boosts. It reads and proposes; it never reaches an ad account. Seven more checks, HS-M01 to HS-M07, ask whether Meta's
+numbers can be believed; each stays unknown until a `measurement` record less than 7 days old answers it
+(`docs/PAID-BOOSTS.md`, gates 8 to 14). The sessions file arrives as an operator event of type `traffic`.
 
 ## Motion templates (HyperFrames)
 
@@ -339,6 +370,8 @@ A manual run from the Actions tab does the same, as `live` or `synthetic`.
    back and compares `payload_sha256`, reads Krish's decisions from the last
    seven days and closes the attempt as `succeeded`, `failed` with a lower_snake
    code, or `unknown` when a write's outcome cannot be read back.
+   While `config/pause.json` says the shop is paused, the report opens with that, proposes only the reopening step
+   and holds the rest, asks included; while Krish holds the engine in Control Center it proposes nothing (`engine/pause.py`).
    Before the report it reads Krish's decisions on `review/queue.json`'s asks (I-24): the open asks go first,
    behind their wall, in priority order; an ask he answered on its current words is not sent again and is
    listed as "Answers to apply" by id; decisions it cannot read hold `decisions_unread`. `growth.py cc queue`
@@ -348,6 +381,14 @@ A manual run from the Actions tab does the same, as `live` or `synthetic`.
 
 It renders no media and calls no paid provider. It never posts, sends,
 publishes or spends.
+
+**The autonomy loop (`engine/autonomy.py`), switched off.** A plan or a day's posts arrive in `engine.yml` as an
+operator event of type `autonomy`, pass the batch gate and the creative review, and are kept in the ledger. The daily
+report then shows Krish the plan, the day's batch once the plan is approved, and a check-in every other day. The go-live
+step in `engine.yml` releases a batch he approved: each post once, within 90 minutes of its time, claimed in the ledger
+before the publisher is called and read back after. Its run fails, so that he is told, when a post's outcome is
+unknown or when one was already scheduled before his no; it never unschedules. `python3 growth.py autonomy status`
+says where it stands. `config/autonomy.json` is off, only a stand-in publisher exists, and the pause blocks it.
 
 | Part of the report | What the engine sends |
 |---|---|
@@ -413,7 +454,13 @@ checks (`growth.problems`, as for an email draft) or a wall in `WALLS`: other pe
 recorded permission and AI-made art taken into a community (the two plays of the 18 Nov live run that read well and
 could not go out), outreach in bulk, a spend, an AI person as a customer, or customers' details. The best spark that
 passes becomes one plan behind `strategy` (`stage: plan`, the plan in `exact_payload`), shaped as
-`recommendations.json`'s plans are, carrying one evidence item `{ "label": "divergent-thinker spark <rank>, run
+`recommendations.json`'s plans are. On Krish's list it is titled "A new route to the number: <the spark's title>". The
+plan says where the number stands before anything else: the reading with the day Control Center read it, this week's
+target and the distance between them, from the directive's `north_star.own` (`standing` in `engine/divergent.py`). With
+no reading it says "not measured yet". When either figure did not come as a number it says no distance is given, and
+gives the level. Then it gives the first step. Neither the plan nor any line of the report grades the number or the
+work with a word such as "recovery" or "stalled" (`tests/test_divergent.py`, `PlainWords`). The plan carries one
+evidence item `{ "label": "divergent-thinker spark <rank>, run
 <runId>", "url": null }` so Control Center can count his approvals of engine-made ideas. One ask per engine at a time
 holds on his list, so the other sparks stay in the activity, by title, in reserve. A 429, 503 or any other refusal is
 one activity line and never fails the run. Nothing here posts, sends or spends: a plan he approves is built up to

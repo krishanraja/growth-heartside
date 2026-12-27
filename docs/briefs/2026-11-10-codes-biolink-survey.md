@@ -12,18 +12,20 @@ orders use them.
 
 ## 1. Post-family codes
 
-- **What:** one code per selling slot and platform, a tracking word with **no discount**. Every dollar off comes out
-  of the profit goal, so a discount is a separate decision for Krish, never a default.
-- **Which slots:** intent `buy` and the signature lane only. A standalone joke never carries a code line
+- **What (changed 26 December, following his item D3's "family-level codes"):** one code per gift and platform, a
+  tracking word with **no discount**. Every dollar off comes out of the profit goal, so a discount is a separate
+  decision for Krish, never a default. Until then this page asked for one code per post: 60 for one sprint.
+- **Which posts say one:** intent `buy` and the signature lane only. A standalone joke never carries a code line
   (`docs/CHANNEL-TASKS.md`: no product slide, hashtag or shop link on an approved standalone joke).
-- **The list:** `python3 growth.py codes` prints every draft: slot, platform, code, family and creative id. For the
-  sprint that is 60 drafts, 20 signature slots on three platforms. Example: S01 on Instagram is `PRESS301I`, family
-  `IG_EMO_C301`.
+- **The list:** `python3 growth.py codes` prints every draft: eight, for the mug, the portrait, the blanket and a
+  general gift, on Instagram and TikTok. Example: the mug on Instagram is `MUG911I`, family `IG_OFFER_C911`. Facebook
+  needs none, because each Facebook post carries its own tracked link.
+- **What it cannot say:** which post brought the order, only which gift and platform.
 - **Switching one on (Krish):**
   1. In Shopify admin, Discounts, create the code exactly as printed. With no discount wanted, the store's own
      options decide how a zero-value code is made; if Shopify will not take one, tell the engine and it drafts the
      smallest alternative for your yes.
-  2. Add its line to `config/codes.json` under `families`, for example `"PRESS301I": "IG_EMO_C301"`, in an
+  2. Add its line to `config/codes.json` under `families`, for example `"MUG911I": "IG_OFFER_C911"`, in an
      interactive session. From that commit on, `engine/attribution.py` counts an order using it in the engine tier.
      Paid signals are still checked first, so a boosted order stays paid.
 - **Where the code is said:** a caption or on-screen line on the selling post only, in Heartside's voice and through
@@ -55,7 +57,7 @@ can tie a sale to a post. Either drop "Link in bio" from TikTok captions or add 
 
 ## What Krish decides
 
-1. Switch the codes on, all 60 or the signature posts going live first.
+1. Switch the eight codes on, or first the four for whichever platform has more US viewers (not read yet).
 2. Discount or none (the draft says none).
 3. Commission the bio-link page and the survey in a heartside session.
 4. TikTok: add the website link or drop "Link in bio".

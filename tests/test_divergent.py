@@ -43,7 +43,8 @@ ANSWER = {'ok': True, 'runId': 'dvg_test123', 'consensus': {'obvious': ['post mo
 
 def body(urgency=5, held=False):
     out = copy.deepcopy(DIRECTIVE['directive'])
-    out['north_star'] = {'own': {'urgency': urgency, 'week_target': 4862, 'current': 0}}
+    out['north_star'] = {'own': {'urgency': urgency, 'unit': 'USD', 'week_target': 4862, 'current': 0,
+                                 'read_on': '2026-11-17'}}
     if held:
         out['next_action'] = {'proposal_id': None, 'instruction': 'Krish has held this engine. Nothing runs.'}
     return out
@@ -112,6 +113,14 @@ class Recovery(unittest.TestCase):
         self.assertEqual((plan['stage'], plan['wall'], plan['kind']), ('plan', 'strategy', 'prepared'))
         self.assertEqual(plan['evidence'], [{'label': 'divergent-thinker spark 1, run dvg_test123', 'url': None}])
         self.assertIn('The shelter sleepover portrait', plan['exact_payload'])
+        # What Krish reads: the plan is a new route to the number, the distance comes first, then the step.
+        self.assertEqual(plan['title'], 'A new route to the number: The shelter sleepover portrait')
+        self.assertEqual(plan['exact_payload'].splitlines()[:3], [
+            'A new route to the number: The shelter sleepover portrait', '',
+            'Where the number stands: $0 when Control Center read it on 17 November 2026, against $4,862 this week. '
+            '$4,862 to go.'])
+        self.assertLess(plan['exact_payload'].index('Where the number stands:'), plan['exact_payload'].index('First step:'))
+        self.assertNotIn('recovery', request['problem'].lower())
         self.assertTrue(protocol.ID.match(plan['proposal_id']))
         lines = '\n'.join(out['activity'])
         self.assertIn('Held divergent-thinker spark 2', lines)  # strangers' photos: rule 6 and the 18 Nov run
@@ -158,6 +167,26 @@ class Recovery(unittest.TestCase):
             out = self.recover(stub)
             self.assertEqual(stub.calls, [])
             self.assertIn('still waits on Krish', out['activity'][0])
+            self.assertIn('heartside:divergent:dvg_x:1', out['activity'][0])
+
+    def test_a_plan_proposed_in_the_new_words_is_still_found_by_the_next_run(self):
+        # The line a run writes today is the line tomorrow's run reads: the report's words changed on 25 December
+        # 2026, and the plan must still be found by its start and its id (the fixture above keeps the old words).
+        first = self.recover(Stub())
+        line = next(a for a in first['activity'] if a.startswith(divergent.PROPOSED))
+        self.assertEqual(line, 'Proposed divergent-thinker new route heartside:divergent:dvg_test123:1 '
+                               '("The shelter sleepover portrait") behind strategy.')
+        reports = [{'run_id': 'heartside:2026-11-17:directive-9', 'activity': [{'line': a} for a in first['activity']]}]
+        self.assertEqual(divergent.open_spark(reports, [], NOW), 'heartside:divergent:dvg_test123:1')
+        with tempfile.TemporaryDirectory() as root:
+            self.root = Path(root)
+            stub = Stub(reports=reports)
+            out = self.recover(stub)
+            self.assertEqual(stub.calls, [])
+            self.assertEqual(out['activity'], ['divergent-thinker not consulted: its new route '
+                                               'heartside:divergent:dvg_test123:1 still waits on Krish.'])
+        declined = [{'proposal_id': 'heartside:divergent:dvg_test123:1', 'decision': 'declined'}]
+        self.assertIsNone(divergent.open_spark(reports, declined, NOW))
 
     def test_urgency_falls_back_to_now_md(self):
         (self.root / 'NOW.md').write_text('<!-- north-star-state {"urgency": 4, "current": 0} --> x\n')
@@ -169,6 +198,106 @@ class Recovery(unittest.TestCase):
         cliches = divergent.plan_cliches(Path(__file__).resolve().parent.parent)
         self.assertTrue(any(c.startswith("Krish's warm post") for c in cliches))
         self.assertEqual(cliches[-4:], list(divergent.GENERIC_CLICHES))
+
+
+# Words that grade Krish, his number or the work. None may be in anything this engine writes for him to read
+# (Ruling, Krish, 2026-12-25, in the commit that added this). A new plan is a new route to the number.
+GRADES = ('recovery', 'stalled', 'far behind', 'well behind', 'failing')
+
+
+def graded(text):
+    return [word for word in GRADES if word in text.lower()]
+
+
+class Unread(Stub):
+    """A client whose recent reports cannot be read."""
+
+    def recent_reports(self, n=10):
+        raise ProtocolError('connection_failed')
+
+
+class PlainWords(unittest.TestCase):
+    """Everything this engine writes for Krish about a new plan: his list's title, the line under it, the plan he
+    approves, and each line of the report. It says the distance and the step, and never grades the number."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def recover(self, client, **kwargs):
+        return Recovery.recover(self, client, **kwargs)
+
+    def own(self, **figures):
+        """A directive carrying made-up figures for this engine's own number: nothing here is a real reading."""
+        return {'north_star': {'own': dict({'urgency': 5, 'unit': 'USD', 'week_target': 1000, 'current': 0,
+                                            'read_on': '2026-12-21'}, **figures)}}
+
+    def test_no_line_written_for_him_grades_the_number(self):
+        written = [divergent.NOT_SERVED]
+        first = self.recover(Stub())
+        plan = first['proposals'][0]
+        written += [plan['title'], plan['why'], plan['exact_payload']] + first['activity']
+        written += self.recover(Stub())['activity']  # asked already today
+        for stub in (Unread(), Stub(reports=[{'run_id': 'heartside:2026-11-17:directive-9', 'activity': first['activity']}]),
+                     Stub(error=ProtocolError('daily_diverge_cap_reached', 429)), Stub(answer={'ok': True, 'sparks': []}),
+                     Stub(answer={'ok': True, 'runId': 'dvg_y', 'sparks': [SPARKS[1]]})):
+            with tempfile.TemporaryDirectory() as root:
+                self.root = Path(root)
+                written += self.recover(stub)['activity']
+        self.assertEqual(len(written), 17)  # every path above wrote its lines: none was skipped
+        for text in written:
+            with self.subTest(text=text[:80]):
+                self.assertEqual(graded(text), [])
+        self.assertEqual(sum(text.startswith('A new route to the number: ') for text in written), 2)  # title and plan
+        self.assertTrue(any('could not be ruled out' in text for text in written))
+        self.assertTrue(any('gave no new routes to the number this run (daily_diverge_cap_reached)' in text for text in written))
+        self.assertTrue(any('returned no sparks' in text for text in written))
+        self.assertTrue(any('so none is proposed' in text for text in written))
+
+    def test_the_plan_says_the_distance_from_the_figures_control_center_sent(self):
+        self.assertEqual(divergent.standing(self.own(), self.root, 5),
+                         '$0 when Control Center read it on 21 December 2026, against $1,000 this week. $1,000 to go.')
+        self.assertEqual(divergent.standing(self.own(current=250.5), self.root, 5),
+                         '$250.50 when Control Center read it on 21 December 2026, against $1,000 this week. $749.50 to go.')
+        # No day sent: the reading is still said, and no day is made up for it.
+        self.assertEqual(divergent.standing(self.own(read_on=None), self.root, 5),
+                         "$0 at Control Center's last reading, against $1,000 this week. $1,000 to go.")
+        # At or past this week's target there is no distance left to say, and none is said.
+        self.assertEqual(divergent.standing(self.own(current=1200), self.root, 5),
+                         '$1,200 when Control Center read it on 21 December 2026, against $1,000 this week.')
+
+    def test_no_reading_is_not_measured_yet_and_a_missing_figure_is_never_guessed(self):
+        self.assertEqual(divergent.standing(self.own(current=None), self.root, 4),
+                         'not measured yet, against $1,000 this week.')
+        unheld = ('this run does not hold both the reading and this week\'s target as figures, so it gives no distance. '
+                  'The level is U5.')
+        for body in ({}, {'north_star': None}, {'north_star': {'own': None}}, self.own(week_target=None),
+                     self.own(week_target='private', current='private'), self.own(current='private'),
+                     self.own(week_target=True)):
+            with self.subTest(body=body):
+                self.assertEqual(divergent.standing(body, self.root, 5), unheld)
+
+    def test_the_unit_falls_back_to_the_repositorys_own_number_block(self):
+        # No unit sent and no block to read: the figures are still said, bare. A synthetic block, never the real one,
+        # so this test never stands in the way of a change Krish makes to docs/NORTH_STAR.md.
+        self.assertEqual(divergent.standing(self.own(unit=None), self.root, 5),
+                         '0 when Control Center read it on 21 December 2026, against 1,000 this week. 1,000 to go.')
+        (self.root / 'docs').mkdir()
+        (self.root / 'docs' / 'NORTH_STAR.md').write_text(
+            '```yaml north-star-metric\nmetric: "synthetic organic sales"\nunit: USD\ntarget: 100\n'
+            'deadline: 2027-01-04\nladder:\n  - [2026-12-21, 50]\n```\n', encoding='utf-8')
+        self.assertEqual(divergent.standing(self.own(unit=None), self.root, 5),
+                         '$0 when Control Center read it on 21 December 2026, against $1,000 this week. $1,000 to go.')
+
+    def test_a_long_title_is_cut_at_a_word_and_never_past_the_reports_limit(self):
+        spark = dict(SPARKS[0], title='word ' * 60)
+        plan = divergent.proposal_for(spark, 'dvg_test123', divergent.standing(self.own(), self.root, 5), NOW)
+        self.assertLessEqual(len(plan['title']), 160)
+        self.assertTrue(plan['title'].startswith('A new route to the number: word word'))
+        self.assertTrue(plan['title'].endswith('word'))
 
 
 class RealWords(tp.FakeGrowth):
@@ -203,6 +332,8 @@ class Loop(unittest.TestCase):
         report = self.stand.routes('POST', 'reports')[0][2]
         self.assertEqual(len(report['proposals']), 1)
         self.assertEqual(report['proposals'][0]['evidence'][0]['label'], 'divergent-thinker spark 1, run dvg_test123')
+        self.assertEqual(report['proposals'][0]['title'], 'A new route to the number: The shelter sleepover portrait')
+        self.assertEqual(graded(report['proposals'][0]['exact_payload'] + '\n'.join(a['line'] for a in report['activity'])), [])
         self.assertIn('heartside:divergent:', json.loads(out)['divergent'][0])
 
     def test_a_capped_route_never_fails_the_run(self):
