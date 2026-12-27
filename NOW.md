@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); this is renderer code only and nothing was posted. The social cards and the films' end card now draw in the look Krish approved from rendered pictures on 25 December ("The rest you can upgrade"): Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of this repository's code and its font-rule.json. The end card has one version, with its words and mark clear of the app's buttons: Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage") over the picture that had them lower down, and the next film may use it. (2026-12-27) (2026-12-27)
 - The goal sentence in docs/NORTH_STAR.md now reads "By 29 March 2027", by Krish's ruling of 26 December. The daily report quotes the same sentence. The number, its weekly steps and the pause are unchanged. (2026-12-26)
 - The documents agree with the code and with Krish's ruling of 25 December: the number's date is 29 March 2027, the number and report jobs compare with the ladder in docs/NORTH_STAR.md, and nothing offers a person checking orders as proof. (2026-12-26)
 - The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. Nothing in the change concerns Heartside, so no code changed. (2026-12-26)
@@ -68,6 +69,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-27 engine/media.py (renderer version 11), engine/assets.py and engine/fonts (the font and its licence live here now), docs/briefs/2026-11-18-influencer/endcard.py (one layout, the version he chose; the other is removed), the reel factory's display font, floor rule premium-end-card, the End card entry of docs/QUALITY_MANUAL.md, and tests/test_endcard.py with new cases in tests/test_media.py. The reel factory reads Brygada 1918 from engine/fonts, so an asset library built earlier needs no rebuild, and the note reel records its card where it was really drawn. The end card always follows the film's own held shot of the whole gift and never replaces it. The live gallery could not be read while the store is locked, so the cards were proved on the committed example pictures and the store's six mug pictures; on a 4:5 card a mug is shown across the full width in the band of its picture that holds the whole mug, and a picture framed differently is shown whole, never cropped. (2026-12-27)
 - 2026-12-26 The shop has been paused since 20 December, but no code read the pause, so the daily run still asked Krish for work that cannot sell.
 - 2026-12-24 Current documents were read against the code and corrected, and README.md now lists every current one. Nothing reaches the store, an audience or a schedule. (2026-12-24)
 - 2026-12-22 Every pull request now installs the pinned humour engine and runs the two joke lab tests that need it. They had been skipped, so a pin that did not install or no longer fitted could have merged on green. The tests make no paid call.
@@ -80,11 +82,11 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Once the site reopens by Krish's explicit decision, manually dispatch sync and verify a successful live catalog read, then restore the hourly schedule (`17 * * * *`). Preserve the other existing reopening checks.
+- Next (2026-12-27): Krish says whether the end card may close on the film's painting or must show the finished gift; he has not answered that yet, and nothing here assumes an answer. The reopening step stands as it was: once the site reopens by his explicit decision, manually dispatch sync, verify a successful live catalog read, restore the hourly schedule (`17 * * * *`), and look at the first pack's cards for each gift picture.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-26): holds.
+- North Star check (2026-12-27): holds.
 
 ## Read next
 
