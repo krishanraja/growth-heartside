@@ -8,8 +8,10 @@ Folders are found by ID, never by name: two other folders in Drive are also call
 
 ```
 My Drive / Ventures / Active Ventures / Heartside/          1QInHx-RNx9fXYdc0KSvTYRcuGTZHxcVh   Krish's. Read only.
-├── 00_Brand-Assets/                                         19LX5N9op38Ejx1yGPjqbXX7wU1CrwKIp   Krish's. Read only. Brand Book PDF and START-HERE.txt
-├── 01_Identity/                                             1aNXPwYwUS7WE0qJJCOVv2V51ztV3e86l   Krish's. Read only. Logo, icons, favicons, Fonts/, CANVA-BRAND-KIT-GUIDE.md
+├── 1 Brand kit (permanent)/                                1qE9HadaPgr0OfDCjGNSqIOWhRIBF2zPW   THE LOOK. Krish's. Read only here: made from code in ai-harness (`brand-kits/heartside.json`) and never edited by hand. Start at `00 START HERE.md`
+│   └── _Archive (replaced 27 December 2026)/               1bDYzIgGopVsPMR5zP8P_gOknGjeeM9eS   older copies of the kit's own files
+├── 00_Brand-Assets/                                        19LX5N9op38Ejx1yGPjqbXX7wU1CrwKIp   Krish's. Read only. The look before 25 December 2026: the October Brand Book and START-HERE.txt. Nothing new is made from it
+├── 01_Identity/                                             1aNXPwYwUS7WE0qJJCOVv2V51ztV3e86l   Krish's. Read only. The earlier logo, icons and guide, replaced by the kit. Its Fonts/ holds Fraunces and DM Sans, which only the free card and the mug's note still use
 ├── 02_Imagery/                                              1wW4iVFScNvz_-JnD5nO4eHJKnCjemlSe   Krish's. Read only.
 │   ├── Product-Examples/                                    1ZMucIvPsyCcI6tJ8C0BEWWnKE_JBiPDz   the approved product artwork; read its 00-READ-ME.txt first
 │   └── Photos/                                              1Wwm8wo3M5XavxgNPMeLYyVCQG3YQi2Vd   stock dog photos, not product artwork
@@ -184,6 +186,7 @@ Nothing is ever copied, moved or dragged from 03a into 03b, by a person, Codex o
 
 ## History
 
+- 2026-12-27: Heartside has one brand kit, `1 Brand kit (permanent)`, and its look is read from there (Ruling, Krish, 2026-12-26: every brand gets one standard brand library in its venture folder; his words: "build out new Claude Design Systems for each brand, and upgrade and standardize and refresh all my Brand Asset Libraries in each Venture folder"). It holds the look he approved on 25 December, which is not on the shop yet. `02_Imagery/Product-Examples` stays the home of the full set of approved product artwork. Nothing else moved.
 - 2026-11-09, later: the engine wrote a current `00_Brand-Assets/START-HERE.txt` and renamed the 30 Oct one "(superseded 2026-11-09, use the newer START-HERE.txt)" (Krish: "you update it"), and moved the weekly placement review Sheet from "Inbox from My AI" into 03b.
 - 2026-11-09: Krish flattened `00_Brand-Assets`. `01_Identity`, `02_Imagery` and `04_Decks` moved up to `Heartside/`; `03_Social-and-Ads` became `03a_Social-Production`; `05_Social-Library` became `03b_Social-Schedule`; `05_OLD - Historical-and-Source` became `09_OLD - Historical-and-Source`. The library kept its ID (`1AHZLgwj…`), so Drive links to it still work. The old names are read from `00_Brand-Assets/START-HERE.txt` (30 Oct), which Krish has not yet updated.
 - 2026-11-03: the first map, with `05_Social-Library` as the only folder the engine and Codex used.

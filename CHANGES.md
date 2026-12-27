@@ -3,6 +3,8 @@
 Newest first. Record his words with the date, then change the job file and
 `automations.json` together.
 
+- 2026-12-27: Heartside's look is read from Drive `Heartside/1 Brand kit (permanent)`, starting at `00 START HERE.md`. Ruling (Krish, 2026-12-26): every brand gets one standard brand library in its venture folder. The Drive map names the folder and its archive; `00_Brand-Assets` and the logo and icons in `01_Identity` hold the earlier look. No job, schedule or `automations.json` entry changed.
+
 - 2026-12-27: The films' end card is settled. Krish was asked whether the end card should use the version with its words moved clear of the app buttons, and said "yes to both, the moved end card and CTRL homepage". (The CTRL homepage is another project's.) Heartside is still paused, so this is renderer code only.
   - `docs/briefs/2026-11-18-influencer/endcard.py` draws that version and no other. The version with its words lower down, where the apps draw over them, and its `--pictured` switch are gone, so nobody can make it by mistake. The card it draws is the picture he chose, pixel for pixel.
   - Still his to answer: whether the card may close on the film's painting, or must show the finished gift. He has not answered that, so nothing in the code or the rules assumes an answer.
