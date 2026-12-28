@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-27
-head: 017e825
+as_of: 2026-12-28
+head: 4b74683
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-27)
+## Where it is right now (as of 2026-12-28)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":35966,"current":0,"current_as_of":"2026-12-27","current_source":"growth-heartside's latest live report to Control Center (objective organic_net_sales_usd: Shopify net sales attributed to organic posts, trailing 4 weeks), read by Control Center","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, needs a new plan.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0, against $35,966 this week, $35,966 to go, on the way to $50,000 by 29 March 2027. Stop everything that does not help this number.
 
@@ -43,24 +43,14 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
-- Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); this is renderer code only and nothing was posted. The social cards and the films' end card now draw in the look Krish approved from rendered pictures on 25 December ("The rest you can upgrade"): Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of this repository's code and its font-rule.json. The end card has one version, with its words and mark clear of the app's buttons: Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage") over the picture that had them lower down, and the next film may use it. (2026-12-27) (2026-12-27)
-- The goal sentence in docs/NORTH_STAR.md now reads "By 29 March 2027", by Krish's ruling of 26 December. The daily report quotes the same sentence. The number, its weekly steps and the pause are unchanged. (2026-12-26)
-- The documents agree with the code and with Krish's ruling of 25 December: the number's date is 29 March 2027, the number and report jobs compare with the ladder in docs/NORTH_STAR.md, and nothing offers a person checking orders as proof. (2026-12-26)
-- The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. Nothing in the change concerns Heartside, so no code changed. (2026-12-26)
-- The daily report can now tell Control Center whether the present pace reaches this week's step, and how old the sales reading is. The protocol copy is 1.62.0, byte for byte. (2026-12-26)
-- Every post now needs a route an order can be traced through. There are eight codes to create instead of 60, and the batch check refuses a Link in bio that leads nowhere. Nothing is switched on. (2026-12-26)
-- The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts. Nothing reads by itself until Krish adds a Buffer key, and the shop is paused. (2026-12-26)
-- The shop has one brief for what happens after a first visit: cart emails, reviews, sharing from the free card, a second gift, and counts that prove the till works. Nothing in it is switched on. (2026-12-26)
-- The playbook and strategy follow heartside's current canon, advertising account numbers are out of the public notes, and no caption can say that a person checks every order, because heartside says that is not what happens. (2026-12-26)
-- The Sunday report opens with a forecast from the sum of 13 November. Every factor but the sales reading is still unread, so the first one will say unknown and name what is missing. (2026-12-26)
-- The boost audit has seven more checks on whether Meta's numbers can be believed, and the Sunday job reads the stored sessions by channel. Nobody has read Events Manager yet, so all seven report unknown. (2026-12-26)
+- Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); renderer code only, nothing was posted. The social cards and the films' end card now draw in the look Krish approved on 25 December: Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of the code and `font-rule.json`. The end card has one version, with its words and mark clear of the app's buttons; Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage"). (2026-12-27)
+- The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
+- The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. The daily report can now say whether the present pace reaches this week's step and how old the sales reading is. (2026-12-26)
+- `python3 growth.py batch check FILE` refuses a batch unless each post is locked, reviewed, has a counted route to an order (eight codes to create instead of 60, and a Link in bio that leads somewhere) and stays inside five a day per platform. It refuses all 105 posts scheduled on 18 November. Nothing is switched on. (2026-12-26)
+- The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts; nothing reads by itself until Krish adds a Buffer key and the shop reopens. The shop also has one brief for what happens after a first visit, switched on nowhere. (2026-12-26)
 - The plan, go-live and check-in loop is built and switched off (`engine/autonomy.py`). It is proved against a stand-in: one yes releases exactly the batch Krish saw, once, and the pause blocks it. No live publisher exists. (2026-12-26)
-- `python3 growth.py batch check FILE` refuses a batch of posts unless each one is locked, reviewed, has a counted route to an order and stays inside five a day on its platform. It refuses all 105 posts scheduled on 18 November. (2026-12-26)
-- The daily report now reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
-- The North Star file now names the goal of Krish's that this repository serves, says in one line what the repository is there for, and uses plain sentences for both. The number was kept and its date moved from 28 December 2026 to 29 March 2027 by Krish's ruling of 25 December 2026, with new weekly steps from 28 December; the missed date and the last reading stay in `docs/NORTH_STAR.md`. (2026-12-25)
-- The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
-- A new plan this engine puts on Krish's list is now titled "A new route to the number". It says how far the reading is from this week's target, then the first step. The plan and the report's lines no longer use a word that grades the number. No target, date, reading or level changed, the pause holds, and nothing here reaches the store or an audience. (2026-12-25)
-- The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, a dated good and bad example, its check, its last result and the next thing to raise. Every pull request checks that the files and checks it names exist. The judge is now measured on 28 recorded answers from Krish and agrees on 13 (46%); its report fails below 80%, where before it always passed. A rule on the floor that says code enforces it must name the test that proves it; four did not have that code. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24)
+- The daily report reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
+- The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, check, last result and next thing to raise. The judge agrees with Krish on 13 of 28 recorded answers (46%) and its report fails below 80%. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24)
 
 Waiting or not measured:
 
@@ -69,7 +59,7 @@ Waiting or not measured:
 
 ## What changed recently
 
-- 2026-12-27 engine/media.py (renderer version 11), engine/assets.py and engine/fonts (the font and its licence live here now), docs/briefs/2026-11-18-influencer/endcard.py (one layout, the version he chose; the other is removed), the reel factory's display font, floor rule premium-end-card, the End card entry of docs/QUALITY_MANUAL.md, and tests/test_endcard.py with new cases in tests/test_media.py. The reel factory reads Brygada 1918 from engine/fonts, so an asset library built earlier needs no rebuild, and the note reel records its card where it was really drawn. The end card always follows the film's own held shot of the whole gift and never replaces it. The live gallery could not be read while the store is locked, so the cards were proved on the committed example pictures and the store's six mug pictures; on a 4:5 card a mug is shown across the full width in the band of its picture that holds the whole mug, and a picture framed differently is shown whole, never cropped. (2026-12-27)
+- 2026-12-27 The social cards and the films' end card were redrawn in the look Krish approved from rendered pictures (renderer version 11; the font and its licence now live in engine/fonts; floor rule premium-end-card; End card entry of the quality manual). The reel factory reads the font from there, so an asset library built earlier needs no rebuild. The live gallery could not be read while the store is locked, so the cards were proved on committed example pictures and the store's six mug pictures; a mug is shown across the full width, and a picture framed differently is shown whole, never cropped. (2026-12-27)
 - 2026-12-26 The shop has been paused since 20 December, but no code read the pause, so the daily run still asked Krish for work that cannot sell.
 - 2026-12-24 Current documents were read against the code and corrected, and README.md now lists every current one. Nothing reaches the store, an audience or a schedule. (2026-12-24)
 - 2026-12-22 Every pull request now installs the pinned humour engine and runs the two joke lab tests that need it. They had been skipped, so a pin that did not install or no longer fitted could have merged on green. The tests make no paid call.
@@ -82,7 +72,7 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Krish says whether the end card may close on the film's painting or must show the finished gift; he has not answered that yet, and nothing here assumes an answer. The reopening step stands as it was: once the site reopens by his explicit decision, manually dispatch sync, verify a successful live catalog read, restore the hourly schedule (`17 * * * *`), and look at the first pack's cards for each gift picture.
+- Next (2026-12-28): the end card question is answered (Krish chose the moved end card on 27 December). The one step that moves the number stands: once the site reopens by his explicit decision, manually dispatch sync, verify a successful live catalog read, restore the hourly schedule (`17 * * * *`), and look at the first pack's cards for each gift picture.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).

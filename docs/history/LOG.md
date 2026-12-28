@@ -4,6 +4,17 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-28
+
+- reconciled at `4b74683`: fixed the audit (`too_long`, `where_too_many`) by merging overlapping 26 Dec bullets, rolling seven out of "Where it is right now" into this log, shortening the 27 Dec recent bullet, and recording that Krish chose the moved end card on 27 December.
+- rolled from NOW.md: The documents agree with the code and with Krish's ruling of 25 December: the number's date is 29 March 2027, the number and report jobs compare with the ladder in docs/NORTH_STAR.md, and nothing offers a person checking orders as proof. (2026-12-26)
+- rolled from NOW.md: The playbook and strategy follow heartside's current canon, advertising account numbers are out of the public notes, and no caption can say that a person checks every order, because heartside says that is not what happens. (2026-12-26)
+- rolled from NOW.md: The Sunday report opens with a forecast from the sum of 13 November. Every factor but the sales reading is still unread, so the first one will say unknown and name what is missing. (2026-12-26)
+- rolled from NOW.md: The boost audit has seven more checks on whether Meta's numbers can be believed, and the Sunday job reads the stored sessions by channel. Nobody has read Events Manager yet, so all seven report unknown. (2026-12-26)
+- rolled from NOW.md: The North Star file now names the goal of Krish's that this repository serves, says in one line what the repository is there for, and uses plain sentences for both. The number was kept and its date moved from 28 December 2026 to 29 March 2027 by Krish's ruling of 25 December 2026, with new weekly steps from 28 December; the missed date and the last reading stay in `docs/NORTH_STAR.md`. (2026-12-25)
+- rolled from NOW.md: The North Star check line is put back to an open question for Krish. A closeout note earlier on 25 December wrote "holds" over it by mistake; nothing about the pause, the target or the deadline had changed. (2026-12-25)
+- rolled from NOW.md: A new plan this engine puts on Krish's list is now titled "A new route to the number". It says how far the reading is from this week's target, then the first step. The plan and the report's lines no longer use a word that grades the number. No target, date, reading or level changed, the pause holds, and nothing here reaches the store or an audience. (2026-12-25)
+
 ## 2026-12-27
 
 - stamped at `017e825`: the 26 Dec commits (pause reader, batch check, autonomy loop, readers, codes, forecast, protocol 1.62.0, goal date 29 March 2027) were already closed out in NOW.md by their sessions; the audit passed, so only `head`, `as_of` and the heading date moved.
