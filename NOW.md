@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The Drive map now names Heartside's one brand kit, the folder `1 Brand kit (permanent)`, as the place its look is read from, and says that `00_Brand-Assets` and the logo and icons in `01_Identity` hold the look before 25 December 2026. Heartside is still paused and nothing was posted. (2026-12-27)
 - Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); renderer code only, nothing was posted. The social cards and the films' end card now draw in the look Krish approved on 25 December: Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of the code and `font-rule.json`. The end card has one version, with its words and mark clear of the app's buttons; Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage"). (2026-12-27)
 - The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
 - The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. The daily report can now say whether the present pace reaches this week's step and how old the sales reading is. (2026-12-26)
@@ -59,6 +60,7 @@ Waiting or not measured:
 
 ## What changed recently
 
+- 2026-12-27 config/drive-map.json, docs/DRIVE-MAP.md and CHANGES.md.
 - 2026-12-27 The social cards and the films' end card were redrawn in the look Krish approved from rendered pictures (renderer version 11; the font and its licence now live in engine/fonts; floor rule premium-end-card; End card entry of the quality manual). The reel factory reads the font from there, so an asset library built earlier needs no rebuild. The live gallery could not be read while the store is locked, so the cards were proved on committed example pictures and the store's six mug pictures; a mug is shown across the full width, and a picture framed differently is shown whole, never cropped. (2026-12-27)
 - 2026-12-26 The shop has been paused since 20 December, but no code read the pause, so the daily run still asked Krish for work that cannot sell.
 - 2026-12-24 Current documents were read against the code and corrected, and README.md now lists every current one. Nothing reaches the store, an audience or a schedule. (2026-12-24)
@@ -72,7 +74,7 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): the end card question is answered (Krish chose the moved end card on 27 December). The one step that moves the number stands: once the site reopens by his explicit decision, manually dispatch sync, verify a successful live catalog read, restore the hourly schedule (`17 * * * *`), and look at the first pack's cards for each gift picture.
+- Next (2026-12-27): nothing from this change. The reopening step stands as it was.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
