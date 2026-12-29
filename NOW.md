@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-28
-head: 4b74683
+as_of: 2026-12-29
+head: b73de62
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-28)
+## Where it is right now (as of 2026-12-29)
 
 <!-- north-star-state {"week_of":"2026-12-28","week_target":200,"current":0,"current_as_of":"2026-12-27","current_source":"growth-heartside's latest live report to Control Center (objective organic_net_sales_usd: Shopify net sales attributed to organic posts, trailing 4 weeks), read by Control Center","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0, against $200 this week, $200 to go, on the way to $50,000 by 29 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
@@ -48,10 +48,6 @@ Live:
 - The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
 - The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. The daily report can now say whether the present pace reaches this week's step and how old the sales reading is. (2026-12-26)
 - `python3 growth.py batch check FILE` refuses a batch unless each post is locked, reviewed, has a counted route to an order (eight codes to create instead of 60, and a Link in bio that leads somewhere) and stays inside five a day per platform. It refuses all 105 posts scheduled on 18 November. Nothing is switched on. (2026-12-26)
-- The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts; nothing reads by itself until Krish adds a Buffer key and the shop reopens. The shop also has one brief for what happens after a first visit, switched on nowhere. (2026-12-26)
-- The plan, go-live and check-in loop is built and switched off (`engine/autonomy.py`). It is proved against a stand-in: one yes releases exactly the batch Krish saw, once, and the pause blocks it. No live publisher exists. (2026-12-26)
-- The daily report reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
-- The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, check, last result and next thing to raise. The judge agrees with Krish on 13 of 28 recorded answers (46%) and its report fails below 80%. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24)
 
 Waiting or not measured:
 

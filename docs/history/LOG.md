@@ -4,6 +4,14 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2026-12-29
+
+- reconciled at `b73de62`: fixed the audit (`where_too_many`) by rolling four older bullets out of "Where it is right now" into this log; the 28 Dec commits (Drive map brand kit, North Star reading) were already closed out in NOW.md.
+- rolled from NOW.md: The engine can read how each post did at 24 hours, 72 hours and 7 days, with shop visits, carts and the till, proved on made-up posts; nothing reads by itself until Krish adds a Buffer key and the shop reopens. The shop also has one brief for what happens after a first visit, switched on nowhere. (2026-12-26)
+- rolled from NOW.md: The plan, go-live and check-in loop is built and switched off (`engine/autonomy.py`). It is proved against a stand-in: one yes releases exactly the batch Krish saw, once, and the pause blocks it. No live publisher exists. (2026-12-26)
+- rolled from NOW.md: The daily report reads the pause from `config/pause.json`: it says the pause first, proposes only the reopening step and holds every other ask. Steps 9 to 16 of `docs/GET-GOING.md` are the readiness work Krish asked for on 26 December, built behind the pause. (2026-12-26)
+- rolled from NOW.md: The quality manual is at docs/QUALITY_MANUAL.md: 14 parts, each with its bar, check, last result and next thing to raise. The judge agrees with Krish on 13 of 28 recorded answers (46%) and its report fails below 80%. Of the 105 posts scheduled on 18 November, 14 had a counted way to an order. (2026-12-24)
+
 ## 2026-12-28
 
 - reconciled at `4b74683`: fixed the audit (`too_long`, `where_too_many`) by merging overlapping 26 Dec bullets, rolling seven out of "Where it is right now" into this log, shortening the 27 Dec recent bullet, and recording that Krish chose the moved end card on 27 December.
