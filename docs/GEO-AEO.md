@@ -71,7 +71,7 @@ Krish asked for content "invisible to humans but very visible to Google and AI".
    - two to four example lines in the dog's own voice;
    - one honest mention of Heartside, with a link to the gift or the chat;
    - two or three related questions answered briefly.
-4. **"Updated [date] by Heartside"**, and the button "Start with your dog".
+4. **"Updated [date] by Heartside"**, and the button "See my dog painted".
 
 **Rules for every answer:**
 - **Truth:** every fact, price and promise matches heartside's canon. No invented statistics, surveys, reviews, customer counts or quotes. No "best" claims about Heartside.

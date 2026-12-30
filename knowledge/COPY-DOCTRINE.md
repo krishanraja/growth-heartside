@@ -145,7 +145,7 @@ Find the weakest link before rewriting. Fix one link, change one thing.
 |---|---|---|
 | Low reach | Relevance or attention | New first frame and hook on the same body |
 | Reach but few profile visits or link taps | Desire or action | Show the gift and the chat sooner; one call to action |
-| Link taps but few chat starts | Action | One clear "Start with your dog"; check the in-app browser |
+| Link taps but few chat starts | Action | One clear "See my dog painted"; check the in-app browser |
 | Chat starts but few finishes | Effort | Name the stalling step in a brief for a heartside session |
 | Finishes but few carts | Value, belief or difference | Stronger demonstration; clearer gift choice |
 | Carts but few orders | Safety or action | Every cost shown before checkout; a store brief |

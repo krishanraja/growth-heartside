@@ -187,6 +187,8 @@ RULE_FILES = ('NOW.md', 'n8n/build.mjs')
 # Reviewed at b4897a6 (6 Nov): DOG_VOICE replaces the coffee/bone contrast example
 # with the asleep/standing-up example. The plain-language rule is unchanged;
 # examples remain prohibited as reusable copy. No enforcement change is needed.
+# Reviewed on 30 Dec 2026: the shop's $50,000 is now due 29 March 2027, this engine's own date, with new
+# weekly steps (Ruling, Krish, 2026-12-30). The metric and the copy checks are unchanged.
 # A prefix that is not a heading names a code or front-matter line: the block
 # runs to its closing bracket, or is that one line.
 RULES_SOURCES = (
@@ -198,7 +200,7 @@ RULES_SOURCES = (
     ('n8n/build.mjs', 'const DOG_VOICE = ['),                  # the gift lines: the dog talking, worn lines
 )
 RULES_BASIS = {
-    'docs/NORTH_STAR.md ## The number': '6f65915e793fa4af',
+    'docs/NORTH_STAR.md ## The number': '83d55ef2d7f6f0c1',
     'docs/SCOPE.md ## Non-negotiable instructions': '3fc383c18c2642c1',
     'docs/ECONOMICS.md ## Current owner ruling': 'a8cea2c24b9f1ce4',
     'NOW.md never_publish:': 'ce87743276e56558',

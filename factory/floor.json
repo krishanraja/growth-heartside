@@ -218,7 +218,7 @@
     "Why have you fucking told it to use Buffer?"
    ],
    "category": "process",
-   "rule": "Only the publishing desk touches Buffer or any live queue. A production card never names Buffer, a scheduler or a live post.",
+   "rule": "Only the engine's go-live step writes to Buffer or any live queue. A production card never names Buffer, a scheduler or a live post.",
    "check": "code: codex card lint (codex/README.md, \"Card rules\")",
    "proved_by": [
     "growth.py::a card with no floor that names Buffer is refused"

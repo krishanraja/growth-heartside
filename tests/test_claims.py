@@ -36,7 +36,7 @@ CANON = [
     "It sounds like their dog. The note is written from the owner's own answers and the breed's personality, so a Border Collie and a Poodle don't sound alike.",
     "Roast. A tone where the dog teases the person it loves, with affection: who throws the ball badly, who steals the couch. It is shareable and funny, and it is never cruel.",
     "The gift from the dog. People already sign cards \"from the dog\", and Heartside makes that real for partners, parents, best friends and dog moms and dads.",
-    "Fast and easy on a phone. One photo, a few taps, and the painting is ready in about a minute. You see it before you pay.",
+    "Fast and easy on a phone. One photo, a few taps, and the painting is ready in 1 to 3 minutes. You see it before you pay.",
     "Help from a real person: someone from the team replies by email within 6 hours.",
     "My person checks every gift for treats first.",
     "A person looks first only when the order carries an Artist's touch.",

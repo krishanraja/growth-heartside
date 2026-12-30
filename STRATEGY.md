@@ -3,7 +3,8 @@
 > **Heartside's canon wins over this file.** Corrected on 26 December 2026 against heartside `dd5b1a8`. The target and its dates are in `docs/NORTH_STAR.md`; prices are read from the sync. While the shop is paused, propose nothing from this file (`config/pause.json`).
 
 Krish asked for an organic growth engine using the AI tools available to
-produce delightful material and generate $10,000 in sales in a month.
+produce delightful material and generate $10,000 in sales in a month. That month is now a milestone on the way to
+the $50,000 in `docs/NORTH_STAR.md`.
 The 17 October instruction keeps marketing and customer acquisition here;
 product, purchase-flow and operations work belongs to heartside, whose own
 `NOW.md` says where it stands.

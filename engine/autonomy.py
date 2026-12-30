@@ -19,7 +19,7 @@ The publisher is an interface with two calls, both keyed by (go-live id, slot id
   find(key)            what the platform holds for that key, as a receipt, or None. Raises PublisherError when unread.
   schedule(key, line)  schedule exactly that line, checking each file against `assets`. Raises PublisherError.
 A receipt is {"reference", "words", "due_at", "buffer_channel_id", "assets", "url"}. Only `StandInPublisher` ships:
-who writes to Buffer is Krish's ruling (docs/CHANNEL-TASKS.md gives it to the Publishing desk alone).
+the engine itself writes to Buffer (Ruling, Krish, 2026-12-30), and that publisher is still to be built and proved.
 
 Claims, staged proposals and receipts live in local/engine.sqlite3, which only .github/workflows/engine.yml writes.
 Proposals arrive there as `autonomy` operator events. The daily report reads them and writes nothing.
@@ -552,7 +552,7 @@ def main(root, action, env=None, now=None):
                 print(pause.line(stopped))
             print(f'{sum(p["stage"] == "plan" for p in kept.values())} plan(s) and {sum(p["stage"] == "go_live" for p in kept.values())} '
                   f'go-live(s) staged; {sum(c["outcome"] == "scheduled" for c in claims(db))} post(s) released.')
-            print('No live publisher is built: who writes to Buffer is Krish\'s ruling.')
+            print('No live publisher is built yet. Krish ruled that the engine itself publishes, through Buffer.')
             return 0
         result = rehearse(root, db, None, None, now)
     print(json.dumps(result, sort_keys=True))
