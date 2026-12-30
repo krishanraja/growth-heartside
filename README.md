@@ -10,7 +10,7 @@ with $0 of paid ads behind them**. The target and the deadline are in [docs/NORT
 Every daily report to Control Center carries it as `organic_net_sales_usd`. The day the pause ends, the first
 job is the first order from an organic post, and work that does not bring one waits.
 
-The operating goal beside it: **$10,000 of Shopify net sales in a calendar month**, with low
+A milestone on the way to it: **$10,000 of Shopify net sales in a calendar month**, with low
 paid acquisition cost. This is an operating target, not a revenue guarantee or
 an unconfirmed Christmas delivery promise.
 

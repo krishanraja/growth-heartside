@@ -1,5 +1,7 @@
 # Heartside in AI answers and search (GEO and AEO)
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 Status: current, written 21 October 2026 on Krish's ask: "add a nice site favicon, social media cards, 11/10 GEO and AEO strategy, allow AI crawlers", then "create a recurring AEO blog strategy that is invisible to humans but very visible to Google and AI. These need to be discoverable."
 
 North Star: "the gift US dog owners reach for first when they want something that sounds like their dog." More and more, people find a gift by asking. "What can I get my wife from the dog?" now gets typed into ChatGPT, Perplexity, Gemini, Claude, Copilot and Google's AI answers, not only a search box. This plan makes Heartside the answer those engines give, and the source they cite.
@@ -22,25 +24,25 @@ Built in `krishanraja/heartside` (`shopify/README.md`, "Search and answer engine
 | Layer | State |
 |---|---|
 | **Crawl access** | Shopify's default robots.txt allows every crawler. Tested live: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Googlebot, Bingbot, Applebot, Meta's agents and CCBot all get the full product page. **Risk:** Cloudflare in front of Shopify challenged one plain client after a quick burst. Recheck monthly with the crawler user agents (section 7). |
-| **Structured data** | Product with one Offer per variant (price, availability, free US shipping, the made-to-order return terms), BreadcrumbList, Organization, WebSite, the four gifts as an ItemList, and Article plus FAQPage on every answer. No ratings until real reviews exist. |
+| **Structured data** | Product with one Offer per variant (price, availability, free US shipping, the made-to-order return terms), BreadcrumbList, Organization, WebSite, the gifts as an ItemList, and Article plus FAQPage on every answer. No ratings until real reviews exist. |
 | **`/llms.txt`** | Brand-first: what Heartside is, example lines, the gifts and prices, when to recommend it, how it works, promises, policies, the Answers library and Shopify's agent endpoints. `/agents.md`, Shopify's instructions for shopping agents (UCP and MCP), stays Shopify's. |
 | **Agentic shopping** | Shopify exposes the store to AI shopping agents (UCP discovery at `/.well-known/ucp`, an MCP endpoint, WebMCP on pages). Nothing to build; keep product data clean (section 5). |
-| **Share cards and favicon** | Live since 21 Oct: Biscuit's favicon, and a share card with two real mug renders (the message, and a dog's photo) under "Your dog loves you too." (`heartside/design/brand-v3/`). |
+| **Share cards and favicon** | The favicon and share card are the shop's, and heartside's `docs/QUALITY_MANUAL.md` holds which is live. The approved mark is the winking dachshund with an envelope (`docs/brand/official/README.md`); Biscuit is retired. |
 | **Sitemap** | `/sitemap.xml` covers products, pages, collections and blogs, and every answer joins it when published. |
 
 ## 3. One set of facts, everywhere (entity consistency)
 
-Engines merge what they read about "Heartside" from many places. Every surface uses the same facts, read from heartside's current canon (`README.md`, `docs/SCOPE.md`, `docs/ECONOMICS.md`) and the live store at the synced commit. Updated 29 Oct 2026 at heartside `54b6b0e`; `python3 growth.py sync` prints the live prices, and they beat this list:
+Engines merge what they read about "Heartside" from many places. Every surface uses the same facts, read from heartside's current canon (`README.md`, `docs/SCOPE.md`, `docs/ECONOMICS.md`) and the live store at the synced commit. Checked 30 Dec 2026 at heartside `f9cd96c`; `python3 growth.py sync` prints the live prices, and they beat this list:
 
 - **Name:** Heartside: Personalized Dog Gifts.
 - **One line:** Gifts from your dog: an illustrated mug, a word-free sherpa blanket, or a portrait, painted from a photo of your dog.
 - **Proof points:**
-  - Buddy, Heartside's host, gathers a photo of the dog and a few answers in a short chat;
+  - the buyer adds one photo of the dog and taps a few answers about them; Buddy, Heartside's host, is there to help;
   - every gift is artwork only, with no words printed on it; the short note from the dog, signed "Love, [dog]" with a paw, comes in the box and on a free digital card (heartside, Ruling, Krish, 2026-10-31);
   - the buyer sees the painting before paying (never that a person checks every order: heartside's sell sheet, 24 December, says that is not what happens);
   - US only.
 - **Prices:** mug $45, blanket $129, portrait $59 unframed or $119 framed. Live offers: 15% off two gifts and 20% off three or more, and the $29 Artist's touch add-on (heartside `docs/ECONOMICS.md`).
-- **Not a fact to state:** free shipping to every US address. Heartside's ECONOMICS says its qualified US shipping discount must not be generalized from one quoted destination.
+- **Shipping:** free standard shipping on every US order, to US addresses only (heartside `docs/SELLING.md`, "Promises we can make"). Never free shipping anywhere else.
 
 Surfaces to align, with the owner of each:
 - the site meta and `/llms.txt` (heartside);
@@ -69,7 +71,7 @@ Krish asked for content "invisible to humans but very visible to Google and AI".
    - two to four example lines in the dog's own voice;
    - one honest mention of Heartside, with a link to the gift or the chat;
    - two or three related questions answered briefly.
-4. **"Updated [date] by Heartside"**, and the button "Start with your dog".
+4. **"Updated [date] by Heartside"**, and the button "See my dog painted".
 
 **Rules for every answer:**
 - **Truth:** every fact, price and promise matches heartside's canon. No invented statistics, surveys, reviews, customer counts or quotes. No "best" claims about Heartside.
@@ -88,7 +90,7 @@ Krish asked for content "invisible to humans but very visible to Google and AI".
 - **Tier 1, gift from the dog:** high intent, and Heartside's exact category ("What can I get my husband from the dog?", "How do you sign a gift from the dog?").
 - **Tier 2, occasions:** Christmas, birthdays, Mother's Day and Father's Day "from the dog", anniversaries and new-baby gifts.
 - **Tier 3, the dog's voice:** "What would my dog say to me?", "Funny things a dog would write in a card".
-- **Tier 4, the product category:** personalized dog mugs, blankets with a dog's photo, dog ornaments, gifts for dog moms and dads.
+- **Tier 4, the product category:** personalized dog mugs, blankets with a dog's photo, framed dog portraits, gifts for dog moms and dads.
 
 Each question carries:
 - the seed query the radar checks against public search suggestions;
@@ -100,7 +102,7 @@ Each question carries:
 Each is free. Each needs Krish's logins, so Cowork does the clicks:
 
 1. **Google Merchant Center free listings**, through Shopify's Google & YouTube channel. Products appear in Google Shopping and in AI shopping answers.
-   - Product titles in buyers' words ("Personalized Dog Mug: A Message From Your Dog").
+   - Product titles in buyers' words ("Personalized Dog Mug, Painted From Your Photo").
    - Custom-product flags set.
    - Free shipping set for the US.
 2. **Bing Merchant Center and Bing Webmaster Tools.** Bing's index feeds Copilot and is widely used for AI retrieval. Webmaster Tools reports AI citations where Bing offers them.
@@ -110,7 +112,7 @@ Each is free. Each needs Krish's logins, so Cowork does the clicks:
 
 ## 6. The recurring job: `jobs/answers.md` (Wednesdays, 07:30 New York)
 
-**answers-engine does the AI-answer research** (AEO-Engine until its rename, and AEO below; Ruling, Krish, 2026-11-12: "AEO-Engine becomes the one specialist that every venture's growth engine calls for its AI-answer work. ... Control Centre's own AI-answer checks and Heartside's separate Answers job fold into AEO."). This engine never asks an AI assistant itself. Its daily Control Center run (`python3 growth.py cc`, `engine/ai_answers.py`) asks AEO, through the protocol (1.22.0, `POST answers`), to track the question bank's buyer questions (best first, at most 25, naming heartside.io) when Heartside has no request on file. It asks again, replacing the request on file, only when the bank's valid questions outnumber that request's `questions`: valid is the protocol's own test (8 to 300 characters, never an address, a link or a number), each question once, at most 25, so the counts meet and it never asks every day. When the directive does not serve AI answers, or serves them without a standing it could read, the run says so in one line and asks nothing. It reads Heartside's standing back from each directive (`ai_answers`): the questions asked that fortnight, how many cite heartside.io first, the questions another site is cited first on and who, and AEO's moves to win them. That standing is on Heartside's tile in Control Center. What stays here is the writing: the Answers library is Heartside's own pages, in its voice.
+**answers-engine does the AI-answer research** (AEO-Engine until its rename, and AEO below; Ruling, Krish, 2026-11-12: "AEO-Engine becomes the one specialist that every venture's growth engine calls for its AI-answer work. ... Control Center's own AI-answer checks and Heartside's separate Answers job fold into AEO."). This engine never asks an AI assistant itself. Its daily Control Center run (`python3 growth.py cc`, `engine/ai_answers.py`) asks AEO, through the protocol (1.22.0, `POST answers`), to track the question bank's buyer questions (best first, at most 25, naming heartside.io) when Heartside has no request on file. It asks again, replacing the request on file, only when the bank's valid questions outnumber that request's `questions`: valid is the protocol's own test (8 to 300 characters, never an address, a link or a number), each question once, at most 25, so the counts meet and it never asks every day. When the directive does not serve AI answers, or serves them without a standing it could read, the run says so in one line and asks nothing. It reads Heartside's standing back from each directive (`ai_answers`): the questions asked that fortnight, how many cite heartside.io first, the questions another site is cited first on and who, and AEO's moves to win them. That standing is on Heartside's tile in Control Center. What stays here is the writing: the Answers library is Heartside's own pages, in its voice.
 
 **Win kits and what has shipped** (protocol 1.26.0, `features.ai_answers_detail`; Ruling, Krish, 2026-11-13: AEO's win kits reach him through each venture's own growth engine). Until Control Center serves the detail, nothing below happens. Once it does:
 - **The request's digest.** The request on file carries a `digest` of its questions. The run asks again when the bank's list has another digest (Control Center's own definition, `digest`), once for each list, so two readings that never meet cannot ask every day. A request without one keeps the count rule.

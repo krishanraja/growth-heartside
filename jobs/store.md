@@ -1,5 +1,7 @@
 # Job: the store and search (Saturday)
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 **Off the schedule since 14 November 2026** (Ruling, Krish, 2026-11-14: "I agree with everything else" to the recommendation "stop the daily content pack nobody reads"). This job never falls due and is not part of `growth.py run --job all`. It runs only when a session or Krish names it: `python3 growth.py run --job store`.
 
 Kind `conversion`. Parts 2, 4 and 6 in `PLAYBOOK.md`. Time for Krish: about 10
@@ -8,7 +10,7 @@ exact clicks for Krish. You never change the store, the theme, an app or the
 heartside repository.
 
 1. `python3 growth.py sync`. Use the `heartside_sha` it prints. Read the
-   canon's journey (`docs/V3-GIFTS-FROM-YOUR-DOG.md` section 4) and
+   canon's journey (`docs/SCOPE.md` and `docs/SELLING.md`) and
    `shopify/README.md` from the sync, so each fix names the section or
    template it touches.
    **profile-audit** (docs/CHANNEL-TASKS.md): read the live Instagram,
@@ -51,8 +53,7 @@ heartside repository.
    - any page the radar's opportunities need that doesn't exist. Draft the
      page's title, one-paragraph answer and links. Gift guides by person,
      and the order-by date page once confirmed.
-5. **Capture and recovery.** Does the store offer the canon's "email me my
-   card and remind me before Dec 10"? Are Shopify's welcome, browse, cart
+5. **Capture and recovery.** Are Shopify's welcome, browse, cart
    and checkout automations on, with no two firing on the same event? Draft
    any missing copy. Installing or turning on an app is Krish's step.
 6. **The share loop.** Can a visit from a shared card be counted? If not,

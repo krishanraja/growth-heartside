@@ -34,7 +34,8 @@ def profile_creative_id(platform):
 
 
 def profile_url(platform, url='https://heartside.io'):
-    """The tracked URL Krish would set as the profile's website. Its visits count in the engine tier."""
+    """The tracked URL for the profile's website. Its visits count in the engine tier. Once the shop's profile page is
+    live the address to set is the same one ending at /?view=bio (heartside, tools/bio/README.md)."""
     import growth
     return growth.tracked(url, profile_creative_id(platform))
 
@@ -138,7 +139,8 @@ def render(audited):
     lines = [f'{len(audited)} row(s): ' + ', '.join(f'{counts[p]} {p}' for p in PATHS), '']
     for r in audited:
         lines.append(f"{r['slot'][:24]:24} {r['platform']:10} {r['path']:13} {r['detail']}")
-    lines += ['', 'Profile links Krish can set (counted in the engine tier once set and recorded in config/profile-links.json):']
+    lines += ['', 'Profile links Krish can set (counted in the engine tier once set and recorded in config/profile-links.json).',
+              'Wait for the shop\'s profile page: once it is live, set the five links heartside\'s tools/bio/links.mjs prints instead.']
     for p in ('instagram', 'tiktok', 'facebook', 'pinterest'):
         lines.append(f'  {p:10} {profile_url(p)}')
     return '\n'.join(lines)

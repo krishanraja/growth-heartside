@@ -1,5 +1,7 @@
 # Channel tasks: who runs which, and the weekly loop
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 The seven channel tasks are defined once in krishanraja/ai-harness
 `contract/channel-tasks.md` (Krish, 2026-10-30). This file keeps only
 Heartside's mapping and its loop. `crew/registry.json` says, for
@@ -46,7 +48,7 @@ Only a Claude session on Krish's own computer sends work to the Publishing, Enga
 
 | Desk | Owns | Where it runs | Writes |
 |---|---|---|---|
-| Publishing | Scheduling, publishing, delivery verification (cover or thumbnail, caption, call to action), post readings at 24 h, 72 h and 7 days, Ads Manager boost readings. The only writer to Buffer | Codex thread 01a1a23e-de37-74f1-95a8-4a9bed2e756d, visible in Krish's Codex Desktop app | A dated `docs/social/` event file of `post_check`, `boost` and `live_verified` records, which Claude checks, imports and copies into the 02 Sheets `status`, `live_url`, `notes` and `Results` (Ruling, Krish, 2026-11-15: Codex never updates Google Drive) |
+| Publishing | Delivery verification (cover or thumbnail, caption, call to action), post readings at 24 h, 72 h and 7 days, Ads Manager boost readings. It no longer schedules or publishes: the engine does (Ruling, Krish, 2026-12-30) | Codex thread 01a1a23e-de37-74f1-95a8-4a9bed2e756d, visible in Krish's Codex Desktop app | A dated `docs/social/` event file of `post_check`, `boost` and `live_verified` records, which Claude checks, imports and copies into the 02 Sheets `status`, `live_url`, `notes` and `Results` (Ruling, Krish, 2026-11-15: Codex never updates Google Drive) |
 | Engagement | Conversations with existing followers: tests on live posts, prepared for Krish's review | Codex thread 01a1a2b0-42ec-7452-9ffe-f579b0b87937, and the radar job | Social `proposed`, `approved`, `handed_off`, `evaluated` and `follower_check` events |
 | Audience | Reaching new people | Codex thread 01a1a2b0-3d02-7661-8339-73265cc3035b | Proposals for Krish; no outreach outside rule 7 |
 | Production | Ideas, scripts, assets and builds, held to the rejection floor | A Claude session that runs Codex by card (`codex/README.md`) | 03a session folders, `factory/`, `codex/INDEX.md`; locked media to 03b through `send_library.py` |
@@ -54,8 +56,9 @@ Only a Claude session on Krish's own computer sends work to the Publishing, Enga
 Two older creative chats exist (01a1a01b-d492-7980-ad4e-895d2cb4df8f and 01a1a789-12ff-79b2-b851-678c3bf6482b).
 Production now has one owner, the Claude session, so neither runs production in parallel with it.
 
-Handoffs carry only the exact approved payload. The engagement desk hands the publishing desk the exact comment and
-target; production hands the publishing desk locked media and schedule rows; nobody else touches Buffer.
+Handoffs carry only the exact approved payload. The engagement desk hands the exact comment and target to Krish, who posts it; production hands the engine locked media and schedule rows; only the engine's go-live step writes to Buffer (Ruling, Krish, 2026-12-30).
+
+**Who publishes.** The engine itself publishes what Krish approved, through Buffer, the scheduling tool. That connection is not built yet, `config/autonomy.json` is off and the shop is paused, so nothing posts today. Codex keeps the checking and the readings, in a thread Krish can watch.
 
 **Pinterest** is a live brand profile (https://www.pinterest.com/yourdoghasnotes/) that is monitored for its
 first follower. It is not a posting channel: nothing is posted there, and no Threads account is opened, until
@@ -64,8 +67,8 @@ Krish says so.
 **A scoped approval stays scoped.** Krish approved two exact first-follower comments, emoji included, on 7 Nov.
 That covers those two comments on those two posts once each. Every other reply keeps the radar's rules.
 
-**Schedule approval** (Ruling (Krish, 2026-11-09: "Go with your recommendations")). Krish marks `approved = yes` in the Sheet, and the publishing desk posts nothing
-else. This replaces the 4 Nov chat-approval rule: on 9 Nov every one of the 38 posted rows had an empty `approved`
+**Schedule approval** (Ruling (Krish, 2026-11-09: "Go with your recommendations")). Krish marks `approved = yes` in the Sheet, and nothing else is
+published. This replaces the 4 Nov chat-approval rule: on 9 Nov every one of the 38 posted rows had an empty `approved`
 column and was posted on an approval given in chat. F17 to F27 get their rows in a `02e` Sheet before any further
 post.
 ## The weekly loop

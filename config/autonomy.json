@@ -1,5 +1,5 @@
 {
   "schema": "heartside-autonomy/1",
-  "about": "Whether the plan, go-live and check-in loop runs (engine/autonomy.py). Off until Krish has reopened the shop and ruled on who writes to Buffer. Off means: nothing staged is proposed to him and the go-live step does nothing.",
+  "about": "Whether the plan, go-live and check-in loop runs (engine/autonomy.py). Off until Krish has reopened the shop and the engine's connection to Buffer is built and proved. He ruled on 30 December 2026 that the engine itself publishes. Off means: nothing staged is proposed to him and the go-live step does nothing.",
   "on": false
 }

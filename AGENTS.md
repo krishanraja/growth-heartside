@@ -26,7 +26,7 @@ Before you make, judge or change a post, its caption or the judge, read that par
 
 Claude starts Codex only through scripts/codex_thread.mjs, focus sprints included. `node scripts/codex_thread.mjs open "<message>"` makes a permanent thread in Krish's Codex Desktop recents, titled by its first line; `send <thread> "<message>"` adds one turn and releases the thread so he can type in it too; `read <thread>` prints every turn, his from Desktop included. Never the Codex plugin's long-running server. The script is a byte-for-byte copy of ai-harness's `scripts/codex_thread.mjs`, the canonical one; change it there first (Ruling, Krish, 2026-11-15).
 
-**The 16 to 22 Nov sprint studio (Ruling, Krish, 2026-11-16).** Krish's Higgsfield unlimited plans can't be reached through the Higgsfield MCP: on 16 Nov it reported unlimited as not available, and its only Kling 3 model is credit-billed. So for this sprint, generation runs in the Higgsfield website from a visible Codex Desktop thread on his PC, opened with `codex_thread.mjs`, in his own signed-in browser (his words: "Yes, local session"). It uses unlimited models only and never spends credits. Krish signs in himself. This is a one-sprint exception to "content production runs on Codex cards, never shown in Desktop". Assembly, checks and the factory gates are unchanged. Cadence for the sprint: 20 posts a day in total, 5 per platform, inside the five-post daily ceiling (his words: "do what is best for max reach if you think 20 is too much").
+**The 16 to 22 Nov sprint studio (Ruling, Krish, 2026-11-16). Ended 22 November 2026, kept as the record.** Krish's Higgsfield unlimited plans can't be reached through the Higgsfield MCP: on 16 Nov it reported unlimited as not available, and its only Kling 3 model is credit-billed. So for this sprint, generation runs in the Higgsfield website from a visible Codex Desktop thread on his PC, opened with `codex_thread.mjs`, in his own signed-in browser (his words: "Yes, local session"). It uses unlimited models only and never spends credits. Krish signs in himself. This is a one-sprint exception to "content production runs on Codex cards, never shown in Desktop". Assembly, checks and the factory gates are unchanged. Cadence for the sprint: 20 posts a day in total, 5 per platform, inside the five-post daily ceiling (his words: "do what is best for max reach if you think 20 is too much").
 
 ## Video production skills (Krish, 2026-11-17)
 
@@ -49,7 +49,7 @@ One skill outside video: the Audience desk drafts every comment on another accou
 
 ## Autonomy (Ruling, Krish, 2026-10-19)
 
-Krish: "the engine shows me what it is going to do, I approve, it gets up to go-live and asks me to review." This engine is set to run autonomously under Control Center's growth engine protocol (`docs/control-center/ENGINE-PROTOCOL.md`, a byte-for-byte copy of Control Center's bundle whose version and hash are in `docs/control-center/bundle.json`; its "Autonomy" and "Amend" sections arrived in 1.1.0), in steps Krish answers on his one list in Control Center. The loop is built and switched off (`engine/autonomy.py`, `config/autonomy.json`; `docs/GET-GOING.md`, Step 1): it is proved against a stand-in, there is no live publisher, and he still acts by hand until he reopens the shop and rules on who writes to Buffer. The steps:
+Krish: "the engine shows me what it is going to do, I approve, it gets up to go-live and asks me to review." This engine is set to run autonomously under Control Center's growth engine protocol (`docs/control-center/ENGINE-PROTOCOL.md`, a byte-for-byte copy of Control Center's bundle whose version and hash are in `docs/control-center/bundle.json`; its "Autonomy" and "Amend" sections arrived in 1.1.0), in steps Krish answers on his one list in Control Center. The loop is built and switched off (`engine/autonomy.py`, `config/autonomy.json`; `docs/GET-GOING.md`, Step 1): it is proved against a stand-in, there is no live publisher, and he still acts by hand until he reopens the shop and the engine's connection to Buffer (the scheduling tool) is built and proved. He has ruled that the engine itself publishes (Ruling, Krish, 2026-12-30). The steps:
 
 1. **Plan.** Propose what the engine is going to do as `stage: "plan"`, behind a wall (usually `strategy`), with the plan itself in `exact_payload` so he can change it. Wait for his yes.
 2. **Go-live.** Once the plan is approved, build everything up to go-live: the assets, the exact words, the amount. Then propose it as `stage: "go_live"`, with `parent_proposal_id` set to the plan, behind `send`, `post` or `spend`. Nothing goes out yet.
@@ -67,22 +67,22 @@ concept through its go-live step, up to 5 posts a day per platform, without a
 yes per post. A post that departs from its approved mock, design or claims is
 held. A Purge or decline on a concept stops all of its posts. Anything not
 derived from an approved concept keeps its own approval, and the creative bar
-below is unchanged. Until the go-live step is switched on, posting stays with Krish.
+below is unchanged. Until the go-live step is switched on, nothing posts by itself and Krish posts by hand.
 
-**Codex posts from the Drive library** (Ruling, Krish, 2026-11-03: "Codex will orchestrate and schedule send my posts, you need to build a library of assets in my Google drive.").
+**The Drive library, and who posts from it.** The engine itself publishes approved posts through Buffer, by its go-live step (Ruling, Krish, 2026-12-30, choosing "The engine itself"). That replaces his ruling of 3 November that Codex schedules and sends them. The connection to Buffer is not built, the step is switched off, and the shop is paused, so nothing posts today. The library itself stays (Ruling, Krish, 2026-11-03: "you need to build a library of assets in my Google drive.").
 - Creatives are iterated in Drive `Heartside/03a_Social-Production`, one dated session folder each, and are never posted from there. The engine builds and locks posts, then publishes them to Krish's Drive at `Heartside/03b_Social-Schedule` (Ruling, Krish, 2026-11-09: "Folder 3A is where we're iterating on creatives, and folder 3B is where they're ready for production."). 03b was `05_Social-Library` until 9 Nov and kept its folder ID. It holds:
   - each post's media in `Posts/<post id>/`, filed by Krish's home computer through content-engine's library lane: `python3 factory/send_library.py <library folder>` (Ruling, Krish, 2026-11-03: "Why don't you duplicate that Python script for Heartside then?"), with the checksummed zip kept as a backup;
   - "00 README for Codex";
   - "01 Posting strategy";
   - "02 Schedule and captions".
 - What lives where in that Drive, and who may write it, is `docs/DRIVE-MAP.md` (Krish, 2026-11-03: "be strict on what goes where as codex tends to sprawl drives quite easily"). Nothing is created in Drive that the map does not name.
-- Codex posts only Schedule rows that Krish has approved, exactly as built, and reports the status, the live address and its go-live check as a `post_check` record; Claude writes them into the Sheet (Ruling, Krish, 2026-11-15, below: Codex never updates Google Drive). Approval is `approved = yes` in the Sheet, marked by Krish; a row without it is never posted (Ruling (Krish, 2026-11-09: "Go with your recommendations"), superseding the 4 Nov ruling that a chat approval recorded in `notes` counted).
-- The engine itself still never posts.
+- The engine publishes only what Krish has approved, exactly as built. Codex then reads each post back live and reports the status, the live address and its go-live check as a `post_check` record; Claude writes them into the Sheet (Ruling, Krish, 2026-11-15, below: Codex never updates Google Drive). Approval is `approved = yes` in the Sheet, marked by Krish; a row without it is never posted (Ruling (Krish, 2026-11-09: "Go with your recommendations"), superseding the 4 Nov ruling that a chat approval recorded in `notes` counted).
+- Until the go-live step is built, proved and switched on, the engine posts nothing.
 - Before preparing or posting any social row, read [the channel operating instructions](docs/CHANNEL-TASKS.md#running-the-two-kinds-of-post) and [the Drive ownership map](docs/DRIVE-MAP.md). Keep dog POV and product posts in the same schedule and use the approved row exactly.
 
 **Claude and Codex: who does what** (Ruling, Krish, 2026-11-15): Codex does a minimum of every video session and the social legwork, visible in Codex Desktop; Claude owns strategy, orchestration, verification and learnings; Codex never updates ai-harness or Google Drive. His words: "Codex should also do the leg work for social media asset scheduling, posting, verifying posts went live properly with the right thumbnails and captions and CTAs, and also the measurement reports are ingested, and we understand whats working well and what isn't, and use that to optimise future assets."
 - **Claude** plans, writes every Codex card, checks every result at full size, writes the learnings back (`factory/floor.json`, `codex/INDEX.md`, the taste ledger, `CHANGES.md`), files media to Drive through `send_library.py`, writes the Schedule Sheet's `status`, `live_url`, `notes` and `Results`, and proposes to ai-harness. Nobody else touches Drive or ai-harness.
-- **Codex** does the art direction and builds of every film session (`codex/README.md`; at least one card a session), and the social legwork in Krish's signed-in browser, run as a session he can watch in his Codex Desktop app: schedule and post only rows marked `approved = yes`; read each one back live and record a `post_check` (cover or thumbnail, caption and call to action against the approved row; `verified`, `mismatch` or `unavailable`); read each post's numbers at 24 hours, 72 hours and 7 days, and every paid boost's results in Ads Manager as `boost` records. It hands those as a dated `docs/social/` event file, which Claude checks and imports (`growth.py events import`).
+- **Codex** does the art direction and builds of every film session (`codex/README.md`; at least one card a session), and the social legwork in Krish's signed-in browser, run as a session he can watch in his Codex Desktop app: read each published post back live and record a `post_check` (cover or thumbnail, caption and call to action against the approved row; `verified`, `mismatch` or `unavailable`); read each post's numbers at 24 hours, 72 hours and 7 days, and every paid boost's results in Ads Manager as `boost` records. It hands those as a dated `docs/social/` event file, which Claude checks and imports (`growth.py events import`).
 - **Where each runs** (Ruling, Krish, 2026-11-15: all content production runs on Codex cards from the cloud; every social media task runs through a Claude session on his own computer, visible in Codex Desktop. His words: "Maybe just have all content production running on the cloud Codex cards. Make sure the content watcher and music watcher always go to the VPS worker and make sure that any social media tasks run through the local session, build through to Codex desktop."): the film and still builds are content production, cards in `codex/queue/` built by his PC's lane, never shown in Codex Desktop. The Publishing, Engagement and Audience desks (`docs/CHANNEL-TASKS.md`) are driven only from a Claude session on his own computer, through its Codex thread, so he sees them in his Codex Desktop app with his browser attached; a cloud session writes the exact approved handoff for that session instead.
 - A boost is never placed by Codex without Krish's Yes on that exact boost (`docs/PAID-BOOSTS.md`). Reading Ads Manager is reading; changing anything there is not.
 - The weekly loop that turns these readings into next week's work is `jobs/report.md`, "What worked, what did not, and why".
@@ -208,8 +208,9 @@ address of Krish's in anything.
    with exactly where to click, and stop. `BROWSER.md` has the full line.
    The one exception is an approved go-live, taken live by the engine's
    go-live step ("Autonomy" above).
-   **Scoped exception, the 16 to 22 Nov sprint (Ruling, Krish, 2026-11-16).**
-   Two more exceptions apply, each taken by a Codex desk in a thread Krish
+   **Scoped exception, the 16 to 22 Nov sprint (Ruling, Krish, 2026-11-16).
+   Ended 22 November 2026: it authorises nothing now, and is kept as the record.**
+   Three more exceptions applied, each taken by a Codex desk in a thread Krish
    can see in Codex Desktop, exactly as approved and once:
    - **Daily batch:** when Krish says yes to a day's batch in one go (his
      words: "Approve daily batch"), the Publishing desk schedules exactly
@@ -300,7 +301,7 @@ address of Krish's in anything.
    chasing. Outreach to strangers is limited to the 20 gifted US creators
    Krish approved, each note written for one named person, citing something
    they made. Every gift is disclosed (FTC). The 16 to 22 Nov comment
-   batches under rule 1's scoped exception are not outreach: each comment is
+   batches under rule 1's scoped exception, which has ended, were not outreach: each comment is
    written for one specific public post, with no link, no selling, no
    template reused, and it goes out only inside a batch Krish approved
    (Ruling, Krish, 2026-11-16).

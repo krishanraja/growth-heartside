@@ -108,7 +108,7 @@ jobs do not regenerate the same day's creative. Run results are under
 engine's own checks (a `ValueError`), its reason, cut to the engine's own words
 with any query string, address or token removed (`failure_reason` in
 `engine/runner.py`). The reason shows in the run's summary, and the next
-Control Center report holds the job with it. The runner never contacts Control Centre. A changed product/catalog fingerprint
+Control Center report holds the job with it. The runner never contacts Control Center. A changed product/catalog fingerprint
 or corrected metrics refreshes affected completed jobs; unchanged inputs do not
 repeat production. `run --job NAME --force` is an explicit operator rebuild.
 Previous pack revisions remain in per-job history. The checkpoint excludes
@@ -237,7 +237,7 @@ publisher or production database.
 ## Feed human records back into hosted state
 
 The hosted ledger can accept bounded operator evidence without publishing
-anything or using Control Centre. Use the engine workflow's `operator_events`
+anything or using Control Center. Use the engine workflow's `operator_events`
 input with a JSON array, and choose the declared `report` job to refresh the
 progress/decision pack. The same array works locally with:
 
@@ -404,7 +404,7 @@ says where it stands. `config/autonomy.json` is off, only a stand-in publisher e
 | `next_steps` (1.20.0) | The first unticked step of `docs/GET-GOING.md` (waits on the engine), then each bullet of NOW.md's "What is next and what is waiting on Krish": one that names Krish or asks for a ruling waits on him, a dated `Next (YYYY-MM-DD)` keeps its date, at most 5 |
 | `instruction_acks` (1.20.0) | When the directive carries `krish_instruction` and no earlier live report of this engine received it (`GET reports?recent=10`): one `received` ack, and the first activity line names the instruction by id. This run reads and reports only and acts on no words, so it never sends `started` or `done`; an instruction that reaches a held engine is also acked `blocked` ("Engine held"). The words never leave `engine_state.instruction`: the Actions output shows the id and a SHA-256 digest only |
 
-Every 1.20.0 line is one plain line of at most 200 characters (an ack's 280), cut at a whole sentence where it can be, and a line with an address or a phone number is left out (Control Center's own check), so one line never refuses the report. The report is sent at `schema_version` `1.20.0` only when it carries one of these fields; before Control Center serves `features.engine_state`, nothing new is sent. Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next steps and outstanding items feed live across Control Centre, and Krish instructs each engine with his next best action, which starts it.
+Every 1.20.0 line is one plain line of at most 200 characters (an ack's 280), cut at a whole sentence where it can be, and a line with an address or a phone number is left out (Control Center's own check), so one line never refuses the report. The report is sent at `schema_version` `1.20.0` only when it carries one of these fields; before Control Center serves `features.engine_state`, nothing new is sent. Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next steps and outstanding items feed live across Control Center, and Krish instructs each engine with his next best action, which starts it.
 
 The run id is `heartside:<London date>:directive-<GitHub run id>` for a
 dispatch (the daily push, or a second wake the same day when Krish gives an

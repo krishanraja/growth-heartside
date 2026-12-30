@@ -3,6 +3,15 @@
 Newest first. Record his words with the date, then change the job file and
 `automations.json` together.
 
+- 2026-12-30: The engine and the shop now say the same thing. Krish asked for "everything to do with this venture" to be "coherent, clear, consistent and ambitious". Heartside is still paused; nothing was posted, sent or spent, and no job or schedule changed.
+  - No draft may promise a Christmas date while the shop has none open (`growth.py`, `CHRISTMAS_OPEN`). The rule still let "Order by December 4" through.
+  - `python3 growth.py batch check` refuses every batch while the shop is paused, and says the pause first.
+  - The 16 to 22 November posting exceptions in `AGENTS.md` are marked as ended, and five finished plans say they are closed.
+  - Working pages and skills open with the pause. Product facts that had aged (words on gifts, the ornament, the old favicon, the $250 boost test, heartside pull request 13) follow the shop's current documents.
+  - `scripts/codex_thread.mjs` matches the ai-harness copy again.
+  - Ruling (Krish, 2026-12-30): when Heartside reopens, the engine itself publishes the posts he approved, through Buffer. Asked who should do it, he chose "The engine itself". This replaces Codex as the one who schedules and posts; Codex keeps the live checks and the readings. Nothing is switched on: the connection to Buffer has to be built and proved first.
+  - Ruling (Krish, 2026-12-30): the shop's number takes this engine's date, 29 March 2027, and keeps its $50,000. He chose "29 March for both". $10,000 in a month is a milestone on the way. `growth.py` was read against the shop's new wording and its fingerprint updated.
+
 - 2026-12-27: Heartside's look is read from Drive `Heartside/1 Brand kit (permanent)`, starting at `00 START HERE.md`. Ruling (Krish, 2026-12-26): every brand gets one standard brand library in its venture folder. The Drive map names the folder and its archive; `00_Brand-Assets` and the logo and icons in `01_Identity` hold the earlier look. No job, schedule or `automations.json` entry changed.
 
 - 2026-12-27: The films' end card is settled. Krish was asked whether the end card should use the version with its words moved clear of the app buttons, and said "yes to both, the moved end card and CTRL homepage". (The CTRL homepage is another project's.) Heartside is still paused, so this is renderer code only.

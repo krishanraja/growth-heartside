@@ -19,7 +19,7 @@ The publisher is an interface with two calls, both keyed by (go-live id, slot id
   find(key)            what the platform holds for that key, as a receipt, or None. Raises PublisherError when unread.
   schedule(key, line)  schedule exactly that line, checking each file against `assets`. Raises PublisherError.
 A receipt is {"reference", "words", "due_at", "buffer_channel_id", "assets", "url"}. Only `StandInPublisher` ships:
-who writes to Buffer is Krish's ruling (docs/CHANNEL-TASKS.md gives it to the Publishing desk alone).
+the engine itself writes to Buffer (Ruling, Krish, 2026-12-30), and that publisher is still to be built and proved.
 
 Claims, staged proposals and receipts live in local/engine.sqlite3, which only .github/workflows/engine.yml writes.
 Proposals arrive there as `autonomy` operator events. The daily report reads them and writes nothing.
@@ -142,9 +142,7 @@ def claims(db):
     return [dict(r) for r in db.execute('SELECT * FROM autonomy_claims ORDER BY claimed_at, golive, slot_id')]
 
 
-# ---------------------------------------------------------------------------
 # Building what he is asked.
-# ---------------------------------------------------------------------------
 def _proposal(pid, stage, parent, title, why, wall, payload, event, reference, expires_at, channel=None, evidence=()):
     if len(pid) > 120 or len(title) > 160 or len(why) > 1000 or len(payload) > MAX_PAYLOAD:
         raise ValueError('the proposal is longer than Control Center takes')
@@ -270,9 +268,7 @@ def stage(root, db, record, now=None, env=None, gate=None):
     return [p['proposal_id'] for p in made]
 
 
-# ---------------------------------------------------------------------------
 # Reading what he decided.
-# ---------------------------------------------------------------------------
 def _latest(decisions):
     from .protocol import latest_decisions
     return latest_decisions(decisions)
@@ -332,9 +328,7 @@ def signed_lines(proposal, payload):
     return lines
 
 
-# ---------------------------------------------------------------------------
 # The go-live step.
-# ---------------------------------------------------------------------------
 def _same(receipt, line):
     return (isinstance(receipt, dict) and _instant(receipt.get('due_at')) == _instant(line['due_at'])
             and all(receipt.get(k) == line[k] for k in ('words', 'buffer_channel_id', 'assets')))
@@ -446,9 +440,7 @@ def act(root, db, decisions, publisher, now, held=False):
     return outcome
 
 
-# ---------------------------------------------------------------------------
 # What the daily report says.
-# ---------------------------------------------------------------------------
 def _open_plans(kept, decisions, now):
     latest, over = _latest(decisions), stopped_plans(kept, decisions)
     for pid, p in kept.items():
@@ -531,9 +523,7 @@ def report(root, db, decisions, now, allowed=None, first_results=()):
     return out
 
 
-# ---------------------------------------------------------------------------
 # The command.
-# ---------------------------------------------------------------------------
 def rehearse(root, db, client, publisher, now):
     """One go-live step with his decisions and his hold read fresh. Unread, either one stops it."""
     from . import engine_state
@@ -562,7 +552,7 @@ def main(root, action, env=None, now=None):
                 print(pause.line(stopped))
             print(f'{sum(p["stage"] == "plan" for p in kept.values())} plan(s) and {sum(p["stage"] == "go_live" for p in kept.values())} '
                   f'go-live(s) staged; {sum(c["outcome"] == "scheduled" for c in claims(db))} post(s) released.')
-            print('No live publisher is built: who writes to Buffer is Krish\'s ruling.')
+            print('No live publisher is built yet. Krish ruled that the engine itself publishes, through Buffer.')
             return 0
         result = rehearse(root, db, None, None, now)
     print(json.dumps(result, sort_keys=True))

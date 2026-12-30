@@ -5,6 +5,8 @@ description: How a Heartside film goes from downloaded Kling takes to Krish's re
 
 # Assembly, the panel and the review board
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Rules: `factory/README.md`, "The judging panel"; `docs/REVIEW-BOARD.md`; `codex/README.md`, "On-screen labels sit in
 one place"; floor `fixed-label-position`, `text-clear-of-faces`, `real-product`, `endings-land`.
 
@@ -85,7 +87,7 @@ count every paint in `<STUDIO>/log-painter.md`.
 3. Upload a dog frame at least 700 px tall. Under 700 px the painter hangs with no error. Recut the frame to
    1080x900 or larger, with only this dog in it: the painter asks for "just your dog, no other dogs", so crop out any
    second dog.
-4. Follow the painter's steps: Make one for my dog, the photo, Painterly, a tone, a spot, blanket only, Start painting,
+4. Follow the painter's steps: See my dog painted, the photo, Painterly, a tone, a spot, blanket only, Start painting,
    the questions, see it painted.
 5. Copy the `customers/uploads` print URL. Never add to cart.
 6. Composite it, from `local/paint`:

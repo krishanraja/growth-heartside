@@ -1,5 +1,7 @@
 # Velocity sprint, 16 to 22 Nov 2026
 
+> **Closed.** The one current plan is [A1](A1.md). This page is the record of what was planned then.
+
 Krish, 16 Nov: "the main priority as you know is getting more, better posts out with more velocity and using all strategies possible to have them gain massive exposure and get traffic to heartside.io - commenting on posts can happen in the background".
 
 North Star part this moves: organic posts that reach new US dog owners and send them to heartside.io (link taps and sessions by `utm_content`), the leading signals before `organic_net_sales_usd`.

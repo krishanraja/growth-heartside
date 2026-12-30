@@ -1,5 +1,7 @@
 # Creator acquisition operating brief
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 The allowance is 20 gifted US creators. It is a cap, not 20 gifts already
 ordered, 20 named creators already approved or 20 guaranteed posts. No paid
 placement, purchase, message or product order is automated.

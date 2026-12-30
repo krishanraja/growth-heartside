@@ -5,6 +5,8 @@ description: Where Heartside's humour comes from and the exact joke lab run (bri
 
 # The joke lab: words first, judged alone
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Full method: `factory/README.md`, "The joke lab". The joke itself: `docs/HUMOUR.md`. This skill is the run order and the
 traps that cost 17 Nov about 5 hours.
 

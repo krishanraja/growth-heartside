@@ -78,13 +78,13 @@ test, never claims of results.
 
 | Feature | Consequence | Buyer benefit (to test) | Evidence | Qualification |
 |---|---|---|---|---|
-| The chat: chips, "Not sure", 90 seconds | Nobody has to know what to write | It takes almost no effort | Canon V3 section 4; the chat on a phone screen | Say "90 seconds" only while the canon does |
-| Words from the buyer's answers, "Love, [dog]" and a paw | The gift says what only this household knows | The person feels seen by the dog | Canon V3 section 4; the real design on screen | Never quote a buyer's typed words |
+| One photo and a few taps | Nobody has to know what to write | It takes almost no effort | heartside `docs/SELLING.md`; the journey on a phone screen | Give a time only as the canon does |
+| The note in the box and on the free digital card, from the buyer's answers, signed "Love, [dog]" with a paw | The note says what only this household knows | The person feels seen by the dog | heartside `docs/SELLING.md` | The words are never on the gift itself. Never quote a buyer's typed words |
 | The painting is seen on the gift before paying; a wrong gift is refunded or remade | Mistakes are caught or put right | Safe to try | heartside `docs/SELLING.md` | Use the canon's wording for the refund or remake promise. Never say a person checks every order |
 | Printful makes each one to order for US buyers | It is made for this person | A one-off gift | Canon; the live store | Free US shipping only as the live store shows it today |
-| The mug | The words at the first coffee | A small daily reminder | Canon V3 sections 3 and 8; approved mug photos | Price from the live store today |
-| The blanket | The words on the couch | Comfort tied to the dog's spot | Canon V3 section 3 | Needs approved real photography before media shows it |
-| The portrait | The words on the wall | Something to keep in view | Canon V3 section 3 | Same: approved photography first |
+| The mug | Their dog, painted, at the first coffee | A small daily reminder | heartside `docs/SELLING.md`; approved mug photos | Price from the live store today |
+| The blanket | Their dog, painted, on the couch | Comfort tied to the dog's spot | heartside `docs/SELLING.md` | Needs approved real photography before media shows it |
+| The portrait | Their dog, painted, on the wall | Something to keep in view | heartside `docs/SELLING.md` | Same: approved photography first |
 
 ## 4. The offer (Hormozi, "Value Equation")
 
@@ -145,7 +145,7 @@ Find the weakest link before rewriting. Fix one link, change one thing.
 |---|---|---|
 | Low reach | Relevance or attention | New first frame and hook on the same body |
 | Reach but few profile visits or link taps | Desire or action | Show the gift and the chat sooner; one call to action |
-| Link taps but few chat starts | Action | One clear "Start with your dog"; check the in-app browser |
+| Link taps but few chat starts | Action | One clear "See my dog painted"; check the in-app browser |
 | Chat starts but few finishes | Effort | Name the stalling step in a brief for a heartside session |
 | Finishes but few carts | Value, belief or difference | Stronger demonstration; clearer gift choice |
 | Carts but few orders | Safety or action | Every cost shown before checkout; a store brief |

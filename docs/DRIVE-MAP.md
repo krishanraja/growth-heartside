@@ -1,5 +1,7 @@
 # Heartside's Drive: what is where, and who may write it
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 Read from live Drive on 2026-11-09, after Krish restructured it that morning. Krish, 2026-11-09: "Folder 3A is where we're iterating on creatives, and folder 3B is where they're ready for production." Krish, 2026-11-03: "be strict on what goes where as codex tends to sprawl drives quite easily". This map is the rule. Anything not listed here does not get created. When a rule here and a habit disagree, the rule wins. If a file needs a new home, ask Krish first and add it here.
 
 Folders are found by ID, never by name: two other folders in Drive are also called "Heartside" (one, `1BnCP-jWPgsbrkILW8Hv6sb28pAPXKN_d`, holds the 28 Oct product UX feedback and is not part of this map), and four are called `03_Social-and-Ads`. Folder IDs survive a rename and a move.
@@ -19,7 +21,7 @@ My Drive / Ventures / Active Ventures / Heartside/          1QInHx-RNx9fXYdc0KSv
 │   ├── YYYY-MM-DD_<Maker>-<Topic>/                                                             one folder per working session (rules below)
 │   ├── Failed - 2026-11-09_Codex-Creative-Session_Not-for-Publishing/  1gwVjIYoDAJSEshJ4dBFJ5Sq_XL-rG1GW   7 to 9 Nov organic stills; marked failed by Krish
 │   └── Failed - 2026-11-09_Comedy-and-Rain-Session_Archive/           1aqAORdmOUEakMW0o-pJf8SDkPzShJEIG   6 to 9 Nov rain scene; retired, marked failed by Krish
-├── 03b_Social-Schedule/                                     1AHZLgwj1nHemNJeP56fQU6iTpgIEALzZ   READY. What Codex posts from. Was 05_Social-Library.
+├── 03b_Social-Schedule/                                     1AHZLgwj1nHemNJeP56fQU6iTpgIEALzZ   READY. What the engine publishes from. Was 05_Social-Library.
 │   ├── 00 README for Codex                (Doc)             1rIiyzjbnl4AGytiPJfFarV0mzzm3dkyzcIF6zJXKitc   The one live instructions (11 Nov, v5.9: commercial-song TikToks are Krish's, from his phone)
 │   ├── 00 README for Codex (v5.8, superseded 2026-11-11, use the current README)  1QsjlF7AcY3WxpqKmTnHNmkr0YQ5TseUL_S95AEVCrIs   kept
 │   ├── 00 README for Codex (v5.7, superseded 2026-11-11, use the current README)  1yclYWTQSGEMbU3Ml38HdkQpFG6SeNN1GX18WJHx9YRY   kept
@@ -121,7 +123,7 @@ A creative moves in one direction only.
 1. **Iterate in 03a.** Drafts, review renders, contact sheets, review pages, rejected versions and the notes about them go in a dated session folder in `03a_Social-Production`.
 2. **Krish locks it.** He approves the exact files on the lock page (the claude.ai artifact) and the lock is recorded in `factory/locks`. Nothing in 03a is approved because it is in Drive, however finished it looks.
 3. **The engine sends the locked files to 03b.** `python3 factory/send_library.py <library folder>` files the release media in `03b_Social-Schedule/Posts/<post id>/`, and the engine adds the rows to a `02…` Sheet.
-4. **Krish marks the row `approved = yes`, and Codex posts it.**
+4. **Krish marks the row `approved = yes`, and the engine publishes it** (Ruling, Krish, 2026-12-30). Until its connection to Buffer is built and switched on, nothing posts by itself.
 
 Nothing is ever copied, moved or dragged from 03a into 03b, by a person, Codex or a connector. A file in 03b always comes from the lane, rebuilt from the locked spec and checked against its sha256. Nothing in 03a is posted, scheduled, linked from a Schedule row or treated as a source of truth for what is live.
 

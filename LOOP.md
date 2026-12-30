@@ -1,5 +1,7 @@
 # The Order Loop
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](NOW.md) holds the step that reopens the work.
+
 The plan Krish approved as the build on 13 Nov 2026: find out which factor of the number is zero (the till,
 US reach, the click, a stranger's purchase), then run one daily loop that reads, ranks and asks. Only the
 **buy lane** carries the North Star number: posts that end on the real product and carry a counted path,

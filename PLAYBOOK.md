@@ -366,7 +366,7 @@ terms, being the leader means four things:
 | Stage | When | Gate to move on |
 |---|---|---|
 | 1. Prove one repeatable content-to-order path in the US | From the day the shop reopens | At least one creative family brings orders again and again, attributed in Shopify |
-| 2. $10,000 a month from occasions and evergreen search | After stage 1 | Two calendar months at $10,000 with positive contribution |
+| 2. The $10,000 month, a milestone, from occasions and evergreen search | After stage 1 | Two calendar months at $10,000 with positive contribution |
 | 3. New markets | After stage 2 | Evidence of demand from outside the US (Instagram's audience by country, buyers asking for shipping, search demand), and Printful printing locally in that market. Printful has a facility in Birmingham for the UK (the 12 Oct plan); check any other market in Printful before proposing it. **Changing markets is Krish's decision** |
 
 **The moat to test: the share loop.** If each order brings visitors who also

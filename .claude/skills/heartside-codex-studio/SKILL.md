@@ -5,6 +5,8 @@ description: How Claude sends orders to the Codex Desktop studio thread that dri
 
 # Driving the Codex studio thread
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Codex does the clicking in the Higgsfield website, inside Codex Desktop's in-app browser on Krish's PC. Claude writes the
 orders, checks the results and records the lessons. Codex's report is never proof: check the log and the files.
 

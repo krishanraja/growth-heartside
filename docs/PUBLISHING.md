@@ -1,5 +1,7 @@
 # Publishing playbook: how every Heartside asset goes out, channel by channel
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 This is the checklist a creative must pass before it is posted or boosted, plus the per-channel practice. It adds to `docs/CHANNEL-TASKS.md`, which owns the weekly loop and what to read from each post; this file owns what to build and check before release. It never edits a locked post: a post that fails here goes back to the engine.
 
 - Paid use also follows `docs/PAID-BOOSTS.md`.
@@ -68,7 +70,9 @@ the paid preview; preserve existing locked files and approved captions.
 - **Pinterest** is preparation only, until the engine supports it and Krish adds it (`docs/CHANNEL-TASKS.md`). It needs a 1000x1500 2:3 Pin and search words in the title, and it deep-links to the exact product.
 - **YouTube Shorts** is not a Heartside channel (Krish, 29 Oct: Instagram, TikTok and Facebook only).
 
-## 4. Release steps (Codex, from the library)
+## 4. Release steps (the engine, from the library)
+
+The engine itself publishes what Krish approved (Ruling, Krish, 2026-12-30). Its connection to Buffer is not built yet, so nothing posts by itself; Codex does the live checks below.
 
 1. **Find the row.** Take the row from the live `02…` Sheet and the file from `Posts/<id>/`. Check the SHA-256 against the manifest.
 2. **Check the release.**

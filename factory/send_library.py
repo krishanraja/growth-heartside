@@ -6,7 +6,7 @@ more of this type of stuff moving forward." He chose to add Heartside to content
 (krishanraja/content-engine, scripts/post-pack/send.py): each file goes to the engine's private
 library, and his always-on machine writes it into Heartside/03b_Social-Schedule/Posts/<post id>/ (folder ID
 1boYZjB7ma-1YIcKzSl51usdYuNk6faHO; the parent was named 05_Social-Library until 2026-11-09) within
-about ten minutes, where Codex posts what he approves.
+about ten minutes, where the engine publishes what he approves.
 
     python3 factory/send_library.py LIBRARY_DIR [--dry-run] [--only F01,F02]
 
@@ -14,7 +14,7 @@ LIBRARY_DIR holds the media and manifest.json: [{"post", "file", "bytes", "sha25
 library build writes it. Every file is checked against its manifest sha256 and size before anything is
 sent; one mismatch and nothing is sent. Paths follow the lane's Heartside rule: Posts/<post id>/<file>,
 the id like F01 or F06-frenchie (content-engine config/library-paths.cases.json). A file the library
-already holds is skipped. Sending never posts anything: Codex posts only rows Krish marked approved = yes in the Sheet.
+already holds is skipped. Sending never posts anything: only rows Krish marked approved = yes in the Sheet are published.
 
 The engine key is ENGINE_OPERATOR_TOKEN, else MINDMAKE_ENGINE_TOKEN, else Windows Credential Manager
 `Mindmake/engine-operator-token` (the home computers' store, as content-watcher reads it); never printed; the address is ENGINE_BASE_URL, else the
@@ -84,7 +84,7 @@ def digests(path):
 
 def purpose(post, name):
     kind = next((words for key, words in KINDS.items() if f'_{key}' in name), 'a file of the post')
-    return f'Heartside post {post}: {kind}. Codex posts it only when Krish has approved its row.'
+    return f'Heartside post {post}: {kind}. It is published only when Krish has approved its row.'
 
 
 def plan(folder, only=None):

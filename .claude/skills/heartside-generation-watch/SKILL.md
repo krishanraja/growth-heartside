@@ -5,6 +5,8 @@ description: How to monitor a long Higgsfield generation run driven by Codex - b
 
 # Watching a long generation run
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Floor: `check-in-every-15-minutes`. Krish, 17 Nov: "ok, keep checking in on this every 15 min to ensure everything is
 ok". A run is watched, never assumed.
 Three things are watched: `<STUDIO>/log.md` (Codex's DONE lines), the Codex session file (turns and messages), and

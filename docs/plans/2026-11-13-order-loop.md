@@ -1,5 +1,7 @@
 # The Order Loop: first stranger sale, then pour (13 November 2026)
 
+> **Closed.** The one current plan is [A1](A1.md). This page is the record of what was planned then.
+
 **$0 of $1,417, U5, short by $1,417.** The store-wide number is $45 of $1,084. Next week's rung is $4,862.
 
 Krish approved this plan as the build on 13 November 2026. It aims at both halves of `docs/NORTH_STAR.md`:

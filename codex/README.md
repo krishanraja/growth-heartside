@@ -1,11 +1,13 @@
 # Codex lane
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 Claude directs, Codex makes (ai-harness `tool-router`, "Creative production"). This is the same lane heartside
 runs (`krishanraja/heartside` `codex/README.md`), set up here so this engine's films can be built without
 touching heartside (rule 9). Ruling (Krish, 2026-11-02): add a Codex lane to this repository.
 
 Codex runs only on Krish's home computer, inside WSL Ubuntu. That computer's recordings pass (content-engine
-`scripts/velib/codex_lane.py`, `config/codex-lanes.json`) checks each repository listed in `codex-lanes.json`
+`scripts/velib/codex_lane.py`, `config/codex-lanes.json`) checks each repository listed in content-engine's `config/codex-lanes.json`
 every five minutes for a card in `codex/queue/`, builds it, and pushes the result back. **This repository must be
 listed there** (`krishanraja/growth-heartside`), which Krish adds on that computer.
 

@@ -3,7 +3,7 @@
 Ruling (Krish, 2026-11-12): "AEO-Engine becomes the one specialist that every
 venture's growth engine calls for its AI-answer work. Each venture's tile
 shows its own AI-answer standing, the separate 'mind/make, AI answers' tile
-goes, and Control Centre's own AI-answer checks and Heartside's separate
+goes, and Control Center's own AI-answer checks and Heartside's separate
 Answers job fold into AEO."
 
 So this engine never asks an AI assistant itself. Each run:
@@ -96,7 +96,7 @@ NOT_SERVED = "AI answers: not served by today's directive."
 UNREAD = "AI answers: Heartside's standing could not be read today, so nothing was asked."
 SETTLED = ('AI answers: the request on file still reads differently from the bank after this engine asked for exactly '
            'these questions, so it is not asked again until the bank changes.')
-# Control Centre's own test for a buyer question (CONTACT in its src/lib/aiAnswers.ts, as
+# Control Center's own test for a buyer question (CONTACT in its src/lib/aiAnswers.ts, as
 # growth-makeyourmindup's engine/ai_answers.py mirrors it): never an address, a link or a number.
 CONTACT = re.compile(r'@|https?://|www\.|\+?\d[\d\s().-]{7,}\d', re.I)
 # JavaScript's \s and String.prototype.trim, exactly: Python's own str.split() also splits on \x1c-\x1f and \x85,

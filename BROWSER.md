@@ -1,5 +1,7 @@
 # Browser access: read with Krish's logins, never act
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](NOW.md) holds the step that reopens the work.
+
 Krish may run this engine with a browser signed in to Heartside's accounts.
 That lets a job read what only he can see: Shopify's reports, Meta's
 insights, TikTok Studio, Pinterest and Google Merchant Center. The browser is

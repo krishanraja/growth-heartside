@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 import growth
 from engine import batch_gate
@@ -101,6 +102,16 @@ class BatchGateTests(unittest.TestCase):
     def test_a_time_without_an_offset_and_a_repeated_post_are_refused(self):
         self.assertEqual(self.codes(self.post(due_at='2027-01-20T16:00:00')), [['undated']])
         self.assertEqual(self.codes(self.post(), self.post()), [['repeated']] * 2)
+
+    def test_a_paused_shop_refuses_a_batch_with_nothing_wrong_in_it(self):
+        (self.root / 'b.json').write_text(json.dumps({'schema': 'heartside-batch/1', 'posts': [self.post()]}))
+        clean = [{'post_id': 'P1', 'platform': 'facebook', 'day': '2027-01-20', 'path': 'tracked_link', 'problems': []}]
+        stopped = {'words': 'Paused.', 'ruled_on': '2026-12-20', 'reopen': None, 'problem': None}
+        with mock.patch.object(batch_gate, 'check', return_value=clean), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(batch_gate.main(self.root, self.root / 'b.json'), 0)
+            with mock.patch.object(batch_gate.pause, 'current', return_value=stopped):
+                self.assertEqual(batch_gate.main(self.root, self.root / 'b.json'), 1)
+        self.assertIn('while the shop is paused', out.getvalue())
 
     def test_a_file_that_is_no_batch_exits_2(self):
         for text in ('', '[]', '{}', '{"schema": "heartside-batch/1", "posts": []}', '{"schema": "heartside-batch/1", "posts": [{}]}'):

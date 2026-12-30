@@ -1,4 +1,4 @@
-"""Repeatable draft-only jobs. No Control Centre requests or social writes.
+"""Repeatable draft-only jobs. No Control Center requests or social writes.
 
 Scheduled jobs run from the same canonical automations.json as authoring sessions.
 Independent jobs continue after a failure; failed jobs remain retryable. Local
@@ -389,7 +389,7 @@ def run_job(root, growth, job, day):
                 write_json(out / 'history' / (ledger.digest(previous) + '.json'), previous)
         write_json(out / 'pack.json', pack)
         (out / 'pack.md').write_text(growth.render_md(pack))
-        # Internal local storage only. The user explicitly excluded Control Centre.
+        # Internal local storage only. The user explicitly excluded Control Center.
         packs = Path(root) / 'local/packs'; packs.mkdir(parents=True, exist_ok=True)
         write_json(packs / f'{day}-{pack["kind"]}.json', pack)
         (packs / f'{day}-{pack["kind"]}.md').write_text(growth.render_md(pack))
