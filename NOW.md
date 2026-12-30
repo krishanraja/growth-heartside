@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). 
 
 Live:
 
+- The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
 - The Drive map now names Heartside's one brand kit, the folder `1 Brand kit (permanent)`, as the place its look is read from, and says that `00_Brand-Assets` and the logo and icons in `01_Identity` hold the look before 25 December 2026. Heartside is still paused and nothing was posted. (2026-12-27)
 - Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); renderer code only, nothing was posted. The social cards and the films' end card now draw in the look Krish approved on 25 December: Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of the code and `font-rule.json`. The end card has one version, with its words and mark clear of the app's buttons; Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage"). (2026-12-27)
 - The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
@@ -70,11 +71,11 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): nothing from this change. The reopening step stands as it was.
+- Next (2026-12-30): Check the protocol copy line on the next routine report. No publishing or spending decision changed.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
-- North Star check (2026-12-27): holds.
+- North Star check (2026-12-30): holds.
 
 ## Read next
 
