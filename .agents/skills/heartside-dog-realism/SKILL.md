@@ -5,6 +5,8 @@ description: How a Heartside dog must look (a real, slightly scruffy pet on the 
 
 # The dog must pass for someone's real pet
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Floor rules: `real-scruffy-dogs`, `real-dogs`, `one-register-never-blurred`, `real-behavior-in-motion`,
 `dog-does-dog-things`. Read their words with `python growth.py floor --format reel`. Krish has said this four times,
 the last on 17 Nov: "he still looks a bit too perfect in terms of fur, and I cant figure otu what else". Then, going

@@ -1,5 +1,7 @@
 # The road to 10: every post (4 Nov 2026)
 
+> **Closed.** The one current plan is [A1](A1.md). This page is the record of what was planned then.
+
 Krish, 4 Nov: "Yes, we need them all to be 10 out of 10. Where are your standards?" Then: "We need to get as close as we can without regenerating absolutely everything. We've run out of runway credits, but still have higgsfield and openai images."
 
 The bar is the one in `docs/audits/2026-11-04-creative-audit.md`. Scores marked "now" are the audit's; "after" is what the fix in this table earns, judged against the same bar. Nothing here is locked until Krish says so.

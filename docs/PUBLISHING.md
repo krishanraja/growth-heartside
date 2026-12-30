@@ -1,5 +1,7 @@
 # Publishing playbook: how every Heartside asset goes out, channel by channel
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 This is the checklist a creative must pass before it is posted or boosted, plus the per-channel practice. It adds to `docs/CHANNEL-TASKS.md`, which owns the weekly loop and what to read from each post; this file owns what to build and check before release. It never edits a locked post: a post that fails here goes back to the engine.
 
 - Paid use also follows `docs/PAID-BOOSTS.md`.

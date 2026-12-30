@@ -1,4 +1,4 @@
-"""Report this engine's work to Control Center through the growth engine protocol (1.0.0 to 1.20.0).
+"""Report this engine's work to Control Center through the growth engine protocol (1.0.0 to 1.62.0).
 
 One run: journal the attempt, read today's directive, read what the engine
 already has (product truth and the ledger restored from the latest
@@ -23,7 +23,6 @@ DEFAULT_URL = 'https://controlcenter.krishraja.com'
 LONDON, NEW_YORK = ZoneInfo('Europe/London'), ZoneInfo('America/New_York')
 ATTEMPT_FILE = 'local/control-center/attempt.json'
 RUNNER_INDEX = 'local/automation/index.json'
-PR13 = 'https://github.com/krishanraja/heartside/pull/13'
 STORE_URL = 'https://heartside.io/'
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$')
 HTTPS = re.compile(r'^https://\S+$')
@@ -301,20 +300,20 @@ def publication_events(db, now, days=14):
 
 
 def product_holds(state):
-    """The product constraint handed to heartside PR 13, read from current product truth."""
+    """The product constraint that is heartside's to clear, read from current product truth."""
     gifts = offers.catalog(state)
     ready = sum(1 for gift in gifts if gift['ready'])
     if not gifts or ready < len(gifts):
-        detail = (f'heartside PR 13 ({PR13}): the live store did not answer at the last sync, so none of the {len(gifts)} canonical gifts '
+        detail = (f'The live store did not answer at the last sync, so none of the {len(gifts)} canonical gifts '
                   'could be checked as on sale (a storefront password or a blocked read). Audience material continues.'
                   if gifts and state.get('store') is None else
-                  f'heartside PR 13 ({PR13}): {ready} of {len(gifts)} canonical gifts are live at the approved price. Audience material continues.'
-                  if gifts else f'heartside PR 13 ({PR13}): the canonical gift range was not read from Heartside\'s canon at this commit.')
+                  f'{ready} of {len(gifts)} canonical gifts are live at the approved price. Audience material continues.'
+                  if gifts else f'The canonical gift range was not read from Heartside\'s canon at this commit.')
         return [{'reason': 'Purchase claims held until the public catalog matches the canonical gifts', 'detail': detail}]
     if not state.get('homepage_v3'):
         seen = 'could not be checked' if state.get('homepage_v3') is None else 'is not public yet'
         return [{'reason': 'Conversion editions held until the V3 homepage is public',
-                 'detail': f'heartside PR 13 ({PR13}): all {len(gifts)} canonical gifts are live, but the V3 homepage {seen}. Audience material continues.'}]
+                 'detail': f'All {len(gifts)} canonical gifts are live, but the V3 homepage {seen}. Audience material continues.'}]
     return []
 
 

@@ -26,7 +26,7 @@ Before you make, judge or change a post, its caption or the judge, read that par
 
 Claude starts Codex only through scripts/codex_thread.mjs, focus sprints included. `node scripts/codex_thread.mjs open "<message>"` makes a permanent thread in Krish's Codex Desktop recents, titled by its first line; `send <thread> "<message>"` adds one turn and releases the thread so he can type in it too; `read <thread>` prints every turn, his from Desktop included. Never the Codex plugin's long-running server. The script is a byte-for-byte copy of ai-harness's `scripts/codex_thread.mjs`, the canonical one; change it there first (Ruling, Krish, 2026-11-15).
 
-**The 16 to 22 Nov sprint studio (Ruling, Krish, 2026-11-16).** Krish's Higgsfield unlimited plans can't be reached through the Higgsfield MCP: on 16 Nov it reported unlimited as not available, and its only Kling 3 model is credit-billed. So for this sprint, generation runs in the Higgsfield website from a visible Codex Desktop thread on his PC, opened with `codex_thread.mjs`, in his own signed-in browser (his words: "Yes, local session"). It uses unlimited models only and never spends credits. Krish signs in himself. This is a one-sprint exception to "content production runs on Codex cards, never shown in Desktop". Assembly, checks and the factory gates are unchanged. Cadence for the sprint: 20 posts a day in total, 5 per platform, inside the five-post daily ceiling (his words: "do what is best for max reach if you think 20 is too much").
+**The 16 to 22 Nov sprint studio (Ruling, Krish, 2026-11-16). Ended 22 November 2026, kept as the record.** Krish's Higgsfield unlimited plans can't be reached through the Higgsfield MCP: on 16 Nov it reported unlimited as not available, and its only Kling 3 model is credit-billed. So for this sprint, generation runs in the Higgsfield website from a visible Codex Desktop thread on his PC, opened with `codex_thread.mjs`, in his own signed-in browser (his words: "Yes, local session"). It uses unlimited models only and never spends credits. Krish signs in himself. This is a one-sprint exception to "content production runs on Codex cards, never shown in Desktop". Assembly, checks and the factory gates are unchanged. Cadence for the sprint: 20 posts a day in total, 5 per platform, inside the five-post daily ceiling (his words: "do what is best for max reach if you think 20 is too much").
 
 ## Video production skills (Krish, 2026-11-17)
 
@@ -208,8 +208,9 @@ address of Krish's in anything.
    with exactly where to click, and stop. `BROWSER.md` has the full line.
    The one exception is an approved go-live, taken live by the engine's
    go-live step ("Autonomy" above).
-   **Scoped exception, the 16 to 22 Nov sprint (Ruling, Krish, 2026-11-16).**
-   Two more exceptions apply, each taken by a Codex desk in a thread Krish
+   **Scoped exception, the 16 to 22 Nov sprint (Ruling, Krish, 2026-11-16).
+   Ended 22 November 2026: it authorises nothing now, and is kept as the record.**
+   Three more exceptions applied, each taken by a Codex desk in a thread Krish
    can see in Codex Desktop, exactly as approved and once:
    - **Daily batch:** when Krish says yes to a day's batch in one go (his
      words: "Approve daily batch"), the Publishing desk schedules exactly
@@ -300,7 +301,7 @@ address of Krish's in anything.
    chasing. Outreach to strangers is limited to the 20 gifted US creators
    Krish approved, each note written for one named person, citing something
    they made. Every gift is disclosed (FTC). The 16 to 22 Nov comment
-   batches under rule 1's scoped exception are not outreach: each comment is
+   batches under rule 1's scoped exception, which has ended, were not outreach: each comment is
    written for one specific public post, with no link, no selling, no
    template reused, and it goes out only inside a batch Krish approved
    (Ruling, Krish, 2026-11-16).

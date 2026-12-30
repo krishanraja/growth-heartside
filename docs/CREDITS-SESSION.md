@@ -1,5 +1,7 @@
 # The daily credits session
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 **Status, read live 14 Nov:** the scheduled task that runs this session ("Spend Heartside's prepaid credit share") is disabled on purpose and has not run since 4 November. Nothing spends Heartside's share until Krish turns it back on.
 
 Krish pays monthly for credits that Higgsfield, Runway and 21st Dev wipe at each reset. Ruling (Krish, 2026-10-29): this engine may spend up to its share of each pool every cycle with no per-batch approval, and reports what it made. The engine's GitHub runner holds no generator keys, so the spending happens here. One scheduled Claude session runs this file, when its task is on, with the Control Center, Higgsfield, Runway and 21st Dev connectors attached (Krish, 2026-10-29: "Scheduled sessions").

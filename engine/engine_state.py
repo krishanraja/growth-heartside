@@ -1,7 +1,7 @@
 """Protocol 1.20.0: Krish's instruction and this engine's state, for Control Center.
 
 Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next
-steps and outstanding items feed live across Control Centre, and Krish
+steps and outstanding items feed live across Control Center, and Krish
 instructs each engine with his next best action, which starts it.
 
 What this module reads, and from where (docs/control-center/ENGINE-PROTOCOL.md,

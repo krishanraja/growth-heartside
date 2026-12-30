@@ -5,6 +5,8 @@ description: The Higgsfield rules for Heartside generation - Unlimited models in
 
 # Higgsfield on Krish's Unlimited plans
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 The rules live on the floor: `higgsfield-browser-ui-only`, `read-unlimited-before-ordering`,
 `higgsfield-generator-method`, `chrome-or-machine-for-higgsfield` and `mcp-credit-route-with-cap`. This skill turns
 them into steps.

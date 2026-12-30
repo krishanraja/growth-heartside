@@ -26,7 +26,7 @@ doing. Every other job starts with the same command.
    beyond the canon, the commits and the store. In your final message, say in
    one or two plain lines what changed and what it means for growth, for
    example:
-   - "V3 section 3 changed the blanket to $79: the gift guide items need the
+   - "ECONOMICS changed the blanket's price from $129: the gift guide items need the
      new price";
    - "a new open pull request adds the share card link: tracked share
      visits become possible".

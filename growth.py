@@ -113,7 +113,7 @@ An item that is one of a set of caption variations also carries
     "variation": {"set": "<name>", "angle": "...", "hook": "...", "reader": "...", "borrowed": "SW-004"}
 where borrowed is the id of the swipe entry whose pattern it used, never a name.
 
-Kinds: daily, radar, numbers, partners, conversion, report.
+Kinds: daily, radar, numbers, partners, conversion, report, answers.
 Environment: GITHUB_TOKEN (optional, raises GitHub's read limit),
 GROWTH_ENGINE_TOKEN (only once Control Center takes Heartside packs),
 CONTROL_CENTER_ENGINE_TOKEN (the growth engine protocol bearer, used only by
@@ -312,6 +312,9 @@ WORDS_ON_GIFT = re.compile(
 # Delivery. Only heartside's two Christmas lines are promises: "order by December 4 for delivery by Christmas to a US
 # address", and "an order placed on December 4 arrives by December 22". The anchor counts only inside its own
 # sentence: the canon phrase is cut out, and any other promise left, or a word that widens it, refuses.
+# heartside closed Christmas 2026 (SELLING.md: "Promise no Christmas delivery"), so while this is False both lines are
+# refused too. Open it only when SELLING.md publishes a new order-by date, and change the dates below in the same commit.
+CHRISTMAS_OPEN = False
 CANON_XMAS = re.compile(
     r'\border(?:ed)? by dec(?:ember)?\.? ?4(?:th)?\b(?:,? for (?:delivery by )?christmas\b)?(?: to a us address\b)?'
     r'|\ban order placed (?:on|by) dec(?:ember)?\.? ?4(?:th)?,? arrives by dec(?:ember)?\.? ?22(?:nd)?\b', re.I)
@@ -455,6 +458,8 @@ def _delivery_promise(sentence):
     """True when one sentence promises a delivery heartside's two Christmas lines do not. Only an anchor in the same
     sentence counts: the canon phrase is cut out, then any promise left, a date other than Christmas, or a word that
     widens it (later, any order, no matter, wherever, still, even) refuses."""
+    if not CHRISTMAS_OPEN and (ORDER_BY_DEC4.search(sentence) or CANON_XMAS.search(sentence)):
+        return True
     sentence = NO_GUARANTEE.sub(' ', sentence)
     rest = CANON_XMAS.sub(' ', sentence)
     if DELIVERY_PROMISE.search(rest) or BY_THE_NTH.search(rest):
@@ -475,8 +480,8 @@ def claim_problems(text):
             out.append('puts words on a gift: every gift is artwork only and the note comes in the box '
                        '(heartside, Ruling 31 Oct)')
         if _delivery_promise(sentence):
-            out.append('promises a delivery date: typical times only, and the Christmas line is anchored to '
-                       '"order by December 4" in the same sentence (SELLING.md)')
+            out.append('promises a delivery date: typical times only, and no Christmas line until heartside publishes '
+                       'a new order-by date (SELLING.md)')
         if OUTSIDE_US.search(sentence):
             out.append('promises shipping outside the US: heartside ships to US addresses only (SELLING.md)')
         if _percent_problem(sentence):
@@ -1092,9 +1097,9 @@ AD_CLAIMS = [  # (id, the claim, verdict, held by, fails, passes)
     ('deal', 'A sale, deal or event offer', 'Never: the bundle saving is permanent', 'code: CLAIMS',
      'Our Black Friday sale starts now.', 'A gift from your dog, in the dog\'s own words, in the box.'),
     ('urgency', 'Scarcity or urgency', 'Only a real, confirmed order-by date', 'code: FAKE_PROOF',
-     'Only 3 left, hurry.', 'Order by December 4 for delivery by Christmas to a US address.'),
-    ('delivery', 'A delivery date', 'Only heartside\'s two anchored Christmas lines', 'code: _delivery_promise',
-     'Arrives by December 20.', 'Order by December 4 for delivery by Christmas to a US address.'),
+     'Only 3 left, hurry.', 'Each gift is made to order.'),
+    ('delivery', 'A delivery date', 'Typical times only; no Christmas line until heartside publishes a new order-by date', 'code: _delivery_promise',
+     'Arrives by December 20.', 'Printing usually takes 2 to 5 business days, then delivery takes 3 to 7.'),
     ('outside-us', 'Shipping outside the US', 'Never: US addresses only', 'code: OUTSIDE_US',
      'We ship to Canada too.', 'We ship to US addresses.'),
     ('proof', 'Reviews, ratings, rankings or counts', 'Never invented', 'code: FAKE_PROOF',
@@ -1381,7 +1386,7 @@ def control_center_takes_heartside():
     """True only when Control Center says it keeps packs per venture and knows heartside.
     Today it keeps one pack per (date, kind), so a Heartside pack would replace makeyourmindup's."""
     if os.environ.get('HEARTSIDE_ENABLE_CC_DELIVERY') != '1':
-        return False, 'Control Centre delivery disabled by scope; handoff brief only'
+        return False, 'Control Center delivery disabled by scope; handoff brief only'
     from engine.control_center import probe
     result = probe(BASE, token())
     if result['authenticated'] and result['venture_isolation']:
@@ -1643,6 +1648,9 @@ def self_test():
     t('handmade is refused', bad('A handmade gift from your dog', 'handmade'))
     t('gallery quality is refused', bad('A gallery-quality portrait', 'physical quality'))
     t('a delivery promise is refused', bad('It arrives by Christmas.', 'delivery date'))
+    t('the closed Christmas date is refused', bad('Order by December 4 for Christmas.', 'delivery date'))
+    global CHRISTMAS_OPEN
+    was, CHRISTMAS_OPEN = CHRISTMAS_OPEN, True  # the date's own grammar, for the next season
     t('"Order by December 4" passes', not bad('Order by December 4 for Christmas.', 'delivery date'))
     t('a Black Friday deal is refused', bad('Our Black Friday deal is here.', 'deal or sale'))
     t('a bare percentage off is refused', bad('Take 20% off the blanket.', 'percentage other'))
@@ -1675,6 +1683,7 @@ def self_test():
     t('a widening word beside the anchor is refused', bad('Order by December 4 and any order arrives by Christmas.', 'delivery date'))
     t('"in time for Christmas" alone is refused', bad('Your gift will make it in time for Christmas.', 'delivery date'))
     t('"by the 20th" is refused', bad('It arrives by Christmas, at the latest by the 20th.', 'delivery date'))
+    CHRISTMAS_OPEN = was
     t('shipping outside the US is refused', bad('We ship worldwide.', 'outside the US'))
     t('a stray count never makes a deal a bundle', bad('20% off sitewide for the next 2 hours.', 'percentage other'))
     t('the wrong tier is refused', bad('Two gifts save 20%.', 'percentage other'))

@@ -142,9 +142,7 @@ def claims(db):
     return [dict(r) for r in db.execute('SELECT * FROM autonomy_claims ORDER BY claimed_at, golive, slot_id')]
 
 
-# ---------------------------------------------------------------------------
 # Building what he is asked.
-# ---------------------------------------------------------------------------
 def _proposal(pid, stage, parent, title, why, wall, payload, event, reference, expires_at, channel=None, evidence=()):
     if len(pid) > 120 or len(title) > 160 or len(why) > 1000 or len(payload) > MAX_PAYLOAD:
         raise ValueError('the proposal is longer than Control Center takes')
@@ -270,9 +268,7 @@ def stage(root, db, record, now=None, env=None, gate=None):
     return [p['proposal_id'] for p in made]
 
 
-# ---------------------------------------------------------------------------
 # Reading what he decided.
-# ---------------------------------------------------------------------------
 def _latest(decisions):
     from .protocol import latest_decisions
     return latest_decisions(decisions)
@@ -332,9 +328,7 @@ def signed_lines(proposal, payload):
     return lines
 
 
-# ---------------------------------------------------------------------------
 # The go-live step.
-# ---------------------------------------------------------------------------
 def _same(receipt, line):
     return (isinstance(receipt, dict) and _instant(receipt.get('due_at')) == _instant(line['due_at'])
             and all(receipt.get(k) == line[k] for k in ('words', 'buffer_channel_id', 'assets')))
@@ -446,9 +440,7 @@ def act(root, db, decisions, publisher, now, held=False):
     return outcome
 
 
-# ---------------------------------------------------------------------------
 # What the daily report says.
-# ---------------------------------------------------------------------------
 def _open_plans(kept, decisions, now):
     latest, over = _latest(decisions), stopped_plans(kept, decisions)
     for pid, p in kept.items():
@@ -531,9 +523,7 @@ def report(root, db, decisions, now, allowed=None, first_results=()):
     return out
 
 
-# ---------------------------------------------------------------------------
 # The command.
-# ---------------------------------------------------------------------------
 def rehearse(root, db, client, publisher, now):
     """One go-live step with his decisions and his hold read fresh. Unread, either one stops it."""
     from . import engine_state

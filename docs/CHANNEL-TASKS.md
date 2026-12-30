@@ -1,5 +1,7 @@
 # Channel tasks: who runs which, and the weekly loop
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 The seven channel tasks are defined once in krishanraja/ai-harness
 `contract/channel-tasks.md` (Krish, 2026-10-30). This file keeps only
 Heartside's mapping and its loop. `crew/registry.json` says, for

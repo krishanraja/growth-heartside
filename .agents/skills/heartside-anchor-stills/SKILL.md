@@ -5,6 +5,8 @@ description: How to make the one approved anchor still per set (image-to-image f
 
 # Anchor stills first, then image-to-video
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Floor rules: `higgsfield-generator-method`, and since 18 Nov `pin-both-ends`: make an end still from the start still
 and give the generator both, one test clip first. Krish, 17 Nov: "surely you should just generate anchor stills that you are
 happy with first using codex in 2 min" and "yeah I think you need to use the

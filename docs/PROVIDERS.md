@@ -3,7 +3,7 @@
 Authoring and unattended production are different execution contexts. Codex or
 Cowork can use the connected tools in that session. A GitHub Actions runner does
 not inherit those connectors, private social logins or Vercel environment values.
-Never copy a credential out of Control Centre to bridge the two.
+Never copy a credential out of Control Center to bridge the two.
 
 The working unattended path makes no paid provider calls: it reuses the live
 store's own gallery pictures, applies native motion/layouts,

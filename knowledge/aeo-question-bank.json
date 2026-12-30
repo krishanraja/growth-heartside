@@ -48,7 +48,7 @@
       "priority": 5,
       "question": "What is a good gift from the dog to mom?",
       "seed": "gift from the dog to mom",
-      "leads_to": "print",
+      "leads_to": "portrait",
       "status": "todo"
     },
     {
@@ -75,7 +75,7 @@
       "priority": 8,
       "question": "What can a dog give a kid as a gift?",
       "seed": "gift from the dog to kids",
-      "leads_to": "ornament",
+      "leads_to": "mug",
       "status": "todo"
     },
     {
@@ -84,7 +84,7 @@
       "priority": 9,
       "question": "What is a good Christmas gift from the dog?",
       "seed": "christmas gift from the dog",
-      "leads_to": "ornament",
+      "leads_to": "mug",
       "status": "published",
       "url": "https://heartside.io/blogs/answers/what-is-a-good-christmas-gift-from-the-dog",
       "published": "2026-10-21"
@@ -104,7 +104,7 @@
       "priority": 11,
       "question": "What can I give for Mother's Day from the dog?",
       "seed": "mothers day gift from the dog",
-      "leads_to": "print",
+      "leads_to": "portrait",
       "status": "todo"
     },
     {
@@ -140,7 +140,7 @@
       "priority": 15,
       "question": "What can the dog give a new baby or new parents?",
       "seed": "gift from the dog to new baby",
-      "leads_to": "ornament",
+      "leads_to": "blanket",
       "status": "todo"
     },
     {
@@ -221,8 +221,8 @@
       "priority": 24,
       "question": "What is a good personalized dog ornament?",
       "seed": "personalized dog ornament",
-      "leads_to": "ornament",
-      "status": "todo"
+      "leads_to": "any",
+      "status": "parked"
     },
     {
       "id": "q25",
@@ -230,7 +230,7 @@
       "priority": 25,
       "question": "What is a good framed print of my dog?",
       "seed": "custom dog portrait print framed",
-      "leads_to": "print",
+      "leads_to": "portrait",
       "status": "todo"
     },
     {

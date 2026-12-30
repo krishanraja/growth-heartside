@@ -5,6 +5,8 @@ description: How the Audience desk picks a third-party public dog post and draft
 
 # Comments on other accounts' posts
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 The Audience desk reaches new people by joining conversations on other accounts' public dog posts as
 @yourdoghasnotes. This skill is how to pick the post and write the line. It was salvaged on 18 Nov 2026 from the
 unmerged branch `codex/audience-comment-skill` (the 4 to 7 Nov comment pilot). The 15 Nov salvage left it out because

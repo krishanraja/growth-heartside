@@ -1,5 +1,7 @@
 # The road to posting: every asset, from candidate to live (4 Nov 2026)
 
+> **Closed.** The one current plan is [A1](A1.md). This page is the record of what was planned then.
+
 This plan covers what remains between today's library and everything going out at its best, organically and in the $250 paid test.
 
 Who does what:

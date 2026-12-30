@@ -1,7 +1,7 @@
 # Heartside growth engine handoff
 
 The engine is merged and active on main. Implementation and acquisition work live in this repository. Product and print
-work was handed to heartside PR #13. Control Centre gets only
+work was handed to heartside PR #13. Control Center gets only
 [its completed owner brief](CONTROL-CENTRE-BRIEF.md). Its existing draft was left
 untouched during this completion; central delivery defaults off.
 
@@ -134,5 +134,5 @@ whose output did not include a monetary charge.
 No performance winner, viral outcome or $10,000 revenue result is claimed. The
 engine and operational verification are delivered; product readiness, source
 access and real human publication are visible operating dependencies, not tasks
-hidden behind a completion claim. The Control Centre owner has the brief and
+hidden behind a completion claim. The Control Center owner has the brief and
 acceptance checks, without any new implementation in that repository.

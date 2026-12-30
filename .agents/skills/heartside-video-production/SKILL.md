@@ -5,6 +5,8 @@ description: Start here for any Heartside film or footage work (planning, genera
 
 # Heartside video production: the entry checklist
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Follow the steps in order. Each step names the skill that holds the detail. Do not skip a step because it seems obvious:
 every step here exists because a session on 17 Nov 2026 skipped it and Krish paid for it.
 

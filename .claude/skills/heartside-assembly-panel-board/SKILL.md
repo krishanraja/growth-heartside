@@ -5,6 +5,8 @@ description: How a Heartside film goes from downloaded Kling takes to Krish's re
 
 # Assembly, the panel and the review board
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../../../NOW.md) holds the step that reopens the work.
+
 Rules: `factory/README.md`, "The judging panel"; `docs/REVIEW-BOARD.md`; `codex/README.md`, "On-screen labels sit in
 one place"; floor `fixed-label-position`, `text-clear-of-faces`, `real-product`, `endings-land`.
 

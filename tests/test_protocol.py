@@ -305,7 +305,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(objective['availability'], 'missing')
             self.assertTrue(objective['reason'])
         self.assertEqual(report['status'], 'held')
-        self.assertIn('heartside PR 13', report['holds'][0]['detail'])
+        self.assertIn('canonical gift', report['holds'][0]['detail'])
         self.assertEqual([p['proposal_id'] for p in report['proposals']], ['heartside:rec:product-readiness', 'heartside:rec:measurement'])
         self.assertTrue(all(p['wall'] == 'none' for p in report['proposals']))
         self.assertNotIn('spend', {p['wall'] for p in report['proposals']})

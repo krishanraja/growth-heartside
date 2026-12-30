@@ -1,5 +1,5 @@
 {
-  "_about": "Four scheduled jobs, New York time. GitHub Actions executes a persistent draft-only fallback every 15 minutes and honors these schedules with DST. Connected authoring sessions can follow the richer job prompts. No social publishing, paid generation or Control Centre integration is enabled. The jobs under off_schedule never fall due and are not part of --job all; each still runs when named (growth.py run --job <name>).",
+  "_about": "Four scheduled jobs, New York time. GitHub Actions executes a persistent draft-only fallback every 15 minutes and honors these schedules with DST. Connected authoring sessions can follow the richer job prompts. No social publishing, paid generation or Control Center integration is enabled. The jobs under off_schedule never fall due and are not part of --job all; each still runs when named (growth.py run --job <name>).",
   "timezone": "America/New_York",
   "run_in": "this local project (not a new worktree), so every run shares local/ (the sync, the packs, the creative record and the creator list)",
   "access": "network on (github.com, raw.githubusercontent.com, heartside.io and the channels); the signed-in browser when available",

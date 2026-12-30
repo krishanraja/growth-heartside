@@ -5,8 +5,8 @@
 Krish asked for an organic growth engine using the AI tools available to
 produce delightful material and generate $10,000 in sales in a month.
 The 17 October instruction keeps marketing and customer acquisition here;
-product, purchase-flow and operations recommendations are in heartside's
-[product handoff](https://github.com/krishanraja/heartside/pull/13).
+product, purchase-flow and operations work belongs to heartside, whose own
+`NOW.md` says where it stands.
 
 ## The acquisition loop
 

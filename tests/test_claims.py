@@ -197,6 +197,26 @@ FORBIDDEN = {
 }
 
 
+def setUpModule():
+    """The Christmas lines below are read as they are when a date is open; ClosedChristmasTests holds them shut."""
+    growth.CHRISTMAS_OPEN = True
+
+
+def tearDownModule():
+    growth.CHRISTMAS_OPEN = False
+
+
+class ClosedChristmasTests(unittest.TestCase):
+    def test_no_christmas_date_passes_while_heartside_has_none(self):
+        from unittest import mock
+        with mock.patch.object(growth, 'CHRISTMAS_OPEN', False):
+            for line in ('Order by December 4 for Christmas.', 'An order placed on December 4 arrives by December 22.',
+                         'Order by Dec 4 for Christmas. Link in bio.'):
+                self.assertTrue(growth.claim_problems(line), line)
+            for line in ('Printing usually takes 2 to 5 business days, then delivery takes 3 to 7.', 'Santa arrives on Christmas Eve. I have been at the window since Tuesday.'):
+                self.assertEqual(growth.claim_problems(line), [], line)
+
+
 class ClaimsTests(unittest.TestCase):
     def test_heartside_canon_passes_every_claims_rule(self):
         for line in CANON:

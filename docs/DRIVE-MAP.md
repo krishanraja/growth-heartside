@@ -1,5 +1,7 @@
 # Heartside's Drive: what is where, and who may write it
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 Read from live Drive on 2026-11-09, after Krish restructured it that morning. Krish, 2026-11-09: "Folder 3A is where we're iterating on creatives, and folder 3B is where they're ready for production." Krish, 2026-11-03: "be strict on what goes where as codex tends to sprawl drives quite easily". This map is the rule. Anything not listed here does not get created. When a rule here and a habit disagree, the rule wins. If a file needs a new home, ask Krish first and add it here.
 
 Folders are found by ID, never by name: two other folders in Drive are also called "Heartside" (one, `1BnCP-jWPgsbrkILW8Hv6sb28pAPXKN_d`, holds the 28 Oct product UX feedback and is not part of this map), and four are called `03_Social-and-Ads`. Folder IDs survive a rename and a move.

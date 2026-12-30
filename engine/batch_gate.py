@@ -14,7 +14,7 @@ A batch is {"schema": "heartside-batch/1", "posts": [{"post_id", "platform", "du
 "link"?, "spec", "media", "media_sha256", "release", "review"}]}, paths relative to the repository. The plain list a
 scheduler takes (docs/social/2026-11-18-buffer-week.json) can be read too, and is refused: it names no lock.
 
-A check that cannot be made is a refusal, never a pass.
+A check that cannot be made is a refusal, never a pass. While the shop is paused every batch is refused (engine/pause.py).
 """
 import collections
 import datetime as dt
@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import paths
+from . import paths, pause
 
 SCHEMA = 'heartside-batch/1'
 DAILY_CEILING = 5
@@ -142,8 +142,14 @@ def main(root, path):
     except (OSError, ValueError, KeyError) as error:
         print(f'Not ready: {error}')
         return 2
+    stopped = pause.current(root)
+    if stopped:
+        print(pause.line(stopped) + '\n')
     print(render(checked))
     refused = any(c['problems'] for c in checked)
+    if stopped:
+        print('\nThe batch is refused whole: nothing goes out while the shop is paused.')
+        return 1
     print('\nThe batch is refused whole: fix or drop each post above.' if refused else
           '\nEvery post may be put in front of Krish. This check approves and schedules nothing.')
     return 1 if refused else 0

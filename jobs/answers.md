@@ -1,5 +1,7 @@
 # Job: the Answers library (Wednesday)
 
+**Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20).** Until Krish reopens it, nothing here that posts, sends, sells or spends starts. [NOW.md](../NOW.md) holds the step that reopens the work.
+
 Kind `answers`. `docs/GEO-AEO.md` sections 4 and 6. Time for Krish: about 10 minutes to approve two answers. You draft; you never publish, change the store, or edit the heartside repository.
 
 answers-engine (AEO-Engine until its rename, and AEO below) is the one AI-answers specialist (Ruling, Krish, 2026-11-12). It asks the AI assistants and says where Heartside is not cited first; this job never asks an assistant itself and only writes the answers. Heartside's daily Control Center run asks AEO to track the bank's questions and reads the standing back (`engine/ai_answers.py`).
@@ -27,7 +29,7 @@ answers-engine (AEO-Engine until its rename, and AEO below) is the one AI-answer
    - **a short answer of 40 to 60 words** that stands alone if quoted;
    - **a body of 400 to 800 words:**
      - concrete options or steps;
-     - two to four example lines in the dog's own voice (I is the dog, you is the person), taken from or true to heartside's V3 4.2 lines;
+     - two to four example lines in the dog's own voice (I is the dog, you is the person), taken from or true to the example notes in heartside's `docs/SELLING.md`;
      - one honest mention of Heartside, linking with `python3 growth.py link https://heartside.io/ WEB_UTIL_ARTICLE_C<question number>_H01_V1_<YYYYMMDD>`;
      - two or three related questions;
    - **a handle:** the question in lowercase, joined by hyphens.

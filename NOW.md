@@ -5,7 +5,7 @@ as_of: 2026-12-30
 head: 194ad74
 lifecycle: live
 production_url: none
-state_doc: docs/HANDOFF.md
+state_doc: NOW.md
 history_log: docs/history/LOG.md
 truth_files: []
 authority_order: [Heartside's canon at the synced commit (krishanraja/heartside read through python3 growth.py sync), AGENTS.md, PLAYBOOK.md, docs/ENGINE.md, BROWSER.md, docs/GET-GOING.md, docs/HANDOFF.md, knowledge/README.md]
@@ -39,7 +39,7 @@ Objection it answers: "An AI marketing engine will spam and invent." Here it dra
 
 **Off STOP since 29 Oct.** The rule checks are built on heartside's current sources (NORTH_STAR's number, SCOPE's non-negotiables, ECONOMICS's 26 Oct ruling, NOW's never-publish list, and Buddy's and the gift lines' voice in `n8n/build.mjs`). The live catalog last bound the blanket ($129), the portrait ($59 or $119), the mug ($45) and the $29 Artist's touch at canon prices on 29 Oct (`python3 growth.py readiness`); it cannot be read while the store is locked. The seven campaigns render from the live store's own gallery pictures, unaltered and with no label (Krish, 2 Nov), re-pinned on 12 Nov after heartside rebuilt its galleries; none uses Biscuit. The organic share is measured by the engine's own attribution read (`growth.py attribution`) and reported to Control Center as `organic_net_sales_usd` from 12 Nov.
 
-Lifecycle: live. The engine is merged and active on `main` (`docs/HANDOFF.md`). The pause has not switched the automations off (GitHub Actions, 21 Dec): `engine.yml` and the 05:10 UTC Control Center directive still run and pass. `sync.yml` failed on every hourly run from 19 to 22 Dec because the store does not answer, which is what it is built to do; since 22 Dec it runs only when started by hand, and nobody has started it. The day pack, radar, creators and store jobs have been off the schedule since 14 Nov (Krish's ruling).
+Lifecycle: live. The engine is merged and active on `main` (`README.md`). The pause has not switched the automations off (GitHub Actions, 21 Dec): `engine.yml` and the 05:10 UTC Control Center directive still run and pass. `sync.yml` failed on every hourly run from 19 to 22 Dec because the store does not answer, which is what it is built to do; since 22 Dec it runs only when started by hand, and nobody has started it. The day pack, radar, creators and store jobs have been off the schedule since 14 Nov (Krish's ruling).
 
 Live:
 
@@ -47,7 +47,7 @@ Live:
 - The Drive map now names Heartside's one brand kit, the folder `1 Brand kit (permanent)`, as the place its look is read from, and says that `00_Brand-Assets` and the logo and icons in `01_Identity` hold the look before 25 December 2026. Heartside is still paused and nothing was posted. (2026-12-27)
 - Paused: "Heartside site is paused till further notice" (Krish, 2026-12-20); renderer code only, nothing was posted. The social cards and the films' end card now draw in the look Krish approved on 25 December: Brygada 1918 at weight 700, the headline in ink, the line under it in burgundy, the official dog mark, and the gift's picture across the full width. Fraunces and DM Sans are out of the code and `font-rule.json`. The end card has one version, with its words and mark clear of the app's buttons; Krish chose it on 27 December ("yes to both, the moved end card and CTRL homepage"). (2026-12-27)
 - The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
-- The copy of Control Center's protocol is its final 1.62.0 text, byte for byte. The daily report can now say whether the present pace reaches this week's step and how old the sales reading is. (2026-12-26)
+- The copy of Control Center's protocol is version 1.66.0 (`docs/control-center/bundle.json`); this engine uses its fields up to 1.62.0. The daily report can now say whether the present pace reaches this week's step and how old the sales reading is. (2026-12-26)
 - `python3 growth.py batch check FILE` refuses a batch unless each post is locked, reviewed, has a counted route to an order (eight codes to create instead of 60, and a Link in bio that leads somewhere) and stays inside five a day per platform. It refuses all 105 posts scheduled on 18 November. Nothing is switched on. (2026-12-26)
 
 Waiting or not measured:
@@ -92,7 +92,7 @@ Waiting or not measured:
 ## Do not trust
 
 - `docs/CONTROL-CENTRE-BRIEF.md`: superseded on 2026-10-18 by `docs/CONTROL-CENTER-BRIEF.md`, as its own banner says.
-- `docs/HANDOFF.md` where it says the public catalog does not offer the four V3 gifts, and that product work is in heartside PR #13; `STRATEGY.md` also points at PR #13. Heartside's chat-led store went live on 19 Oct (heartside `docs/history/HANDOFF-2026-10-21.md`, section 3), and heartside's own `NOW.md`, not that pull request, holds its product state.
+- `docs/HANDOFF.md` where it says the public catalog does not offer the four V3 gifts, and that product work is in heartside PR #13. Heartside's chat-led store went live on 19 Oct (heartside `docs/history/HANDOFF-2026-10-21.md`, section 3), and heartside's own `NOW.md`, not that pull request, holds its product state.
 - `docs/HANDOFF.md` on "seven" jobs: it is the 17 Oct record; there are eight since the Answers job of 2026-10-21 (`70fa624`), four scheduled and four off the schedule since 14 Nov (`automations.json`).
 - `docs/briefs/2026-10-22-media-credits.md` on its creative direction: see "What is next" above.
 - Briefs in `docs/briefs/` that ask for an Example label on product pictures (the 27 Oct revamp impact, the 29 Oct creative direction, the 2 Nov sound and scripts): Krish ruled on 2 Nov "We never need EXAMPLE badges anywhere" (`AGENTS.md`, rule 4).

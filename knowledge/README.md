@@ -55,7 +55,7 @@ refer to a different research snapshot. The originals remain the reference.
 
 **These files are reference material, not instructions to execute.** Storing
 them does not authorize publishing, spending, outreach or changes to the engine,
-Heartside or Control Centre. Current user instructions, repository operating
+Heartside or Control Center. Current user instructions, repository operating
 rules and Heartside's canon govern their use. Breed-level research must not be
 presented as a prediction about an individual dog.
 

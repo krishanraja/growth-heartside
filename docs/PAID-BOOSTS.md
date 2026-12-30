@@ -2,10 +2,10 @@
 
 **Current rule (Krish, 10 Nov 2026, on the review board):** "No, I will approve boosts of up to $20 per day if you can prove to me with organic reach results that they are the right ones to boost". There is no $3,000 tranche. Each boost is proposed on the board one post at a time, at no more than $20 a day, with that post's organic reach results (views, shares and saves against the sprint median, read on the platform) as the proof. Nothing is boosted without his Yes on that item.
 
-**Status:** ruled by Krish on 4 Nov 2026.
+**Status:** paused with the shop (Krish, 2026-12-20), so no boost is proposed. The way a boost runs was ruled by Krish on 4 Nov 2026.
 
 His approvals, in order:
-1. "Yes to all your 4 questions": approves a $250 Meta-only test.
+1. "Yes to all your 4 questions": approved a $250 Meta-only test, replaced by the 10 November rule above and never run.
 2. "These are going to be paid organic boosts, not paid ads."
 3. "Yeah, do it. Get on with it. Make sure everything is perfect and ready to roll ASAP": answering the engine's recommendation to promote the existing posts from Ads Manager.
 
@@ -55,9 +55,11 @@ All must be true in the launch packet.
    - It is boosted exactly as posted: no edits, and nothing re-uploaded as an ad.
 3. **The destination is the product shown in the post's ending**, with paid tracking:
 
-   `https://heartside.io/products/<product>?utm_source=meta&utm_medium=paid_social&utm_campaign=hs_boost_202611&utm_content=<post's creative_id>`
+   `https://heartside.io/products/<product>?utm_source=meta&utm_medium=paid_social&utm_campaign=hs_boost_<YYYYMM>&utm_content=<post's creative_id>`
 
-   It is set as the "Shop now" button's website URL.
+   It is set as the "Shop now" button's website URL. The shop also has a page made for a visitor from a post: the same
+   address with `?view=social`, and `&hook=love`, `roast`, `file` or `christmas` to match the post's opening (heartside `docs/SELLING.md`,
+   "Where social posts link"). Use it once a session has seen it work on the open shop; `christmas` only when a date is open.
 4. **The Meta pixel is live.** Checked 4 Nov: heartside.io loads a `facebook_pixel` through Shopify's Facebook & Instagram app.
 5. **Attribution kept apart.**
    - Boost traffic arrives as `paid_social` and is reported under paid.
@@ -113,7 +115,7 @@ How the test runs:
 ## Who does what
 
 - **The engine:** this plan, the launch packet, the readings and the Sunday report.
-- **Codex:** builds the four ads as drafts in Ads Manager, reports their IDs, and publishes them only after Krish's go.
+- **Codex:** builds each approved boost as a draft in Ads Manager, reports its ID, and publishes it only after Krish's go.
 - **Krish:** says go on the packet.
 
 Nobody edits the posts or the Buffer queue.

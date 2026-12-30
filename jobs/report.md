@@ -19,7 +19,7 @@ Kind `report`. Part 7 in `PLAYBOOK.md`. Time for Krish: about 15 minutes.
 3. Work out, from real numbers only:
    - orders, net sales, the average order value and the multi-gift share,
      against last week, the month's $10,000 and the canon's checkpoints;
-   - contribution, from the canon's per-gift figures (V3 section 3);
+   - contribution, from the canon's per-gift figures (heartside `docs/ECONOMICS.md`);
    - orders and sessions per 1,000 reached, per channel and per creative
      family;
    - sends per reach for the A/B angles;

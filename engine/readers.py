@@ -145,9 +145,7 @@ def pull(db, client, allowed, now=None):
                        'posts': client.list_posts(status='sent', since=since.isoformat())}, allowed, now)
 
 
-# ---------------------------------------------------------------------------
 # What reads them.
-# ---------------------------------------------------------------------------
 def placements(db):
     """Every post as factory/loop.py takes it. A counted route puts it in the buy lane; without one it only builds audience.
 
