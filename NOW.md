@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-heartside
 product: Heartside growth engine
-as_of: 2026-12-29
-head: b73de62
+as_of: 2026-12-30
+head: 194ad74
 lifecycle: live
 production_url: none
 state_doc: docs/HANDOFF.md
@@ -33,7 +33,7 @@ What it proves for Mindmake: an AI engine can run a store's acquisition with a p
 
 Objection it answers: "An AI marketing engine will spam and invent." Here it drafts, checks every pack against the store and the canon, and cannot publish without a press bound to the exact payload (`docs/CONTROL-CENTER-BRIEF.md`).
 
-## Where it is right now (as of 2026-12-29)
+## Where it is right now (as of 2026-12-30)
 
 <!-- north-star-state {"week_of":"2026-12-28","week_target":200,"current":0,"current_as_of":"2026-12-27","current_source":"growth-heartside's latest live report to Control Center (objective organic_net_sales_usd: Shopify net sales attributed to organic posts, trailing 4 weeks), read by Control Center","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Heartside net sales attributed to organic posts, trailing 4 weeks, with $0 of paid ads behind them: $0, against $200 this week, $200 to go, on the way to $50,000 by 29 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
