@@ -10,7 +10,9 @@ from pathlib import Path
 import re
 import tempfile
 import threading
+import hashlib
 import unittest
+from unittest.mock import patch
 import urllib.parse
 
 from engine import assets, control_center, ledger, media, protocol
@@ -85,6 +87,7 @@ class StandIn:
         self.token, self.calls, self.attempts, self.reports = token, [], {}, {}
         self.directive, self.decisions, self.inactive, self.redirect = copy.deepcopy(DIRECTIVE), [], False, False
         self.logs = []
+        self.earlier = None  # what the earlier route answers for one question
         self.features, self.divergent = None, None  # capabilities.features and the divergent route, unserved by default
         stand = self
 
@@ -119,6 +122,8 @@ class StandIn:
                     return self.reply(200, stand.directive)
                 if method == 'GET' and route == 'capabilities' and stand.features is not None:
                     return self.reply(200, {'ok': True, 'features': stand.features})
+                if method == 'POST' and route == 'earlier' and stand.earlier is not None:
+                    return self.reply(200, {'ok': True, 'answers': [stand.earlier(q) for q in body['questions']]})
                 if method == 'POST' and route == 'divergent' and stand.divergent is not None:
                     status, answer = stand.divergent(body)
                     return self.reply(status, answer)
@@ -456,6 +461,22 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(validate(SCHEMA, report), [])
 
 
+def with_ask(build):
+    """build_report with one invented question for Krish in it, sealed again."""
+    def wrapped(*args, **kwargs):
+        report = build(*args, **kwargs)
+        words = 'An invented question.'
+        report['proposals'].append({
+            'proposal_id': 'fixture:ask', 'kind': 'prepared', 'wall': 'strategy', 'title': 'Start the invented test',
+            'why': 'A fixture.', 'close_condition': {'event': 'fixture_done', 'reference': None},
+            'expires_at': '2026-10-30T00:00:00Z',
+            'exact_payload': words, 'payload_sha256': hashlib.sha256(words.encode()).hexdigest(), 'amount_usd': None})
+        report.pop('payload_sha256')
+        report['payload_sha256'] = report_digest(report)
+        return report
+    return wrapped
+
+
 class LoopTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -511,6 +532,18 @@ class LoopTests(unittest.TestCase):
         # The live recommendations.json is empty since 14 Nov, so a decision on the withdrawn advice is not in this report.
         self.assertEqual(summary['decisions'], [{'proposal_id': 'heartside:rec:measurement', 'decision': 'approved', 'binding': 'not_in_this_report'}])
         self.assertEqual((summary['posted'], summary['sent'], summary['spent_usd']), (0, 0, 0))
+
+    def test_the_run_asks_what_he_already_decided_before_it_reports(self):
+        self.stand.features = {'earlier_answers': True}
+        self.stand.earlier = lambda q: {'ref': q['ref'], 'status': 'unknown', 'matches': []}
+        with patch.object(protocol, 'build_report', side_effect=with_ask(protocol.build_report)):
+            code, _ = self.main()
+        self.assertEqual(code, 0)
+        order = [c[1] for c in self.stand.calls if c[0] == 'POST']
+        self.assertEqual(order, ['attempts', 'earlier', 'reports', 'attempts'])
+        posted = self.stand.routes('POST', 'reports')[0][2]
+        self.assertIn('fixture:ask', [p['proposal_id'] for p in posted['proposals']])
+        self.assertIn('could not be checked', posted['activity'][-1]['line'])
 
     def test_exact_replay_is_answered_replayed_and_read_back(self):
         client = Client(self.stand.base, TOKEN)

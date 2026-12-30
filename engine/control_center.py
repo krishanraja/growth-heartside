@@ -293,6 +293,12 @@ class Client:
             raise ProtocolError(named, status)
         raise ProtocolError(_code(status, parsed) if not 200 <= status < 300 else 'divergent_not_ok', status)
 
+    def earlier(self, body):
+        """What Krish already decided about these questions (POST earlier, features.earlier_answers): codes, dates and
+        this engine's own proposal ids, never his words (engine/earlier.py)."""
+        status, parsed = self._call('POST', 'earlier', body)
+        return self._expect(status, parsed)
+
     def decisions(self, since):
         status, body = self._call('GET', 'decisions?' + urllib.parse.urlencode({'since': since}))
         body = self._expect(status, body)

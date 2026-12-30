@@ -435,6 +435,10 @@ held, and a session can run `cc kits` first (`jobs/answers.md` step 2).
 `python3 -m unittest tests.test_protocol` proves the loop against an in-process
 stand-in; the CLI's default `--mode synthetic` never touches Krish's numbers or list.
 
+### What Krish already decided
+
+Before a report goes, the engine asks Control Center what Krish already decided about each question in it that needs him, by its title (`POST earlier`, only where the capabilities say `features.earlier_answers: true`). The answer is codes, dates and this engine's own proposal ids, never his words. A strategy question goes unasked only when his newest answer to the same title was No ("not now" does not count) or when the same title is already waiting for him under another id. A send, a post, a spend, a go-live and a check-in always go, because the title is not the whole of what he would be approving; a close match is counted and never decides anything. One activity line says what was left out by id and date, and how many could not be checked: a failed read sends every question as before and is never taken as "nothing found". An earlier answer is never a permission. The rule is `engine/earlier.py`, called by `checked` in `engine/protocol.py`; the tests are `tests/test_earlier.py`.
+
 ### Consulting divergent-thinker (dormant until Control Center serves it)
 
 divergent-thinker, now named divergence-engine, is the fleet's divergent thinking engine; the engine's own lines still print the old name. Control Center serves it to this engine on one route,

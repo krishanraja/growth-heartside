@@ -733,6 +733,9 @@ def run(root, growth, client, mode, env, recommendations, now=None, clock=None):
                                       buffer_channels=autonomy.channels(env))
         if queue_decisions is not None:
             summary['answers_to_apply'] = [a['id'] for a in review_queue.to_apply(asks, queue_decisions)]
+        report, left_out = checked(client, served, report)
+        if left_out:
+            summary['left_out'] = [h['proposal_id'] for h in left_out]
         phase = 'report'
         summary['delivery'] = deliver(client, report)
         summary.update(status=report['status'], payload_sha256=report['payload_sha256'],
@@ -753,6 +756,20 @@ def run(root, growth, client, mode, env, recommendations, now=None, clock=None):
         if db is not None:
             db.close()
     return summary
+
+
+def checked(client, served, report):
+    """(report, left out) after asking what Krish already decided about each ask in it (engine/earlier.py), sealed again.
+    Unserved, or with nothing to ask, it is the report as it was."""
+    from . import earlier
+    kept, held, line = earlier.ask(report['proposals'], served, lambda body: client.earlier(body),
+                                   [w['proposal_id'] for w in report.get('withdrawn', [])])
+    if line is None:
+        return report, []
+    report = {**report, 'proposals': kept, 'activity': report['activity'][:39] + [{'line': line, 'evidence_url': None}]}
+    report.pop('payload_sha256')
+    report['payload_sha256'] = control_center.report_digest(report)
+    return report, held
 
 
 def recovery_plays(root, growth, client, directive, served, state, report, mode, now):
