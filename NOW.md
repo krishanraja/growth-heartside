@@ -43,6 +43,7 @@ Lifecycle: live. The engine is merged and active on `main` (`README.md`). The pa
 
 Live:
 
+- Before each report goes, this engine asks Control Center what Krish already decided about its questions. A strategy question he said No to under the same title, or one already waiting for him, is not asked again. Everything else goes as before, and one line in the report says what was left out and what could not be checked. (2026-12-30)
 - The growth engine agrees with the Heartside shop's current documents. No draft may promise a Christmas delivery date while the shop has none open, and every batch of posts is refused while the shop is paused. Nothing was posted, sent or spent. (2026-12-30)
 - The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
 - The Drive map now names Heartside's one brand kit, the folder `1 Brand kit (permanent)`, as the place its look is read from, and says that `00_Brand-Assets` and the logo and icons in `01_Identity` hold the look before 25 December 2026. Heartside is still paused and nothing was posted. (2026-12-27)
@@ -73,7 +74,7 @@ Waiting or not measured:
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): When Krish reopens the shop, set each profile's link once, to the shop's own profile page, after that page is live.
+- Next (2026-12-30): Read the first live report after this and confirm its line about earlier decisions.
 - **On hold until the site reopens:** the read of Ads Manager and every Boost history for 1 Oct to 15 Nov (objective, destination_url and approval), due since 15 November and still open on 2026-12-21, which settles the F10 pilot and the 11 to 13 Nov burst. Codex does it first on the day Krish reopens; done when the boost audit judges both.
 - **Waiting on Krish, each one word once the site reopens** (asked 29 October, still open on 2026-12-22, on the review queue as D7): New York posting times on the three Heartside Buffer channels, a heartside build session for shoppable product tags (`docs/briefs/2026-10-29-heartside-shopping-tags.md`), and the US groomer list. Every post, send and spend still needs their yes at that moment.
 - **Rule on the media brief's creative direction before it is proposed.** `docs/briefs/2026-10-22-media-credits.md` asks for "your dog's performance review" stills "in the V2 voice" and a "$12 product" in which "the dog reads your review". Heartside's V3 retired the HR review builder and the poster range (heartside `docs/history/V3-GIFTS-FROM-YOUR-DOG-2026-10-13.md`), and heartside's canon beats this repository (`AGENTS.md`, rule 2).
