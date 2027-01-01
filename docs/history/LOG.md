@@ -4,6 +4,13 @@ Newest first. Entries are written by the docs steward (see the steward link in
 NOW.md) and by humans doing the same job by hand. Nothing in this file
 describes current behaviour; NOW.md and the state doc do.
 
+## 2027-01-01
+
+- reconciled at `4aaa994`: fixed the audit (`where_too_many`) by rolling three older bullets out of "Where it is right now" into this log; the only new commit was the canon block sync, which changes no engine state.
+- rolled from NOW.md: The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
+- rolled from NOW.md: The Drive map now names Heartside's one brand kit, the folder `1 Brand kit (permanent)`, as the place its look is read from, and says that `00_Brand-Assets` and the logo and icons in `01_Identity` hold the look before 25 December 2026. Heartside is still paused and nothing was posted. (2026-12-27)
+- rolled from NOW.md: The goal sentence in docs/NORTH_STAR.md reads "By 29 March 2027" (Krish's ruling of 26 December), and the documents, the daily report and the number and report jobs agree with it and with the ladder there. Nothing offers a person checking orders as proof. (2026-12-26)
+
 ## 2026-12-29
 
 - reconciled at `b73de62`: fixed the audit (`where_too_many`) by rolling four older bullets out of "Where it is right now" into this log; the 28 Dec commits (Drive map brand kit, North Star reading) were already closed out in NOW.md.
